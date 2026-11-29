@@ -26,6 +26,8 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
+- Animations légères au défilement en CSS pur (`animation-timeline: view()`), respectent `prefers-reduced-motion`. Utiliser les propriétés longues (`animation-name`…) : le minifieur casse le raccourci `animation` avec une timeline.
+
 ## Technique
 - Astro (statique), TypeScript. Seul JS : `public/js/carrousel.js` (flèches des avis, externe pour la CSP). Netlify (build `npm run build`, dossier `dist`).
 - `npm run build` = build Astro + `scripts/verifier.mjs`, qui génère `sitemap.xml` (pages indexables uniquement) et **fait échouer le build** si : « À CONFIRMER » sur une page indexable, aggregateRating, title > 60 ou description > 155 car., titres/descriptions en double, ≠ 1 `<h1>`, canonical manquante, lien interne cassé, couleur orangée.

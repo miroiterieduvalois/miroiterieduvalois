@@ -346,3 +346,58 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .section--marine.verre .etapes li { background: rgba(16,35,61,.72); border-color: rgba(255,255,255,.22); }
 .verre { text-shadow: 0 1px 10px rgba(0,0,0,.35); }
 .verre .btn, .verre .etapes li::before { text-shadow: none; }
+
+/* ===== Animations légères au défilement (100 % CSS, sans JavaScript) =====
+   - Respecte « réduire les animations » du système (prefers-reduced-motion).
+   - Navigateurs sans « animation-timeline » : tout reste affiché normalement.
+   - Le haut de page (hero) n'est pas masqué : aucun impact sur la vitesse perçue. */
+@keyframes mdv-apparition { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes mdv-glisse { from { transform: translateY(14px); } to { transform: none; } }
+@keyframes mdv-trait { from { width: 0; } to { width: 96px; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .wrap > * { animation: mdv-glisse .7s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .wrap > *:nth-child(2) { animation-delay: .06s; }
+  .hero .wrap > *:nth-child(3) { animation-delay: .12s; }
+  .hero .wrap > *:nth-child(4) { animation-delay: .18s; }
+  .hero .wrap > *:nth-child(n+5) { animation-delay: .24s; }
+
+  @supports (animation-timeline: view()) {
+    main .section .surtitre,
+    main .section h2,
+    main .section .chapo,
+    .services-simples li,
+    .etapes li,
+    .chiffres li,
+    .carrousel__piste,
+    .faq details,
+    .coches li,
+    .grille > *,
+    .puces li,
+    .infos li,
+    .form,
+    .cta .wrap > *,
+    .prose > * {
+      animation-name: mdv-apparition;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-duration: auto;
+      animation-timeline: var(--mdv-tl, view());
+      animation-range: entry 0% entry 38%;
+    }
+    .services-simples li:nth-child(3n+2), .etapes li:nth-child(2), .chiffres li:nth-child(2), .grille > *:nth-child(3n+2) { animation-range: entry 6% entry 44%; }
+    .services-simples li:nth-child(3n), .etapes li:nth-child(3), .chiffres li:nth-child(3), .grille > *:nth-child(3n) { animation-range: entry 12% entry 50%; }
+    .etapes li:nth-child(4), .chiffres li:nth-child(4) { animation-range: entry 18% entry 56%; }
+    main .section .surtitre::after { animation-name: mdv-trait; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto; animation-timeline: var(--mdv-tl, view()); animation-range: entry 10% entry 60%; }
+  }
+
+  /* Micro-interactions au survol */
+  .btn { transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(16,35,61,.18); }
+  .services-simples li { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .services-simples li:hover { transform: translateY(-4px); }
+  .services-simples li:hover .carte__ico { transform: scale(1.08) rotate(-3deg); }
+  .carte__ico { transition: transform .25s ease; }
+  .hero__boites a { transition: transform .2s ease, border-color .2s, background .2s; }
+  .hero__boites a:hover { transform: translateY(-3px); }
+}
