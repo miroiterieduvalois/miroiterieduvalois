@@ -39,6 +39,11 @@
   status = 301
 
 [[redirects]]
+  from = "/zone-intervention/val-d-oise/"
+  to = "/zone-intervention/ile-de-france/"
+  status = 301
+
+[[redirects]]
   from = "/faq/"
   to = "/#faq"
   status = 301

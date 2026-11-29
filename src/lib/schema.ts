@@ -23,7 +23,7 @@ export function schemaEntreprise() {
     '@type': 'HomeAndConstructionBusiness',
     '@id': ID_ENTREPRISE,
     name: site.nom,
-    description: 'Vitrier et miroitier à Crépy-en-Valois : bris de glace, double vitrage, vitrines, miroirs sur mesure, crédences et marquises dans l’Oise et le Val-d’Oise.',
+    description: 'Vitrier et miroitier à Crépy-en-Valois : bris de glace, double vitrage, vitrines, miroirs sur mesure, crédences et marquises dans l’Oise et en Île-de-France.',
     url: `${site.url}/`,
     telephone: site.contact.telephoneInternational,
     email: site.contact.email,
@@ -32,8 +32,8 @@ export function schemaEntreprise() {
     address: adresse,
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Oise' },
-      { '@type': 'AdministrativeArea', name: 'Val-d’Oise' },
-      ...[...site.zones.villesOise, ...site.zones.villesValDOise].map((name) => ({ '@type': 'City', name })),
+      { '@type': 'AdministrativeArea', name: 'Île-de-France' },
+      ...[...site.zones.villesOise, ...site.zones.villesIleDeFrance].map((name) => ({ '@type': 'City', name })),
     ],
     ...(site.horaires.ouvert24h7j
       ? {
@@ -67,7 +67,7 @@ export function schemaService(slug: string) {
     provider: { '@id': ID_ENTREPRISE },
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Oise' },
-      { '@type': 'AdministrativeArea', name: 'Val-d’Oise' },
+      { '@type': 'AdministrativeArea', name: 'Île-de-France' },
     ],
   };
 }

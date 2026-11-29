@@ -8,8 +8,8 @@ const liste = (await getCollection('realisations')).filter((r) => r.data.publie)
 const rendus = await Promise.all(liste.map(async (r) => ({ r, Contenu: (await render(r)).Content })));
 ---
 <Base
-  titre="Nos réalisations de vitrerie et miroiterie | Oise & 95"
-  description="Chantiers réels de la Miroiterie du Valois : remplacement de vitrage, miroirs sur mesure, vitrines, chatières, dans l’Oise et le Val-d’Oise."
+  titre="Nos réalisations de vitrerie et miroiterie | Oise & IDF"
+  description="Chantiers réels de la Miroiterie du Valois : remplacement de vitrage, miroirs sur mesure, vitrines, chatières, dans l’Oise et en Île-de-France."
   noindex={liste.length === 0}
   ariane={[{ nom: 'Réalisations', url: '/realisations/' }]}
 >

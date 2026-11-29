@@ -74,19 +74,17 @@ export const site = {
   zones: {
     principales: [
       { slug: 'oise', nom: 'Oise', code: '60', article: 'dans l’Oise' },
-      { slug: 'val-d-oise', nom: 'Val-d’Oise', code: '95', article: 'dans le Val-d’Oise' },
+      { slug: 'ile-de-france', nom: 'Île-de-France', code: '', article: 'en Île-de-France' },
     ],
-    /** Mentionnée comme zone de déplacement, sans page dédiée. */
-    secondaire: 'le reste de l’Île-de-France (Paris et départements limitrophes)',
     /** Villes de la zone d'intervention déclarée sur la fiche Google (source : fiche Google, novembre 2026). */
     // Sources : fiche Google + présentation « Deck Miroiterie du Valois » (novembre 2026)
     villesOise: [
       'Crépy-en-Valois', 'Senlis', 'Chantilly', 'Compiègne', 'Nanteuil-le-Haudouin',
       'Saint-Maximin', 'Verberie', 'Pont-Sainte-Maxence', 'Mortefontaine',
     ],
-    villesValDOise: ['Argenteuil', 'Deuil-la-Barre', 'L’Isle-Adam', 'Gonesse', 'Roissy-en-France'],
+    // Zones ciblées (choix de Yann, 29/11/2026) : Oise + Île-de-France
     villesIleDeFrance: [
-      'Paris', 'Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy',
+      'Paris', 'Argenteuil', 'Deuil-la-Barre', 'L’Isle-Adam', 'Gonesse', 'Roissy-en-France', 'Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy',
       'Le Raincy', 'Vincennes', 'Asnières-sur-Seine', 'Claye-Souilly', 'Mitry-Mory', 'Dammartin-en-Goële',
     ],
   },

@@ -30,7 +30,7 @@ const schemas = [schemaEntreprise(), ...(filAriane ? [schemaAriane(filAriane)] :
 const nav = [
   { nom: 'Services', url: '/services/' },
   { nom: 'Oise (60)', url: '/zone-intervention/oise/' },
-  { nom: 'Val-d’Oise (95)', url: '/zone-intervention/val-d-oise/' },
+  { nom: 'Île-de-France', url: '/zone-intervention/ile-de-france/' },
   { nom: 'Avis', url: '/avis/' },
   { nom: 'FAQ', url: '/#faq' },
   { nom: 'Contact', url: '/contact/' },
@@ -119,7 +119,7 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
             <h2>Zones d’intervention</h2>
             <ul>
               <li><a href="/zone-intervention/oise/">Vitrier dans l’Oise (60)</a></li>
-              <li><a href="/zone-intervention/val-d-oise/">Vitrier dans le Val-d’Oise (95)</a></li>
+              <li><a href="/zone-intervention/ile-de-france/">Vitrier en Île-de-France</a></li>
             </ul>
             <h2 class="pied__espace">Informations</h2>
             <ul>

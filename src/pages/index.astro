@@ -16,14 +16,14 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 const nbAvis = (await getCollection('avis')).length;
 ---
 <Base
-  titre="Miroiterie du Valois — Vitrier à Crépy-en-Valois (60) & 95"
-  description="Vitrier miroitier dans l’Oise et le Val-d’Oise : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit 1 h."
+  titre="Miroiterie du Valois — Vitrier à Crépy-en-Valois (60) & IDF"
+  description="Vitrier miroitier dans l’Oise et en Île-de-France : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit 1 h."
   jsonld={[schemaFaq(faq)]}
 >
   <section class="hero hero--accueil verre">
     <div class="wrap">
       <p class="hero__marque">Miroiterie du Valois<span>.</span></p>
-      <h1>Miroitier-vitrier dans l’Oise et le Val-d’Oise — dépannage d’urgence 7j/7</h1>
+      <h1>Miroitier-vitrier dans l’Oise et en Île-de-France — dépannage d’urgence 7j/7</h1>
       <div class="hero__boites">
         <a href="/services/miroirs-sur-mesure/"><Icone nom="miroir" /><strong>Miroiterie</strong></a>
         <a href="/services/vitrage/"><Icone nom="vitrage" /><strong>Vitrerie</strong></a>
@@ -52,7 +52,7 @@ const nbAvis = (await getCollection('avis')).length;
       <p class="surtitre">À propos</p>
       <h2>Qui sommes-nous ?</h2>
       <h3>Miroiterie du Valois : votre artisan vitrier miroitier</h3>
-      <p class="chapo chapo--italique">La Miroiterie du Valois est une entreprise artisanale spécialisée dans la vitrerie, la miroiterie et la pose de produits verriers sur mesure. Basée à {site.adresse.ville}, elle intervient chez les particuliers, commerçants, syndics et copropriétés de l’Oise, du Val-d’Oise et de toute l’Île-de-France.</p>
+      <p class="chapo chapo--italique">La Miroiterie du Valois est une entreprise artisanale spécialisée dans la vitrerie, la miroiterie et la pose de produits verriers sur mesure. Basée à {site.adresse.ville}, elle intervient chez les particuliers, commerçants, syndics et copropriétés de l’Oise et de toute l’Île-de-France.</p>
       <p>Derrière la Miroiterie du Valois, un artisan qualifié fort de <strong>{site.experience.texte}</strong> dans les métiers du verre : un savoir-faire acquis chantier après chantier, du simple remplacement de vitre aux projets sur mesure.</p>
       <ul class="coches">
         <li>Dépannage d’urgence 7j/7 : bris de glace, vitrine, mise en sécurité</li>
@@ -76,16 +76,16 @@ const nbAvis = (await getCollection('avis')).length;
       <div>
         <p class="surtitre">Zones d’intervention</p>
         <h2>Nos zones d’intervention</h2>
-        <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout le département de l’Oise et dans tout le Val-d’Oise. Nous nous déplaçons aussi dans {site.zones.secondaire}.</p>
+        <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout le département de l’Oise et en Île-de-France.</p>
         <div class="actions">
           <a class="btn btn--marine" href="/zone-intervention/oise/"><Icone nom="carte" /> Vitrier dans l’Oise (60)</a>
-          <a class="btn btn--contour" href="/zone-intervention/val-d-oise/"><Icone nom="carte" /> Vitrier dans le Val-d’Oise (95)</a>
+          <a class="btn btn--contour" href="/zone-intervention/ile-de-france/"><Icone nom="carte" /> Vitrier en Île-de-France</a>
         </div>
       </div>
       <div>
         <h3>Quelques villes desservies</h3>
         <ul class="puces">
-          {[...site.zones.villesOise, ...site.zones.villesValDOise].map((v) => <li>{v}</li>)}
+          {[...site.zones.villesOise, ...site.zones.villesIleDeFrance].map((v) => <li>{v}</li>)}
         </ul>
       </div>
     </div>

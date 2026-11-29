@@ -9,7 +9,7 @@ import { site, telLien } from '../config/site';
 import { getCollection } from 'astro:content';
 
 interface Props {
-  dep: 'oise' | 'val-d-oise';
+  dep: 'oise' | 'ile-de-france';
   titre: string;
   description: string;
   h1: string;
@@ -40,7 +40,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 
   <section class="section">
     <div class="wrap">
-      <h2>Nos services {zone.article} ({zone.code})</h2>
+      <h2>Nos services {zone.article}{zone.code && ` (${zone.code})`}</h2>
       <CartesServices />
     </div>
   </section>

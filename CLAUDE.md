@@ -17,6 +17,8 @@ Urgence 7j/7, joignable 24h/24 · 10 ans d'expérience (confirmé par Yann le 29
 Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 30 min » (présents dans le deck partenaires mais non validés pour le site).
 
 ## Choix de Yann (29/11/2026)
+- **Zones ciblées : Oise (60) + Île-de-France** (remplace « Oise + Val-d'Oise » du brief). Hubs : `/zone-intervention/oise/` et `/zone-intervention/ile-de-france/`.
+- Service « Fenêtres & volets roulants » : toujours préciser « volets roulants ».
 - Boutons d'appel : afficher le numéro (pas « Appeler Yann »).
 - Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).

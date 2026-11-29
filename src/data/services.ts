@@ -37,10 +37,10 @@ export const services: Service[] = [
     slug: 'bris-de-glace',
     nom: 'Bris de glace et dépannage vitrerie d’urgence',
     court: 'Bris de glace',
-    titre: 'Bris de glace et vitrier d’urgence 7j/7 | Oise & 95',
+    titre: 'Bris de glace et vitrier d’urgence 7j/7 | Oise & IDF',
     description:
-      'Vitre cassée, effraction, vandalisme : mise en sécurité et remplacement du vitrage 7j/7 dans l’Oise et le Val-d’Oise. Devis gratuit sous 1 h.',
-    h1: 'Bris de glace dans l’Oise et le Val-d’Oise',
+      'Vitre cassée, effraction, vandalisme : mise en sécurité et remplacement du vitrage 7j/7 dans l’Oise et en Île-de-France. Devis gratuit sous 1 h.',
+    h1: 'Bris de glace dans l’Oise et en Île-de-France',
     resume: 'Vitre cassée, effraction ou vandalisme : mise en sécurité puis remplacement, 7 j/7.',
     icone: 'urgence',
     urgence: true,
@@ -90,10 +90,10 @@ export const services: Service[] = [
     slug: 'vitrine-de-magasin',
     nom: 'Vitrine de magasin',
     court: 'Vitrine de magasin',
-    titre: 'Remplacement de vitrine de magasin | Oise & Val-d’Oise',
+    titre: 'Remplacement de vitrine de magasin | Oise & Île-de-France',
     description:
-      'Vitrine brisée ou vandalisée : mise en sécurité et remplacement pour commerces, syndics et copropriétés dans l’Oise et le Val-d’Oise. 7j/7.',
-    h1: 'Vitrine de magasin dans l’Oise et le Val-d’Oise',
+      'Vitrine brisée ou vandalisée : mise en sécurité et remplacement pour commerces, syndics et copropriétés dans l’Oise et en Île-de-France. 7j/7.',
+    h1: 'Vitrine de magasin dans l’Oise et en Île-de-France',
     resume: 'Vitrines brisées ou vandalisées : sécurisation et remplacement pour les commerces.',
     icone: 'vitrine',
     urgence: true,
@@ -139,10 +139,10 @@ export const services: Service[] = [
     slug: 'vitrage',
     nom: 'Remplacement de simple et double vitrage',
     court: 'Simple & double vitrage',
-    titre: 'Remplacement simple et double vitrage | Oise & 95',
+    titre: 'Remplacement simple et double vitrage | Oise & IDF',
     description:
-      'Remplacement de vitre et de double vitrage, toutes dimensions : fenêtres, portes, baies vitrées. Vitrier dans l’Oise et le Val-d’Oise. Devis gratuit.',
-    h1: 'Simple et double vitrage dans l’Oise et le Val-d’Oise',
+      'Remplacement de vitre et de double vitrage, toutes dimensions : fenêtres, portes, baies vitrées. Vitrier dans l’Oise et en Île-de-France. Devis gratuit.',
+    h1: 'Simple et double vitrage dans l’Oise et en Île-de-France',
     resume: 'Remplacement et pose de vitres et de doubles vitrages, toutes dimensions.',
     icone: 'vitrage',
     intro: [
@@ -192,10 +192,10 @@ export const services: Service[] = [
     slug: 'miroirs-sur-mesure',
     nom: 'Miroirs sur mesure',
     court: 'Miroirs sur mesure',
-    titre: 'Miroir sur mesure : découpe et pose | Oise & Val-d’Oise',
+    titre: 'Miroir sur mesure : découpe et pose | Oise & Île-de-France',
     description:
-      'Miroirs sur mesure pour salle de bain, entrée, dressing, porte ou salle de sport : découpe, façonnage et pose dans l’Oise et le Val-d’Oise.',
-    h1: 'Miroirs sur mesure dans l’Oise et le Val-d’Oise',
+      'Miroirs sur mesure pour salle de bain, entrée, dressing, porte ou salle de sport : découpe, façonnage et pose dans l’Oise et en Île-de-France.',
+    h1: 'Miroirs sur mesure dans l’Oise et en Île-de-France',
     resume: 'Découpe, façonnage et pose de miroirs à vos dimensions, du placard à la salle de sport.',
     icone: 'miroir',
     intro: [
@@ -244,10 +244,10 @@ export const services: Service[] = [
     slug: 'credence-pare-douche',
     nom: 'Crédence et pare-douche sur mesure',
     court: 'Crédence & pare-douche',
-    titre: 'Crédence et pare-douche sur mesure | Oise & 95',
+    titre: 'Crédence et pare-douche sur mesure | Oise & IDF',
     description:
-      'Crédences en verre laqué ou miroir, pare-douches et parois vitrées sur mesure pour cuisine et salle de bain, dans l’Oise et le Val-d’Oise.',
-    h1: 'Crédence et pare-douche dans l’Oise et le Val-d’Oise',
+      'Crédences en verre laqué ou miroir, pare-douches et parois vitrées sur mesure pour cuisine et salle de bain, dans l’Oise et en Île-de-France.',
+    h1: 'Crédence et pare-douche dans l’Oise et en Île-de-France',
     resume: 'Crédences en verre laqué ou miroir, parois et pare-douches sur mesure.',
     icone: 'credence',
     intro: [
@@ -296,10 +296,10 @@ export const services: Service[] = [
     slug: 'marquise',
     nom: 'Remplacement et nettoyage de marquise',
     court: 'Marquise',
-    titre: 'Remplacement et nettoyage de marquise | Oise & 95',
+    titre: 'Remplacement et nettoyage de marquise | Oise & IDF',
     description:
-      'Remplacement de vitrage et nettoyage de marquise vitrée au-dessus de votre porte d’entrée, dans l’Oise et le Val-d’Oise. Devis gratuit.',
-    h1: 'Marquise vitrée dans l’Oise et le Val-d’Oise',
+      'Remplacement de vitrage et nettoyage de marquise vitrée au-dessus de votre porte d’entrée, dans l’Oise et en Île-de-France. Devis gratuit.',
+    h1: 'Marquise vitrée dans l’Oise et en Île-de-France',
     resume: 'Remplacement du vitrage et nettoyage des marquises au-dessus des entrées.',
     icone: 'marquise',
     intro: [
@@ -341,10 +341,10 @@ export const services: Service[] = [
     slug: 'chatiere-double-vitrage',
     nom: 'Pose de chatière sur double vitrage',
     court: 'Chatière sur vitrage',
-    titre: 'Chatière sur double vitrage : pose | Oise & Val-d’Oise',
+    titre: 'Chatière sur double vitrage : pose | Oise & Île-de-France',
     description:
-      'Double vitrage percé et pose de chatière pour votre chat ou petit chien, sans perdre en isolation. Oise et Val-d’Oise. Devis gratuit sous 1 h.',
-    h1: 'Chatière sur double vitrage dans l’Oise et le Val-d’Oise',
+      'Double vitrage percé et pose de chatière pour votre chat ou petit chien, sans perdre en isolation. Oise et Île-de-France. Devis gratuit sous 1 h.',
+    h1: 'Chatière sur double vitrage dans l’Oise et en Île-de-France',
     resume: 'Fabrication d’un double vitrage percé et pose de la chatière, sans perdre en isolation.',
     icone: 'chatiere',
     intro: [
@@ -386,11 +386,11 @@ export const services: Service[] = [
   {
     slug: 'fenetres-volets-roulants',
     nom: 'Fenêtres et volets roulants',
-    court: 'Fenêtres & volets',
-    titre: 'Fenêtres PVC, alu, bois et volets roulants | Oise & 95',
+    court: 'Fenêtres & volets roulants',
+    titre: 'Fenêtres PVC, alu, bois et volets roulants | Oise & IDF',
     description:
-      'Pose et remplacement de fenêtres PVC, aluminium et bois, réglage de fenêtres, dépannage de volets roulants dans l’Oise et le Val-d’Oise.',
-    h1: 'Fenêtres et volets roulants dans l’Oise et le Val-d’Oise',
+      'Pose et remplacement de fenêtres PVC, aluminium et bois, réglage de fenêtres, dépannage de volets roulants dans l’Oise et en Île-de-France.',
+    h1: 'Fenêtres et volets roulants dans l’Oise et en Île-de-France',
     resume: 'Pose et remplacement de fenêtres, réglage, dépannage de volets roulants.',
     icone: 'fenetre',
     intro: [
@@ -438,10 +438,10 @@ export const services: Service[] = [
     slug: 'verre-sur-mesure',
     nom: 'Verre sur mesure : plateaux, étagères, vitres d’insert',
     court: 'Verre sur mesure',
-    titre: 'Verre sur mesure : plateau, étagère, insert | Oise & 95',
+    titre: 'Verre sur mesure : plateau, étagère, insert | Oise & IDF',
     description:
-      'Découpe de verre sur mesure : plateaux de table, dessus de meuble, étagères, vitres céramiques d’insert et de poêle. Oise et Val-d’Oise.',
-    h1: 'Verre sur mesure dans l’Oise et le Val-d’Oise',
+      'Découpe de verre sur mesure : plateaux de table, dessus de meuble, étagères, vitres céramiques d’insert et de poêle. Oise et Île-de-France.',
+    h1: 'Verre sur mesure dans l’Oise et en Île-de-France',
     resume: 'Plateaux de table, étagères, dessus de meuble et vitres d’insert à vos dimensions.',
     icone: 'verre',
     intro: [

@@ -1,0 +1,17 @@
+---
+import Hub from '../../components/Hub.astro';
+import { site } from '../../config/site';
+---
+<Hub
+  dep="ile-de-france"
+  titre="Vitrier Île-de-France : urgence 7j/7 | Miroiterie du Valois"
+  description="Vitrier miroitier en Île-de-France : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit sous 1 h."
+  h1="Vitrier en Île-de-France"
+  intro={[
+    'La Miroiterie du Valois intervient en Île-de-France, de Paris au Val-d’Oise et à la Seine-Saint-Denis : Argenteuil, Gonesse, Roissy-en-France, Saint-Denis, Aulnay-sous-Bois, Tremblay-en-France et bien d’autres communes.',
+    `Basés à ${site.adresse.ville}, dans l’Oise toute proche, nous nous déplaçons pour les dépannages d’urgence comme pour les projets sur mesure : vitrage, vitrine de magasin, miroirs, crédences, marquises.`,
+  ]}
+  titreVilles="Communes d’Île-de-France où nous intervenons"
+  noteVilles="Quelques communes desservies :"
+  villes={site.zones.villesIleDeFrance}
+/>

@@ -56,7 +56,7 @@ const villes = defineCollection({
   schema: z.object({
     nom: z.string(),
     codePostal: z.string(),
-    departement: z.enum(['oise', 'val-d-oise']),
+    departement: z.enum(['oise', 'ile-de-france']),
     titre: z.string().max(60),
     description: z.string().max(155),
     publie: z.boolean().default(false),
