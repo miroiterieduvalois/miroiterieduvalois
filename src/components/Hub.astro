@@ -32,7 +32,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       <h1 class="espace-haut">{h1}</h1>
       {intro.map((p) => <p class="hero__texte">{p}</p>)}
       <div class="actions">
-        <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+        <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
         <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
       </div>
     </div>

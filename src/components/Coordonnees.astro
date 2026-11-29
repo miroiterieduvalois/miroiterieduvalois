@@ -3,7 +3,7 @@ import { site, telLien, mailLien, whatsappLien } from '../config/site';
 import Icone from './Icone.astro';
 ---
 <div class="actions">
-  <a class="btn btn--marine" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+  <a class="btn btn--marine" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
   {whatsappLien && <a class="btn btn--contour" href={whatsappLien}><Icone nom="whatsapp" /> WhatsApp</a>}
 </div>
 <ul class="infos">

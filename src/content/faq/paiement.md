@@ -1,6 +1,6 @@
 ---
 question: "Quelles sont vos conditions de paiement ?"
-ordre: 5
+ordre: 10
 accueil: false
 ---
 

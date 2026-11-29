@@ -300,3 +300,23 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .infos__ico svg { width: 20px; height: 20px; }
 .infos strong { display: block; color: var(--marine); font-size: 1.05rem; }
 .section--marine .btn--plein, .section--marine .btn--plein:hover { color: var(--marine); }
+.logo-img { display: inline-flex; align-items: center; line-height: 0; padding: 4px 0; }
+.logo-img img { height: 46px; width: auto; }
+.pied .logo-img { margin-bottom: 14px; }
+.pied .logo-img img { height: 54px; }
+@media (max-width: 380px) { .logo-img img { height: 40px; } }
+
+/* Accueil : services simples en 3 colonnes complètes */
+.services-simples { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .services-simples { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.services-simples li { background: var(--blanc); border: 1px solid var(--ligne); padding: 30px 22px; text-align: center; }
+.services-simples h3 { margin-bottom: 6px; font-size: 1.55rem; }
+.services-simples p { margin: 0; color: var(--texte-doux); font-size: .97rem; }
+
+/* Bandeau chiffres clés */
+.chiffres-section { padding: 36px 0; background: var(--blanc); border-bottom: 1px solid var(--ligne); }
+.chiffres { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center; }
+@media (min-width: 860px) { .chiffres { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.chiffres strong { display: block; font: 700 clamp(2rem, 4.5vw, 2.8rem)/1.05 var(--titre); color: var(--marine); }
+.chiffres span { font-size: .95rem; color: var(--texte-doux); }
+.chapo--italique { font-style: italic; }

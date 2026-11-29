@@ -32,7 +32,7 @@ const nav = [
   { nom: 'Oise (60)', url: '/zone-intervention/oise/' },
   { nom: 'Val-d’Oise (95)', url: '/zone-intervention/val-d-oise/' },
   { nom: 'Avis', url: '/avis/' },
-  { nom: 'FAQ', url: '/faq/' },
+  { nom: 'FAQ', url: '/#faq' },
   { nom: 'Contact', url: '/contact/' },
 ];
 const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsWith(url)) ? 'page' : undefined);
@@ -126,7 +126,7 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
               <li><a href="/devis/">Devis gratuit</a></li>
               <li><a href="/tarifs/">Comment est calculé votre devis</a></li>
               <li><a href="/avis/">Avis clients</a></li>
-              <li><a href="/faq/">Questions fréquentes</a></li>
+              <li><a href="/#faq">Questions fréquentes</a></li>
               <li><a href="/contact/">Contact</a></li>
             </ul>
           </div>
@@ -142,7 +142,7 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
     </footer>
 
     <div class:list={['barre-appel', { 'barre-appel--wa': whatsappLien }]}>
-      <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+      <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
       {whatsappLien && <a class="btn btn--contour barre-appel__wa" href={whatsappLien}>WhatsApp</a>}
       <a class="btn btn--marine barre-appel__devis" href="/devis/">Devis gratuit</a>
     </div>

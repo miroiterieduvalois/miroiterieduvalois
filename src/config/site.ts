@@ -62,6 +62,12 @@ export const site = {
     tarifs: 'Tarifs clairs',
   },
 
+  /** Confirmé par Yann le 29/11/2026 (présentation « Deck Miroiterie du Valois »). */
+  experience: {
+    annees: 10,
+    texte: '10 ans d’expérience',
+  },
+
   paiement:
     'Acompte de 50 % exigé à la validation du devis. Le solde est dû à l’issue de l’intervention, avant départ du chantier.',
 

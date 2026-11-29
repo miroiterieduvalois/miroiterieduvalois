@@ -87,6 +87,55 @@ export const services: Service[] = [
     ],
   },
   {
+    slug: 'vitrine-de-magasin',
+    nom: 'Vitrine de magasin',
+    court: 'Vitrine de magasin',
+    titre: 'Remplacement de vitrine de magasin | Oise & Val-d’Oise',
+    description:
+      'Vitrine brisée ou vandalisée : mise en sécurité et remplacement pour commerces, syndics et copropriétés dans l’Oise et le Val-d’Oise. 7j/7.',
+    h1: 'Vitrine de magasin dans l’Oise et le Val-d’Oise',
+    resume: 'Vitrines brisées ou vandalisées : sécurisation et remplacement pour les commerces.',
+    icone: 'vitrine',
+    urgence: true,
+    pourQui: 'Commerçants, restaurateurs, syndics, gestionnaires et copropriétés.',
+    intro: [
+      'Pour un commerce, une vitrine cassée, c’est un local ouvert, une image dégradée et parfois une fermeture forcée. Il faut sécuriser vite, puis remplacer proprement.',
+      'La Miroiterie du Valois intervient pour les commerçants, les syndics et les copropriétés : vitrines de magasin, portes d’entrée vitrées de boutique ou d’immeuble, après effraction, vandalisme ou accident.',
+    ],
+    inclus: [
+      'La mise en sécurité après effraction ou vandalisme, avec pose provisoire si nécessaire.',
+      'Le remplacement du vitrage de la vitrine ou de la porte, toutes dimensions.',
+      'Le choix d’un verre adapté à un local recevant du public, comme le verre feuilleté.',
+      'Le nettoyage du chantier pour une réouverture rapide.',
+    ],
+    quandAppeler: [
+      'Votre vitrine a été brisée lors d’un cambriolage ou d’une tentative d’effraction.',
+      'Un acte de vandalisme a fissuré ou étoilé le vitrage.',
+      'Un véhicule ou un objet a heurté la devanture.',
+      'Une porte d’entrée vitrée d’immeuble est cassée.',
+    ],
+    deroule: [
+      'Appelez-nous : nous évaluons l’urgence par téléphone et sur photo.',
+      'Vous recevez votre devis gratuit sous 1 h.',
+      'Nous sécurisons la devanture, puis posons le vitrage définitif.',
+      'Le solde est réglé à la fin de l’intervention, facture détaillée à l’appui.',
+    ],
+    faq: [
+      {
+        q: 'Intervenez-vous pour les syndics et les copropriétés ?',
+        r: 'Oui. Nous intervenons pour les portes vitrées d’immeuble, les marquises et les parties communes, à la demande du syndic ou du gestionnaire.',
+      },
+      {
+        q: 'Pouvez-vous sécuriser la vitrine le jour même ?',
+        r: 'Le dépannage d’urgence est assuré 7 j/7. Appelez-nous dès le constat : nous vous indiquons au téléphone quand nous pouvons intervenir.',
+      },
+      {
+        q: 'Quel verre choisir pour une vitrine ?',
+        r: 'Le verre feuilleté est le plus courant pour les vitrines : en cas de choc, il reste en place. Nous vous conseillons selon la taille et l’exposition de votre devanture.',
+      },
+    ],
+  },
+  {
     slug: 'vitrage',
     nom: 'Remplacement de simple et double vitrage',
     court: 'Simple & double vitrage',
@@ -136,55 +185,6 @@ export const services: Service[] = [
       {
         q: 'Travaillez-vous sur des fenêtres anciennes en bois ?',
         r: 'Oui. Nous posons notamment du verre antique ou cathédrale sur mastic, adapté aux menuiseries anciennes.',
-      },
-    ],
-  },
-  {
-    slug: 'vitrine-de-magasin',
-    nom: 'Vitrine de magasin',
-    court: 'Vitrine de magasin',
-    titre: 'Remplacement de vitrine de magasin | Oise & Val-d’Oise',
-    description:
-      'Vitrine brisée ou vandalisée : mise en sécurité et remplacement pour commerces, syndics et copropriétés dans l’Oise et le Val-d’Oise. 7j/7.',
-    h1: 'Vitrine de magasin dans l’Oise et le Val-d’Oise',
-    resume: 'Vitrines brisées ou vandalisées : sécurisation et remplacement pour les commerces.',
-    icone: 'vitrine',
-    urgence: true,
-    pourQui: 'Commerçants, restaurateurs, syndics, gestionnaires et copropriétés.',
-    intro: [
-      'Pour un commerce, une vitrine cassée, c’est un local ouvert, une image dégradée et parfois une fermeture forcée. Il faut sécuriser vite, puis remplacer proprement.',
-      'La Miroiterie du Valois intervient pour les commerçants, les syndics et les copropriétés : vitrines de magasin, portes d’entrée vitrées de boutique ou d’immeuble, après effraction, vandalisme ou accident.',
-    ],
-    inclus: [
-      'La mise en sécurité après effraction ou vandalisme, avec pose provisoire si nécessaire.',
-      'Le remplacement du vitrage de la vitrine ou de la porte, toutes dimensions.',
-      'Le choix d’un verre adapté à un local recevant du public, comme le verre feuilleté.',
-      'Le nettoyage du chantier pour une réouverture rapide.',
-    ],
-    quandAppeler: [
-      'Votre vitrine a été brisée lors d’un cambriolage ou d’une tentative d’effraction.',
-      'Un acte de vandalisme a fissuré ou étoilé le vitrage.',
-      'Un véhicule ou un objet a heurté la devanture.',
-      'Une porte d’entrée vitrée d’immeuble est cassée.',
-    ],
-    deroule: [
-      'Appelez-nous : nous évaluons l’urgence par téléphone et sur photo.',
-      'Vous recevez votre devis gratuit sous 1 h.',
-      'Nous sécurisons la devanture, puis posons le vitrage définitif.',
-      'Le solde est réglé à la fin de l’intervention, facture détaillée à l’appui.',
-    ],
-    faq: [
-      {
-        q: 'Intervenez-vous pour les syndics et les copropriétés ?',
-        r: 'Oui. Nous intervenons pour les portes vitrées d’immeuble, les marquises et les parties communes, à la demande du syndic ou du gestionnaire.',
-      },
-      {
-        q: 'Pouvez-vous sécuriser la vitrine le jour même ?',
-        r: 'Le dépannage d’urgence est assuré 7 j/7. Appelez-nous dès le constat : nous vous indiquons au téléphone quand nous pouvons intervenir.',
-      },
-      {
-        q: 'Quel verre choisir pour une vitrine ?',
-        r: 'Le verre feuilleté est le plus courant pour les vitrines : en cas de choc, il reste en place. Nous vous conseillons selon la taille et l’exposition de votre devanture.',
       },
     ],
   },
@@ -241,51 +241,54 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'credence',
-    nom: 'Installation de crédence',
-    court: 'Crédence',
-    titre: 'Crédence en verre ou miroir sur mesure | Oise & 95',
+    slug: 'credence-pare-douche',
+    nom: 'Crédence et pare-douche sur mesure',
+    court: 'Crédence & pare-douche',
+    titre: 'Crédence et pare-douche sur mesure | Oise & 95',
     description:
-      'Pose de crédence sur mesure en verre laqué ou miroir pour cuisine et salle de bain, dans l’Oise et le Val-d’Oise. Devis gratuit sous 1 h.',
-    h1: 'Crédence sur mesure dans l’Oise et le Val-d’Oise',
-    resume: 'Crédences en verre laqué ou miroir, sur mesure, pour cuisine et salle de bain.',
+      'Crédences en verre laqué ou miroir, pare-douches et parois vitrées sur mesure pour cuisine et salle de bain, dans l’Oise et le Val-d’Oise.',
+    h1: 'Crédence et pare-douche dans l’Oise et le Val-d’Oise',
+    resume: 'Crédences en verre laqué ou miroir, parois et pare-douches sur mesure.',
     icone: 'credence',
     intro: [
-      'La crédence protège le mur derrière le plan de travail ou le lavabo. En verre, elle se nettoie d’un coup d’éponge et donne un aspect net et lumineux.',
-      'La Miroiterie du Valois réalise et pose des crédences sur mesure pour la cuisine et la salle de bain, ajustées à votre plan de travail et à vos prises électriques.',
+      'Dans la cuisine comme dans la salle de bain, le verre protège les murs, se nettoie d’un coup d’éponge et apporte de la lumière. Encore faut-il qu’il soit taillé exactement à vos dimensions.',
+      'La Miroiterie du Valois réalise et pose des crédences sur mesure en verre laqué ou en miroir, ainsi que des pare-douches et parois vitrées sur mesure. Nous remplaçons aussi les portes et parois de douche cassées ou abîmées.',
     ],
     inclus: [
-      'La prise de mesures, y compris l’emplacement des prises et interrupteurs.',
-      'La fabrication de la crédence sur mesure.',
-      'La pose et les finitions.',
+      'La prise de mesures, y compris l’emplacement des prises et interrupteurs pour une crédence.',
+      'La fabrication de la crédence, du pare-douche ou de la paroi sur mesure.',
+      'La pose, les finitions et l’étanchéité.',
+      'Le remplacement d’une porte ou d’une paroi de douche cassée.',
     ],
     quandAppeler: [
-      'Vous installez ou rénovez une cuisine.',
+      'Vous installez ou rénovez une cuisine ou une salle de bain.',
       'Vous voulez remplacer une crédence en faïence difficile à entretenir.',
-      'Vous cherchez une finition facile à nettoyer derrière un lavabo ou une baignoire.',
+      'Vous créez une douche à l’italienne aux dimensions non standard.',
+      'Votre paroi ou porte de douche est cassée, fendue ou abîmée.',
     ],
     deroule: [
-      'Vous nous envoyez une photo de votre mur et les dimensions approximatives.',
+      'Vous nous envoyez une photo et les dimensions approximatives.',
       'Vous recevez votre devis gratuit sous 1 h.',
-      'Nous prenons les cotes exactes, puis la crédence est fabriquée sur mesure.',
+      'Nous prenons les cotes exactes, puis la pièce est fabriquée sur mesure.',
       'Nous la posons ; le solde est réglé en fin d’intervention.',
     ],
     options: [
-      { titre: 'Verre laqué', texte: 'Une surface lisse et colorée, facile à entretenir.' },
-      { titre: 'Miroir', texte: 'Pour agrandir visuellement la pièce et refléter la lumière.' },
+      { titre: 'Crédence en verre laqué', texte: 'Une surface lisse et colorée, facile à entretenir.' },
+      { titre: 'Crédence miroir', texte: 'Pour agrandir visuellement la pièce et refléter la lumière.' },
+      { titre: 'Pare-douche et paroi', texte: 'Fabriqués à vos dimensions, pour une douche bien protégée.' },
     ],
     faq: [
       {
         q: 'Quels matériaux proposez-vous pour une crédence ?',
-        r: 'Nous posons des crédences en verre laqué et en miroir, réalisées sur mesure.',
+        r: 'Nous posons des crédences en verre laqué et en miroir, réalisées sur mesure, pour la cuisine comme pour la salle de bain.',
       },
       {
-        q: 'Les prises électriques sont-elles prises en compte ?',
-        r: 'Oui. Leur emplacement est relevé lors de la prise de mesures pour que la crédence soit fabriquée aux bonnes cotes.',
+        q: 'Pouvez-vous remplacer uniquement la porte de douche ?',
+        r: 'Oui. Nous remplaçons les portes et parois de douche cassées ou abîmées.',
       },
       {
-        q: 'Posez-vous aussi des crédences dans la salle de bain ?',
-        r: 'Oui, nous posons des crédences sur mesure dans la cuisine comme dans la salle de bain.',
+        q: 'Quand faut-il vous appeler pendant une rénovation ?',
+        r: 'Dès que le carrelage ou le plan de travail est posé : nous prenons alors les cotes exactes avant la fabrication.',
       },
     ],
   },
@@ -377,52 +380,6 @@ export const services: Service[] = [
       {
         q: 'Sur quelles menuiseries posez-vous une chatière ?',
         r: 'Sur les portes, portes-fenêtres et fenêtres équipées de double vitrage, toutes dimensions. Nous le vérifions avec vous lors du devis.',
-      },
-    ],
-  },
-  {
-    slug: 'pare-douche',
-    nom: 'Pare-douche et paroi de douche sur mesure',
-    court: 'Pare-douche',
-    titre: 'Pare-douche et paroi vitrée sur mesure | Oise & 95',
-    description:
-      'Fabrication et pose de pare-douche et de parois vitrées sur mesure, remplacement de porte de douche cassée. Oise et Val-d’Oise. Devis gratuit.',
-    h1: 'Pare-douche sur mesure dans l’Oise et le Val-d’Oise',
-    resume: 'Pare-douches et parois vitrées sur mesure, remplacement de portes de douche.',
-    icone: 'douche',
-    intro: [
-      'Les douches modernes sont rarement aux dimensions standard : une paroi sur mesure épouse exactement votre espace et évite les éclaboussures.',
-      'La Miroiterie du Valois fabrique et pose des pare-douches et des parois vitrées sur mesure, et remplace les portes et parois de douche cassées ou abîmées.',
-    ],
-    inclus: [
-      'La prise de mesures dans votre salle de bain.',
-      'La fabrication du pare-douche ou de la paroi sur mesure.',
-      'La pose et les finitions d’étanchéité.',
-      'Le remplacement d’une porte ou d’une paroi de douche cassée.',
-    ],
-    quandAppeler: [
-      'Vous créez une douche à l’italienne ou rénovez votre salle de bain.',
-      'Votre paroi ou porte de douche est cassée, fendue ou abîmée.',
-      'Les dimensions de votre douche ne correspondent à aucun modèle standard.',
-    ],
-    deroule: [
-      'Vous nous envoyez une photo de votre douche et ses dimensions approximatives.',
-      'Vous recevez votre devis gratuit sous 1 h.',
-      'Nous prenons les cotes exactes, puis la paroi est fabriquée sur mesure.',
-      'Nous la posons ; le solde est réglé en fin d’intervention.',
-    ],
-    faq: [
-      {
-        q: 'Pouvez-vous remplacer uniquement la porte de douche ?',
-        r: 'Oui. Nous remplaçons les portes et parois de douche cassées ou abîmées.',
-      },
-      {
-        q: 'Le pare-douche est-il fait sur mesure ?',
-        r: 'Oui. Nous prenons les cotes exactes chez vous et le pare-douche est fabriqué à vos dimensions.',
-      },
-      {
-        q: 'Intervenez-vous pendant une rénovation de salle de bain ?',
-        r: 'Oui. Contactez-nous dès que le carrelage est posé pour programmer la prise de mesures.',
       },
     ],
   },

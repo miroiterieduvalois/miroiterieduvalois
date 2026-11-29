@@ -27,7 +27,23 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Redirections 301 (anciennes URL WordPress à ajouter ici si besoin)
+# Redirections 301
+[[redirects]]
+  from = "/services/credence/"
+  to = "/services/credence-pare-douche/"
+  status = 301
+
+[[redirects]]
+  from = "/services/pare-douche/"
+  to = "/services/credence-pare-douche/"
+  status = 301
+
+[[redirects]]
+  from = "/faq/"
+  to = "/#faq"
+  status = 301
+
+# Exemple pour d'autres anciennes URL :
 # [[redirects]]
 #   from = "/ancienne-page/"
 #   to = "/services/vitrage/"

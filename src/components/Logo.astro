@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../config/site';
+import logo from '../assets/logo-miroiterie-du-valois-blanc.png';
+interface Props { hauteur?: number }
+const { hauteur = 46 } = Astro.props;
 ---
-<a class="logo" href="/" aria-label={`${site.nom}, retour à l’accueil`}>
-  <span class="logo__nom">Miroiterie du Valois</span>
-  <span class="logo__sous">Vitrerie · Dépannage d’urgence</span>
+<a class="logo-img" href="/" aria-label={`${site.nom}, retour à l’accueil`}>
+  <Image src={logo} alt={site.nom} height={hauteur} densities={[1, 2]} loading="eager" format="webp" />
 </a>

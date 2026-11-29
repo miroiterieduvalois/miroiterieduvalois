@@ -1,0 +1,14 @@
+---
+// Cartes simples (icône, titre, description), sans bouton : choix de Yann pour l'accueil.
+import { services } from '../data/services';
+import Icone from './Icone.astro';
+---
+<ul class="services-simples">
+  {services.map((s) => (
+    <li>
+      <span class="carte__ico"><Icone nom={s.icone} /></span>
+      <h3>{s.court}</h3>
+      <p>{s.resume}</p>
+    </li>
+  ))}
+</ul>
