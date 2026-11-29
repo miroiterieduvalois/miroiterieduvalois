@@ -1,2 +1,2 @@
-// Version canonique du domaine (avec www). L'autre version est redirigée par Netlify.
-export const SITE_URL = 'https://www.miroiterieduvalois.fr';
+// Version canonique du domaine (sans www, domaine principal choisi dans Netlify). La version www y est redirigée.
+export const SITE_URL = 'https://miroiterieduvalois.fr';

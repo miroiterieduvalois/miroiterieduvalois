@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.miroiterieduvalois.fr/sitemap.xml
+Sitemap: https://miroiterieduvalois.fr/sitemap.xml

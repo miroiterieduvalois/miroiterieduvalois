@@ -1,6 +1,6 @@
 # Site de la Miroiterie du Valois
 
-Site vitrine statique (Astro) hébergé sur Netlify : **https://www.miroiterieduvalois.fr**
+Site vitrine statique (Astro) hébergé sur Netlify : **https://miroiterieduvalois.fr**
 
 ## Commandes
 ```bash
@@ -57,8 +57,8 @@ Copier `src/content/villes/crepy-en-valois.md`. La page n'est indexée par Googl
 ## Mise en service (une seule fois)
 1. Netlify → *Add new site* → *Import an existing project* → GitHub → `miroiterieduvalois/miroiterieduvalois`. Build : `npm run build`, dossier : `dist` (lus depuis `netlify.toml`).
 2. Netlify → *Forms* → activer la détection des formulaires ; *Form notifications* → email vers miroiterieduvalois@gmail.com. Tester un envoi réel.
-3. Netlify → *Domain management* → ajouter `miroiterieduvalois.fr` ; mettre en principal `www.miroiterieduvalois.fr`.
+3. Netlify → *Domain management* → ajouter `miroiterieduvalois.fr` ; domaine principal : `miroiterieduvalois.fr` (le www y redirige).
 4. OVH → zone DNS : saisir les enregistrements **indiqués par Netlify** ; HTTPS automatique (Let's Encrypt).
-5. Google Search Console : propriété *Domaine*, vérification par enregistrement TXT chez OVH, puis soumettre `https://www.miroiterieduvalois.fr/sitemap.xml`.
-6. Fiche Google : ajouter le site avec `https://www.miroiterieduvalois.fr/?utm_source=google&utm_medium=gbp` (après accord de Yann).
+5. Google Search Console : propriété *Domaine*, vérification par enregistrement TXT chez OVH, puis soumettre `https://miroiterieduvalois.fr/sitemap.xml`.
+6. Fiche Google : ajouter le site avec `https://miroiterieduvalois.fr/?utm_source=google&utm_medium=gbp` (après accord de Yann).
 7. Résilier l'hébergement WordPress OVH seulement après la bascule validée.
