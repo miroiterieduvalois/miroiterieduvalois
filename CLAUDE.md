@@ -4,7 +4,7 @@ Langue du site et des échanges : **français**. Le brief complet est dans `docs
 
 ## Règles absolues
 1. **Ne jamais inventer** : ni avis, ni chantier, ni chiffre, ni tarif, ni certification, ni année d'expérience, ni délai. Toute info absente = `A_CONFIRMER` dans `src/config/site.ts`, et la page concernée reste en `noindex` tant qu'elle l'affiche.
-2. **Pas d'orange.** Palette : marine `#193255`, blanc, bleu clair `#5B8ED4` (+ gris très clair `#f3f6fa`).
+2. **Pas d’orange.** Palette : marine `#193255`, blanc, bleu clair `#5B8ED4` (+ gris très clair `#f3f6fa`). Exception : étoiles d’avis en jaune `#EFCB00` (choix de Yann).
 3. **Une seule source de vérité** pour nom, adresse, téléphone, email, horaires, promesses, zones : `src/config/site.ts`. Aucune coordonnée écrite en dur ailleurs.
 4. **Pas de pages « doorway »** : une page ville n'est indexable que si `publie: true` ET qu'elle a un chantier réel ou un avis réel de la ville, avec des éléments locaux vérifiés. Jamais de texte dupliqué en changeant seulement le nom de la ville.
 5. Chaque modification : branche → aperçu de déploiement Netlify → vérifications → merge sur `main`.

@@ -409,3 +409,13 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .boutons-zones a:hover { background: var(--marine); color: var(--blanc); transform: translateY(-2px); }
 .boutons-zones span { border-color: var(--ligne); color: var(--texte-doux); font-weight: 400; }
 .boutons-zones--grand a { padding: 12px 20px; font-size: 1rem; }
+
+/* Étoiles d'avis en jaune (choix de Yann) : #EFCB00, teinte 51° (pas d'orange) */
+.etoiles, .section--marine .etoiles, .hero .etoiles { color: #efcb00; }
+
+/* Barre d'appel mobile : deux boutons équilibrés sur une ligne */
+.barre-appel { grid-template-columns: 1.15fr 1fr; gap: 8px; }
+.barre-appel .btn { min-height: 50px; padding: 10px 8px; font-size: .95rem; white-space: nowrap; gap: 6px; }
+.barre-appel .btn svg { width: 18px; height: 18px; }
+.barre-appel--wa { grid-template-columns: 1.15fr .8fr 1fr; }
+@media (max-width: 360px) { .barre-appel .btn { font-size: .88rem; padding: 10px 6px; } }
