@@ -11,6 +11,7 @@ const rendus = await Promise.all(liste.map(async (a) => ({ a, Contenu: (await re
   <div class="grille">
     {rendus.map(({ a, Contenu }) => (
       <figure class="avis">
+        <span class="avis__initiale" aria-hidden="true">{a.data.auteur.trim().charAt(0).toUpperCase()}</span>
         <p class="etoiles" aria-label={`Note : ${a.data.note} sur 5`}>{'★'.repeat(a.data.note)}</p>
         <blockquote><Contenu /></blockquote>
         <figcaption><strong>{a.data.auteur}</strong> · avis Google · {fmt.format(a.data.date)}{a.data.ville && ` · ${a.data.ville}`}</figcaption>

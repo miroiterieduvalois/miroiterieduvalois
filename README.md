@@ -34,6 +34,9 @@ Texte de l'avis recopié tel quel.
 ```
 Mettre aussi à jour `google.nombreAvis` et `google.verifieLe` dans `site.ts`.
 
+### Mise à jour automatique des avis
+Une tâche planifiée Claude recopie chaque semaine les nouveaux avis de la fiche Google (procédure : `docs/MAJ-AVIS.md`). Ajout manuel possible ci-dessus.
+
 ### Ajouter une réalisation (chantier réel uniquement)
 1. Photos (WebP ou JPG) dans `src/assets/realisations/`, avec l'accord du client.
 2. Copier `src/content/realisations/modele-realisation.md`, remplir, passer `publie: true`.

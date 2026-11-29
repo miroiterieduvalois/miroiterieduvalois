@@ -241,3 +241,62 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .espace-haut { margin-top: 24px; }
 @media (max-width: 999px) { .entete__devis { display: none; } }
 .hero .btn--contour { color: var(--blanc); }
+
+/* ===== Inspiration maquette : titres « surtitre + trait + GRAND TITRE » ===== */
+.surtitre { display: flex; align-items: center; gap: 14px; font: italic 600 1.45rem/1.1 var(--titre); letter-spacing: 0; text-transform: none; color: var(--bleu-texte); margin-bottom: 8px; }
+.surtitre::after { content: ''; width: 96px; height: 1px; background: var(--bleu); flex: none; }
+.surtitre + h2 { font: 700 clamp(1.55rem, 3.2vw, 2.25rem)/1.15 var(--corps); text-transform: uppercase; letter-spacing: .02em; color: #0f1b2d; margin-bottom: .7em; }
+.section--marine .surtitre + h2 { color: var(--blanc); }
+.section--marine .surtitre::after { background: var(--bleu-pale); }
+
+/* ===== Verre cannelé (fond inspiré de la maquette, 100 % CSS, sans photo) ===== */
+.verre {
+  background-color: var(--marine-fonce);
+  background-image:
+    linear-gradient(180deg, rgba(10, 22, 40, .55), rgba(10, 22, 40, .25) 45%, rgba(10, 22, 40, .6)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0) 0 9px, rgba(255,255,255,.09) 12px, rgba(255,255,255,0) 15px, rgba(0,0,0,.22) 19px, rgba(255,255,255,0) 22px),
+    radial-gradient(ellipse 55% 45% at 28% 38%, rgba(91,142,212,.55), transparent 70%),
+    radial-gradient(ellipse 45% 40% at 76% 62%, rgba(169,198,236,.32), transparent 70%),
+    linear-gradient(180deg, #10233d, #193255 55%, #10233d);
+}
+
+/* ===== Héros d'accueil plein écran ===== */
+.hero--accueil { min-height: calc(100svh - 68px); display: grid; place-items: center; text-align: center; padding: 56px 0 72px; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.hero--accueil .hero__texte, .hero--accueil h1 { margin-left: auto; margin-right: auto; }
+.hero--accueil .actions { justify-content: center; }
+.hero__marque { font: 700 clamp(2.6rem, 8vw, 4.6rem)/1 var(--titre); color: var(--blanc); margin: 0 0 10px; letter-spacing: .01em; }
+.hero__marque span { color: var(--bleu); }
+.hero--accueil h1 { font: 600 clamp(1.15rem, 2.6vw, 1.55rem)/1.35 var(--corps); color: #e2eaf6; max-width: 720px; }
+.hero__tel { display: inline-block; color: var(--blanc); font: 700 1.3rem/1 var(--corps); text-decoration: none; border-bottom: 2px solid var(--bleu); padding-bottom: 6px; margin: 6px 0 30px; }
+.hero__tel:hover { color: var(--bleu-pale); }
+.hero__boites { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 16px; justify-content: center; margin: 0 0 30px; }
+.hero__boites a { display: block; padding: 22px 14px; border: 1px solid rgba(255,255,255,.4); background: rgba(16,35,61,.35); color: var(--blanc); text-decoration: none; transition: border-color .2s, background .2s; }
+.hero__boites a:hover { border-color: var(--bleu); background: rgba(91,142,212,.18); color: var(--blanc); }
+.hero__boites svg { width: 32px; height: 32px; color: var(--bleu-pale); display: block; margin: 0 auto 8px; }
+.hero__boites strong { font: 700 1.25rem/1 var(--titre); letter-spacing: .03em; }
+@media (max-width: 420px) { .hero__boites { grid-template-columns: 1fr 1fr; gap: 10px; } .hero__boites a { padding: 16px 8px; } }
+
+/* ===== Cartes services centrées (style maquette) ===== */
+.carte { text-align: center; padding: 36px 24px 28px; }
+.carte__ico { width: 60px; height: 60px; border-radius: 0; background: var(--marine); margin: 0 auto 16px; }
+.carte .badge { align-self: center; }
+.carte h3 { font-size: 1.6rem; }
+
+/* ===== Avis : carte avec initiale ===== */
+.avis { text-align: center; padding: 28px 24px; box-shadow: 0 2px 14px rgba(16,35,61,.06); border: 0; }
+.avis__initiale { width: 64px; height: 64px; border-radius: 50%; background: var(--marine); color: var(--blanc); display: grid; place-items: center; font: 700 1.6rem/1 var(--titre); margin: 0 auto 10px; }
+.avis blockquote { font-style: italic; }
+.avis blockquote p::before { content: '« '; color: var(--bleu); }
+.avis blockquote p::after { content: ' »'; color: var(--bleu); }
+.section--fond .avis, .avis { background: var(--blanc); }
+
+/* ===== Bandeau CTA verre ===== */
+.cta.verre { padding: 84px 0; }
+
+/* ===== Coordonnées avec pastilles rondes ===== */
+.infos { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; }
+.infos li { display: flex; gap: 14px; align-items: flex-start; }
+.infos__ico { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #e6eefa; color: var(--marine); display: grid; place-items: center; }
+.infos__ico svg { width: 20px; height: 20px; }
+.infos strong { display: block; color: var(--marine); font-size: 1.05rem; }
+.section--marine .btn--plein, .section--marine .btn--plein:hover { color: var(--marine); }

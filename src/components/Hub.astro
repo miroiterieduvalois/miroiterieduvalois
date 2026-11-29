@@ -26,7 +26,7 @@ const pagesVilles = (await getCollection('villes')).filter((v) => v.data.publie 
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
 ---
 <Base titre={titre} description={description} ariane={ariane} arianeDansPage>
-  <section class="hero motif">
+  <section class="hero verre">
     <div class="wrap">
       <Ariane items={[{ nom: 'Accueil', url: '/' }, ...ariane]} />
       <h1 class="espace-haut">{h1}</h1>
