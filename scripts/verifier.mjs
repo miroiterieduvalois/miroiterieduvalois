@@ -10,6 +10,7 @@
 //  - canonical manquante ou relative sur une page indexable
 //  - lien interne cassé
 //  - couleur orange dans le CSS
+//  - tiret long « — » dans le texte des pages
 // Avertissement : attestation d'assurance proche de l'expiration.
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -50,6 +51,8 @@ for (const p of pages) {
   if (p.titre.length > 60) erreurs.push(`${ici} title trop long (${p.titre.length} > 60) « ${p.titre} »`);
   if (!p.desc) erreurs.push(`${ici} meta description manquante`);
   if (p.desc.length > 155) erreurs.push(`${ici} description trop longue (${p.desc.length} > 155)`);
+  const texteVisible = p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+  if (/—|&mdash;|&#8212;/.test(texteVisible)) erreurs.push(`${ici} tiret long « — » interdit (choix de Yann)`);
   if (p.noindex) continue;
   if (p.html.includes('À CONFIRMER')) erreurs.push(`${ici} contient « À CONFIRMER » alors qu’elle est indexable`);
   if (!p.canonique?.startsWith('https://')) erreurs.push(`${ici} canonical absente ou non absolue`);

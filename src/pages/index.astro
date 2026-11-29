@@ -2,28 +2,26 @@
 import Base from '../layouts/Base.astro';
 import ServicesSimples from '../components/ServicesSimples.astro';
 import Processus from '../components/Processus.astro';
-import ListeAvis from '../components/ListeAvis.astro';
+import CarrouselAvis from '../components/CarrouselAvis.astro';
 import ListeFaq from '../components/ListeFaq.astro';
 import Cta from '../components/Cta.astro';
 import Icone from '../components/Icone.astro';
 import { site, telLien } from '../config/site';
 import { chargerFaq } from '../lib/faq';
-import { schemaFaq } from '../lib/schema';
 import { getCollection } from 'astro:content';
 
-const faq = await chargerFaq();
+const faq = await chargerFaq((d) => d.accueil);
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
 const nbAvis = (await getCollection('avis')).length;
 ---
 <Base
-  titre="Miroiterie du Valois — Vitrier à Crépy-en-Valois (60) & IDF"
+  titre="Vitrier miroitier Oise, Île-de-France | Miroiterie du Valois"
   description="Vitrier miroitier dans l’Oise et en Île-de-France : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit 1 h."
-  jsonld={[schemaFaq(faq)]}
 >
   <section class="hero hero--accueil verre">
     <div class="wrap">
       <p class="hero__marque">Miroiterie du Valois<span>.</span></p>
-      <h1>Miroitier-vitrier dans l’Oise et en Île-de-France — dépannage d’urgence 7j/7</h1>
+      <h1>Vitrier miroitier dans l’Oise et en Île-de-France, dépannage d’urgence 7j/7</h1>
       <div class="hero__boites">
         <a href="/services/miroirs-sur-mesure/"><Icone nom="miroir" /><strong>Miroiterie</strong></a>
         <a href="/services/vitrage/"><Icone nom="vitrage" /><strong>Vitrerie</strong></a>
@@ -32,7 +30,7 @@ const nbAvis = (await getCollection('avis')).length;
         <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
         <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
       </div>
-      <p class="hero__note"><span class="etoiles" aria-hidden="true">★★★★★</span> {site.google.note}/5 sur Google · <a href="/avis/">{site.google.nombreAvis} avis clients</a></p>
+      <p class="hero__note"><span class="etoiles" aria-hidden="true">★★★★★</span> {site.google.note}/5 sur Google · <a href="#avis">{site.google.nombreAvis} avis clients</a></p>
     </div>
   </section>
 
@@ -102,13 +100,16 @@ const nbAvis = (await getCollection('avis')).length;
   )}
 
   {nbAvis > 0 && (
-    <section class="section section--fond">
+    <section class="section section--fond" id="avis">
       <div class="wrap">
         <p class="surtitre">Avis clients</p>
         <h2>Ils nous font confiance</h2>
-        <p class="chapo">{site.google.note}/5 sur Google, {site.google.nombreAvis} avis.</p>
-        <ListeAvis max={3} />
-        <p class="actions espace-haut"><a class="btn btn--contour" href="/avis/">Lire les avis clients</a></p>
+        <p class="chapo">{site.google.note}/5 sur Google, {site.google.nombreAvis} avis. Avis recopiés tels quels depuis notre fiche Google.</p>
+        <CarrouselAvis />
+        <div class="actions espace-haut centre">
+          <a class="btn btn--marine" href={site.google.ficheUrl} rel="noopener">Voir tous les avis sur Google</a>
+          <a class="btn btn--contour" href={site.google.laisserAvisUrl} rel="noopener">Laisser un avis</a>
+        </div>
       </div>
     </section>
   )}
@@ -126,6 +127,7 @@ const nbAvis = (await getCollection('avis')).length;
       <p class="surtitre">Questions fréquentes</p>
       <h2>Vos questions, nos réponses</h2>
       <ListeFaq items={faq} />
+      <p class="espace-haut"><a class="btn btn--contour" href="/faq/">Toutes les questions fréquentes</a></p>
     </div>
   </section>
 

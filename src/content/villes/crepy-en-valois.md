@@ -9,7 +9,7 @@ publie: false
 ---
 
 <!--
-BROUILLON — à compléter par Yann avant publication (publie: true) :
+BROUILLON : à compléter par Yann avant publication (publie: true) :
 - un ou plusieurs chantiers réels réalisés à Crépy-en-Valois (avec photos)
 - un avis Google d'un client de Crépy-en-Valois
 - des éléments locaux vérifiés (quartiers, type de bâti, etc.)

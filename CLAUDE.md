@@ -19,12 +19,14 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 ## Choix de Yann (29/11/2026)
 - **Zones ciblées : Oise (60) + Île-de-France** (remplace « Oise + Val-d'Oise » du brief). Hubs : `/zone-intervention/oise/` et `/zone-intervention/ile-de-france/`.
 - Service « Fenêtres & volets roulants » : toujours préciser « volets roulants ».
+- **Pas de tiret long « — »** dans les textes (bloqué par le build).
+- Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.
 - Boutons d'appel : afficher le numéro (pas « Appeler Yann »).
 - Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
 ## Technique
-- Astro (statique, 0 JS client), TypeScript. Netlify (build `npm run build`, dossier `dist`).
+- Astro (statique), TypeScript. Seul JS : `public/js/carrousel.js` (flèches des avis, externe pour la CSP). Netlify (build `npm run build`, dossier `dist`).
 - `npm run build` = build Astro + `scripts/verifier.mjs`, qui génère `sitemap.xml` (pages indexables uniquement) et **fait échouer le build** si : « À CONFIRMER » sur une page indexable, aggregateRating, title > 60 ou description > 155 car., titres/descriptions en double, ≠ 1 `<h1>`, canonical manquante, lien interne cassé, couleur orangée.
 - CSP stricte dans `netlify.toml` : pas de `<script>` ni d'attribut `style=""` en ligne (utiliser des classes CSS).
 - Avis Google : mise à jour hebdomadaire automatique selon `docs/MAJ-AVIS.md` (lecture seule sur la fiche).

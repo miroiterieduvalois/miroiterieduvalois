@@ -5,15 +5,15 @@ import Coordonnees from '../components/Coordonnees.astro';
 import { site } from '../config/site';
 ---
 <Base
-  titre="Devis gratuit vitrier sous 1 h | Miroiterie du Valois"
-  description="Demandez votre devis gratuit de vitrerie ou miroiterie : envoyez une photo et des dimensions, réponse sous 1 h. Oise et Île-de-France."
-  ariane={[{ nom: 'Devis gratuit', url: '/devis/' }]}
+  titre="Devis gratuit et contact vitrier | Miroiterie du Valois"
+  description="Contactez votre vitrier miroitier dans l’Oise et en Île-de-France : devis gratuit sous 1 h, joignable 24h/24 et 7j/7. Envoyez une photo de votre vitre."
+  ariane={[{ nom: 'Devis gratuit et contact', url: '/devis/' }]}
 >
   <section class="section">
     <div class="wrap deux-col">
       <div>
-        <h1>Devis gratuit {site.promesses.delaiDevis}</h1>
-        <p class="chapo">Pour une urgence, appelez directement : c’est le plus rapide. Pour un projet, remplissez le formulaire, si possible avec une photo.</p>
+        <h1>Devis gratuit et contact</h1>
+        <p class="chapo">Votre devis gratuit {site.promesses.delaiDevis}. Pour une urgence, appelez directement : c’est le plus rapide. Pour un projet, remplissez le formulaire, si possible avec une photo de la vitre ou du mur concerné.</p>
         <Coordonnees />
         <h2 class="espace-haut">Conditions de paiement</h2>
         <p class="encart">{site.paiement}</p>

@@ -1,0 +1,28 @@
+---
+// Carrousel des avis Google (10 plus récents). Sans JavaScript : défilement au doigt / à la molette.
+// Avec /js/carrousel.js (fichier externe, compatible CSP) : flèches précédent / suivant.
+import { getCollection, render } from 'astro:content';
+const MAX = 10;
+const liste = (await getCollection('avis')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).slice(0, MAX);
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const rendus = await Promise.all(liste.map(async (a) => ({ a, Contenu: (await render(a)).Content })));
+---
+<div class="carrousel" data-carrousel>
+  <ul class="carrousel__piste" tabindex="0" aria-label="Avis clients Google">
+    {rendus.map(({ a, Contenu }) => (
+      <li class="carrousel__item">
+        <figure class="avis">
+          <span class="avis__initiale" aria-hidden="true">{a.data.auteur.trim().charAt(0).toUpperCase()}</span>
+          <p class="etoiles" aria-label={`Note : ${a.data.note} sur 5`}>{'★'.repeat(a.data.note)}</p>
+          <blockquote><Contenu /></blockquote>
+          <figcaption><strong>{a.data.auteur}</strong> · avis Google · {fmt.format(a.data.date)}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  <div class="carrousel__nav" hidden>
+    <button type="button" class="carrousel__btn" data-prec aria-label="Avis précédents">‹</button>
+    <button type="button" class="carrousel__btn" data-suiv aria-label="Avis suivants">›</button>
+  </div>
+</div>
+<script is:inline src="/js/carrousel.js" defer></script>

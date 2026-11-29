@@ -114,7 +114,7 @@ export const site = {
     // Source : attestation APRIL / ERGO du 20/02/2026. À RENOUVELER : valable jusqu'au 31/12/2026.
     assurance: {
       type: 'Responsabilité civile professionnelle, dont assurance de responsabilité décennale obligatoire',
-      assureur: 'ERGO Versicherung AG, succursale France (ERGO France), 12 bis rue de la Victoire, 75009 Paris — par l’intermédiaire du courtier April Partenaires',
+      assureur: 'ERGO Versicherung AG, succursale France (ERGO France), 12 bis rue de la Victoire, 75009 Paris, par l’intermédiaire du courtier April Partenaires',
       contrat: '26026590789',
       activite: '4.4 Vitrerie, miroiterie',
       couverture: 'Travaux réalisés en France métropolitaine et dans les départements d’outre-mer',
