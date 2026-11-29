@@ -45,7 +45,7 @@ const fin = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new D
       <dl>
         <dt>Hébergeur</dt><dd>{l.hebergeur.nom}</dd>
         <dt>Adresse</dt><dd>{l.hebergeur.adresse}</dd>
-        <dt>Site</dt><dd><a href={l.hebergeur.site} rel="noopener">{l.hebergeur.site}</a></dd>
+        <dt>Site</dt><dd><a href={l.hebergeur.site} target="_blank" rel="noopener">{l.hebergeur.site}<span class="sr-only"> (nouvel onglet)</span></a></dd>
       </dl>
       <h2>Crédits photo</h2>
       <p>{site.credits.fondAccueil.description} : {site.credits.fondAccueil.source}, photographe : {site.credits.fondAccueil.auteur}.</p>

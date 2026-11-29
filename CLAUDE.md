@@ -20,6 +20,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - **Zones ciblées : Oise (60) + Île-de-France** (remplace « Oise + Val-d'Oise » du brief). Hubs : `/zone-intervention/oise/` et `/zone-intervention/ile-de-france/`.
 - Service « Fenêtres & volets roulants » : toujours préciser « volets roulants ».
 - **Pas de tiret long « — »** dans les textes (bloqué par le build).
+- Liens externes (fiche Google, etc.) : `target="_blank" rel="noopener"` + « (nouvel onglet) » pour les lecteurs d'écran (bloqué par le build sinon).
 - Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.
 - Boutons d'appel : afficher le numéro (pas « Appeler Yann »).
 - Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).

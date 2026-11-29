@@ -11,6 +11,7 @@
 //  - lien interne cassé
 //  - couleur orange dans le CSS
 //  - tiret long « — » dans le texte des pages
+//  - lien externe qui ne s'ouvre pas dans un nouvel onglet
 // Avertissement : attestation d'assurance proche de l'expiration.
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -60,6 +61,13 @@ for (const p of pages) {
   if (descs.has(p.desc)) erreurs.push(`${ici} description identique à ${descs.get(p.desc)}`);
   titres.set(p.titre, p.url);
   descs.set(p.desc, p.url);
+}
+
+// Liens externes : toujours dans un nouvel onglet (choix de Yann)
+for (const p of pages) {
+  for (const [balise] of p.html.matchAll(/<a\s[^>]*href="https?:\/\/[^"]*"[^>]*>/g)) {
+    if (!/target="_blank"/.test(balise)) erreurs.push(`${p.url} : lien externe sans target="_blank" → ${balise.slice(0, 90)}`);
+  }
 }
 
 // Liens internes cassés

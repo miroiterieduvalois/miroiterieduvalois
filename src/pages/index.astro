@@ -107,8 +107,8 @@ const nbAvis = (await getCollection('avis')).length;
         <p class="chapo">{site.google.note}/5 sur Google, {site.google.nombreAvis} avis. Avis recopiés tels quels depuis notre fiche Google.</p>
         <CarrouselAvis />
         <div class="actions espace-haut centre">
-          <a class="btn btn--marine" href={site.google.ficheUrl} rel="noopener">Voir tous les avis sur Google</a>
-          <a class="btn btn--contour" href={site.google.laisserAvisUrl} rel="noopener">Laisser un avis</a>
+          <a class="btn btn--marine" href={site.google.ficheUrl} target="_blank" rel="noopener">Voir tous les avis sur Google<span class="sr-only"> (nouvel onglet)</span></a>
+          <a class="btn btn--contour" href={site.google.laisserAvisUrl} target="_blank" rel="noopener">Laisser un avis<span class="sr-only"> (nouvel onglet)</span></a>
         </div>
       </div>
     </section>
