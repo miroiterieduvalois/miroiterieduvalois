@@ -136,8 +136,8 @@ export const site = {
   credits: {
     fondAccueil: {
       description: 'Photo « Texture de verre cannelé avec ombres », en fond de l’accueil et des pages Vitrage et Miroirs sur mesure',
-      source: 'Unsplash (https://unsplash.com/photos/jNOUEeCVKe4), licence Unsplash',
-      auteur: A_CONFIRMER, // lien exact de la photo à retrouver (recherche d'image inversée)
+      source: 'Unsplash (https://unsplash.com/photos/jNOUEeCVKe4), utilisation gratuite sous la Licence Unsplash',
+      auteur: 'Ambitious Studio* | Rick Barrett', // vérifié par Yann sur Unsplash le 29/11/2026 : « Utilisation gratuite sous la Licence Unsplash »
     },
   },
 
