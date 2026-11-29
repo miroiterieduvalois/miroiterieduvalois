@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { site, estConfirme, mailLien, telLien } from '../config/site';
 const l = site.legal;
-const complet = estConfirme([l.adresseSiege, l.assurance, l.mediateur, l.hebergeur]);
+const complet = estConfirme([l.adresseSiege, l.assurance, l.mediateur, l.hebergeur, site.credits]);
 const fin = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(l.assurance.validiteJusquau));
 ---
 <Base
@@ -47,6 +47,8 @@ const fin = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new D
         <dt>Adresse</dt><dd>{l.hebergeur.adresse}</dd>
         <dt>Site</dt><dd><a href={l.hebergeur.site} rel="noopener">{l.hebergeur.site}</a></dd>
       </dl>
+      <h2>Crédits photo</h2>
+      <p>{site.credits.fondAccueil.description} : {site.credits.fondAccueil.source}, photographe : {site.credits.fondAccueil.auteur}.</p>
       <h2>Propriété intellectuelle</h2>
       <p>Les textes, photos et éléments graphiques de ce site sont la propriété de {l.nomCommercial}, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
       <h2>Données personnelles et cookies</h2>

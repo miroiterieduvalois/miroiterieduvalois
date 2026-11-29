@@ -132,6 +132,15 @@ export const site = {
     conservationDonnees: A_CONFIRMER, // proposition : « 3 ans à compter du dernier contact »
   },
 
+  /** Crédits photo (mentions légales). */
+  credits: {
+    fondAccueil: {
+      description: 'Photo de verre cannelé en fond de la page d’accueil',
+      source: 'Unsplash (selon Yann), licence Unsplash',
+      auteur: A_CONFIRMER, // lien exact de la photo à retrouver (recherche d'image inversée)
+    },
+  },
+
   /** Statistiques sans cookie : à activer en phase 3 (outil à choisir). */
   statistiques: {
     cloudflareToken: null as string | null,

@@ -1,52 +1,60 @@
 ---
 import { services } from '../data/services';
+// Les libellés (<label>) servent aussi de titres dans l'email de notification Netlify :
+// ils restent courts et sans astérisque (l'astérisque visuel est ajouté en CSS).
+// Le champ caché « subject » donne l'objet de l'email ; /js/form-devis.js le précise
+// avec le besoin et la ville (ex. « Demande de devis : Bris de glace à Compiègne »).
 ---
-<form class="form" name="devis" method="POST" action="/merci/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="adresse-web">
+<form class="form" name="devis" method="POST" action="/merci/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="adresse-web" data-form-devis>
   <input type="hidden" name="form-name" value="devis" />
+  <input type="hidden" name="subject" value="Demande de devis depuis le site" data-sujet />
   <p class="piege" aria-hidden="true">
-    <label>Ne pas remplir : <input name="adresse-web" tabindex="-1" autocomplete="off" /></label>
+    <label>Ne pas remplir <input name="adresse-web" tabindex="-1" autocomplete="off" /></label>
   </p>
   <p class="mention-rgpd">Les champs marqués <span class="requis">*</span> sont obligatoires.</p>
   <div class="form__ligne">
     <div class="champ">
-      <label for="f-nom">Nom <span class="requis">*</span></label>
-      <input id="f-nom" name="nom" autocomplete="name" required />
+      <label class="oblig" for="f-besoin">Type de besoin</label>
+      <select id="f-besoin" name="besoin" required>
+        <option value="">Choisissez…</option>
+        {services.map((s) => <option>{s.court}</option>)}
+        <option>Autre</option>
+      </select>
     </div>
     <div class="champ">
-      <label for="f-tel">Téléphone <span class="requis">*</span></label>
-      <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required />
-    </div>
-  </div>
-  <div class="form__ligne">
-    <div class="champ">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email" />
-    </div>
-    <div class="champ">
-      <label for="f-ville">Ville de l’intervention <span class="requis">*</span></label>
+      <label class="oblig" for="f-ville">Ville</label>
       <input id="f-ville" name="ville" autocomplete="address-level2" required />
     </div>
   </div>
   <div class="champ">
-    <label for="f-besoin">Type de besoin <span class="requis">*</span></label>
-    <select id="f-besoin" name="besoin" required>
-      <option value="">Choisissez…</option>
-      {services.map((s) => <option>{s.court}</option>)}
-      <option>Autre</option>
-    </select>
+    <label class="oblig" for="f-message">Demande</label>
+    <span class="aide" id="aide-message">Nature du verre, dimensions approximatives, urgence…</span>
+    <textarea id="f-message" name="message" aria-describedby="aide-message" required></textarea>
   </div>
   <div class="champ">
-    <label for="f-message">Votre demande <span class="requis">*</span> <span class="aide">Nature du verre, dimensions approximatives, urgence…</span></label>
-    <textarea id="f-message" name="message" required></textarea>
+    <label for="f-photo">Photo</label>
+    <span class="aide" id="aide-photo">Facultatif : une image, 8 Mo maximum.</span>
+    <input id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="aide-photo" />
+  </div>
+  <div class="form__ligne">
+    <div class="champ">
+      <label class="oblig" for="f-nom">Nom</label>
+      <input id="f-nom" name="nom" autocomplete="name" required />
+    </div>
+    <div class="champ">
+      <label class="oblig" for="f-tel">Téléphone</label>
+      <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required />
+    </div>
   </div>
   <div class="champ">
-    <label for="f-photo">Photo (facultatif) <span class="aide">Une image, 8 Mo maximum.</span></label>
-    <input id="f-photo" name="photo" type="file" accept="image/*" />
+    <label for="f-email">Email</label>
+    <input id="f-email" name="email" type="email" autocomplete="email" />
   </div>
   <div class="champ champ--case">
     <input id="f-rgpd" name="consentement" type="checkbox" value="oui" required />
-    <label for="f-rgpd">J’accepte que mes données soient utilisées pour être recontacté au sujet de ma demande. <span class="requis">*</span></label>
+    <label class="oblig" for="f-rgpd">Consentement RGPD : j’accepte que mes données soient utilisées pour être recontacté au sujet de ma demande.</label>
   </div>
   <button class="btn btn--marine" type="submit">Envoyer ma demande de devis</button>
   <p class="mention-rgpd">Vos données servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni transmises à des tiers, hors notre hébergeur technique. Vous pouvez demander leur suppression à tout moment. <a href="/politique-de-confidentialite/">En savoir plus</a>.</p>
 </form>
+<script is:inline src="/js/form-devis.js" defer></script>
