@@ -106,7 +106,7 @@ export const site = {
     siret: '984 293 639 00014',
     tva: 'TVA non applicable, art. 293 B du CGI',
     directeurPublication: 'Yann Nkounkou',
-    adresseSiege: A_CONFIRMER, // adresse connue (attestation d'assurance) : publication à valider par Yann
+    adresseSiege: '9 rue Claude Debussy, 60800 Crépy-en-Valois', // validée par Yann le 29/11/2026
     // Source : attestation APRIL / ERGO du 20/02/2026. À RENOUVELER : valable jusqu'au 31/12/2026.
     assurance: {
       type: 'Responsabilité civile professionnelle, dont assurance de responsabilité décennale obligatoire',
@@ -122,7 +122,7 @@ export const site = {
     },
     hebergeur: {
       nom: 'Netlify, Inc.',
-      adresse: A_CONFIRMER, // à vérifier sur netlify.com avant mise en ligne
+      adresse: '101 2nd Street, San Francisco, CA 94105, États-Unis', // source : netlify.com/legal/terms-of-use (29/11/2026)
       site: 'https://www.netlify.com',
     },
     conservationDonnees: A_CONFIRMER, // proposition : « 3 ans à compter du dernier contact »
