@@ -34,7 +34,6 @@ export const site = {
     email: 'miroiterieduvalois@gmail.com',
     /** null = WhatsApp non proposé. Mettre le numéro au format international sans + (ex. 33695099428) pour l'activer. */
     whatsapp: null as string | null,
-    prenomArtisan: 'Yann',
   },
 
   /** Adresse : seule la ville est publiée tant que Yann n'a pas validé l'adresse complète. */

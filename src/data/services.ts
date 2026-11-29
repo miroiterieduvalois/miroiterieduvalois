@@ -63,7 +63,7 @@ export const services: Service[] = [
       'Lorsqu’un vitrage fêlé menace de céder.',
     ],
     deroule: [
-      'Vous appelez Yann au téléphone et décrivez la situation (une photo aide beaucoup).',
+      'Vous nous appelez et décrivez la situation (une photo aide beaucoup).',
       'Vous recevez un devis gratuit, envoyé sous 1 h.',
       'Après validation du devis et versement de l’acompte, nous intervenons pour mettre en sécurité puis remplacer le vitrage.',
       'Le solde est réglé à la fin de l’intervention, avant le départ du chantier.',

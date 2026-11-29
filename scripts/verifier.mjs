@@ -54,6 +54,7 @@ for (const p of pages) {
   if (p.desc.length > 155) erreurs.push(`${ici} description trop longue (${p.desc.length} > 155)`);
   const texteVisible = p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   if (/—|&mdash;|&#8212;/.test(texteVisible)) erreurs.push(`${ici} tiret long « — » interdit (choix de Yann)`);
+  if (!/mentions-legales|politique-de-confidentialite/.test(p.url) && /\bYann\b/.test(texteVisible)) erreurs.push(`${ici} prénom « Yann » affiché (choix de Yann : « appelez-nous »)`);
   if (p.noindex) continue;
   if (p.html.includes('À CONFIRMER')) erreurs.push(`${ici} contient « À CONFIRMER » alors qu’elle est indexable`);
   if (!p.canonique?.startsWith('https://')) erreurs.push(`${ici} canonical absente ou non absolue`);

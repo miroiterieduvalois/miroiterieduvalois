@@ -22,7 +22,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - **Pas de tiret long « — »** dans les textes (bloqué par le build).
 - Liens externes (fiche Google, etc.) : `target="_blank" rel="noopener"` + « (nouvel onglet) » pour les lecteurs d'écran (bloqué par le build sinon).
 - Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.
-- Boutons d'appel : afficher le numéro (pas « Appeler Yann »).
+- Boutons d'appel : afficher le numéro. **Aucune mention du prénom « Yann »** sur le site (dire « appelez-nous »), sauf mentions légales et confidentialité (obligation légale : nom de l'exploitant et du directeur de publication). Bloqué par le build.
 - Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
