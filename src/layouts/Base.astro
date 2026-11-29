@@ -100,7 +100,6 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
         <div class="pied__grille">
           <div>
             <Logo />
-            <p>{site.slogan}</p>
             <p>
               <a href={telLien}><strong>{site.contact.telephoneAffiche}</strong></a><br />
               <a href={mailLien}>{site.contact.email}</a><br />
@@ -115,17 +114,12 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
             </ul>
           </div>
           <div>
-            <h2>Zones d’intervention</h2>
+            <h2>Navigation</h2>
             <ul>
-              <li><a href="/zone-intervention/oise/">Vitrier dans l’Oise (60)</a></li>
-              <li><a href="/zone-intervention/ile-de-france/">Vitrier en Île-de-France</a></li>
-            </ul>
-            <h2 class="pied__espace">Informations</h2>
-            <ul>
-              <li><a href="/devis/">Devis gratuit et contact</a></li>
-              <li><a href="/tarifs/">Comment est calculé votre devis</a></li>
-              <li><a href="/#avis">Avis clients</a></li>
-              <li><a href="/faq/">Questions fréquentes</a></li>
+              <li><a href="/">Accueil</a></li>
+              {nav.map((n) => <li><a href={n.url}>{n.nom}</a></li>)}
+              <li><a href="/devis/">Devis gratuit</a></li>
+              <li><a href="/tarifs/">Prix : comment est calculé votre devis</a></li>
             </ul>
           </div>
         </div>

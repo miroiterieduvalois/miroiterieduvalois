@@ -1,14 +1,20 @@
 ---
-// Cartes simples (icône, titre, description), sans bouton : choix de Yann pour l'accueil.
-import { services } from '../data/services';
+// Cartes services identiques sur tout le site : icône, titre, description, sans bouton.
+// La carte entière mène à la page du service (utile pour Google), sans texte « Voir le service ».
+import { services, type Service } from '../data/services';
 import Icone from './Icone.astro';
+interface Props { liste?: Service[]; niveau?: 'h2' | 'h3' }
+const { liste = services, niveau = 'h3' } = Astro.props;
+const H = niveau;
 ---
 <ul class="services-simples">
-  {services.map((s) => (
+  {liste.map((s) => (
     <li>
-      <span class="carte__ico"><Icone nom={s.icone} /></span>
-      <h3>{s.court}</h3>
-      <p>{s.resume}</p>
+      <a href={`/services/${s.slug}/`}>
+        <span class="carte__ico"><Icone nom={s.icone} /></span>
+        <H>{s.court}</H>
+        <p>{s.resume}</p>
+      </a>
     </li>
   ))}
 </ul>

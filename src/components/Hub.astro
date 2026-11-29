@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ariane from './Ariane.astro';
-import CartesServices from './CartesServices.astro';
+import ServicesSimples from './ServicesSimples.astro';
 import Processus from './Processus.astro';
 import Cta from './Cta.astro';
 import Icone from './Icone.astro';
@@ -41,7 +41,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
   <section class="section">
     <div class="wrap">
       <h2>Nos services {zone.article}{zone.code && ` (${zone.code})`}</h2>
-      <CartesServices />
+      <ServicesSimples />
     </div>
   </section>
 
@@ -65,7 +65,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
     </section>
   )}
 
-  <section class="section section--marine motif">
+  <section class="section section--marine verre">
     <div class="wrap">
       <h2>Comment se déroule une intervention</h2>
       <Processus />

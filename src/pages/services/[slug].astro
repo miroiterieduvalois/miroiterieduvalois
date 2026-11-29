@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Ariane from '../../components/Ariane.astro';
-import CartesServices from '../../components/CartesServices.astro';
+import ServicesSimples from '../../components/ServicesSimples.astro';
 import ListeFaq from '../../components/ListeFaq.astro';
 import Cta from '../../components/Cta.astro';
 import Icone from '../../components/Icone.astro';
@@ -19,7 +19,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 const autres = services.filter((x) => x.slug !== s.slug).slice(0, 3);
 ---
 <Base titre={s.titre} description={s.description} ariane={ariane} arianeDansPage jsonld={[schemaService(s.slug), schemaFaq(s.faq)]}>
-  <section class:list={["hero verre", { "hero--photo": s.fondPhoto }]}>
+  <section class="hero verre">
     <div class="wrap">
       <Ariane items={[{ nom: 'Accueil', url: '/' }, ...ariane]} />
       {s.urgence && <p class="hero__slogan espace-haut">Dépannage d’urgence 7 j/7, {site.horaires.texte}</p>}
@@ -57,7 +57,7 @@ const autres = services.filter((x) => x.slug !== s.slug).slice(0, 3);
     </section>
   )}
 
-  <section class="section section--marine motif">
+  <section class="section section--marine verre">
     <div class="wrap">
       <h2>Déroulé de l’intervention</h2>
       <ol class="etapes">{s.deroule.map((e) => <li>{e}</li>)}</ol>
@@ -95,7 +95,7 @@ const autres = services.filter((x) => x.slug !== s.slug).slice(0, 3);
   <section class="section section--fond">
     <div class="wrap">
       <h2>Nos autres services</h2>
-      <CartesServices liste={autres} />
+      <ServicesSimples liste={autres} />
     </div>
   </section>
 
