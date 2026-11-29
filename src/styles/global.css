@@ -335,11 +335,11 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .centre { justify-content: center; }
 
 /* Accueil : photo de verre (choix B de Yann) sous un voile bleu marine */
-.hero--accueil.verre {
+.hero--accueil.verre, .hero--photo.verre {
   background: linear-gradient(180deg, rgba(16,35,61,.55), rgba(16,35,61,.35) 50%, rgba(16,35,61,.65)), url('/fond-verre-800.webp') center / cover no-repeat, var(--marine-fonce);
 }
 @media (min-width: 800px) {
-  .hero--accueil.verre { background: linear-gradient(180deg, rgba(16,35,61,.55), rgba(16,35,61,.35) 50%, rgba(16,35,61,.65)), url('/fond-verre.webp') center / cover no-repeat, var(--marine-fonce); }
+  .hero--accueil.verre, .hero--photo.verre { background: linear-gradient(180deg, rgba(16,35,61,.55), rgba(16,35,61,.35) 50%, rgba(16,35,61,.65)), url('/fond-verre.webp') center / cover no-repeat, var(--marine-fonce); }
 }
 .champ label.oblig::after { content: ' *'; color: var(--marine); }
 .champ > .aide { margin: -2px 0 6px; }

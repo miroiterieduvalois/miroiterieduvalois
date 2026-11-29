@@ -135,8 +135,8 @@ export const site = {
   /** Crédits photo (mentions légales). */
   credits: {
     fondAccueil: {
-      description: 'Photo de verre cannelé en fond de la page d’accueil',
-      source: 'Unsplash (selon Yann), licence Unsplash',
+      description: 'Photo « Texture de verre cannelé avec ombres », en fond de l’accueil et des pages Vitrage et Miroirs sur mesure',
+      source: 'Unsplash (https://unsplash.com/photos/jNOUEeCVKe4), licence Unsplash',
       auteur: A_CONFIRMER, // lien exact de la photo à retrouver (recherche d'image inversée)
     },
   },

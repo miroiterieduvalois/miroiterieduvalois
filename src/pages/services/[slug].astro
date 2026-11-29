@@ -19,7 +19,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 const autres = services.filter((x) => x.slug !== s.slug).slice(0, 3);
 ---
 <Base titre={s.titre} description={s.description} ariane={ariane} arianeDansPage jsonld={[schemaService(s.slug), schemaFaq(s.faq)]}>
-  <section class="hero verre">
+  <section class:list={["hero verre", { "hero--photo": s.fondPhoto }]}>
     <div class="wrap">
       <Ariane items={[{ nom: 'Accueil', url: '/' }, ...ariane]} />
       {s.urgence && <p class="hero__slogan espace-haut">Dépannage d’urgence 7 j/7, {site.horaires.texte}</p>}

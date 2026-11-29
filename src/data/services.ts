@@ -23,6 +23,8 @@ export interface Service {
   resume: string;
   icone: 'urgence' | 'vitrage' | 'vitrine' | 'miroir' | 'credence' | 'marquise' | 'chatiere' | 'douche' | 'fenetre' | 'verre';
   urgence?: boolean;
+  /** Fond photo de verre dans l'en-tête (pages « Miroiterie » et « Vitrerie », choix de Yann). */
+  fondPhoto?: boolean;
   intro: string[];
   inclus: string[];
   quandAppeler: string[];
@@ -145,6 +147,7 @@ export const services: Service[] = [
     h1: 'Simple et double vitrage dans l’Oise et en Île-de-France',
     resume: 'Remplacement et pose de vitres et de doubles vitrages, toutes dimensions.',
     icone: 'vitrage',
+    fondPhoto: true,
     intro: [
       'Un double vitrage embué, une vitre fêlée ou un vieux simple vitrage qui laisse passer le froid : changer le verre suffit souvent, sans remplacer toute la fenêtre.',
       'La Miroiterie du Valois remplace et installe les vitrages de vos fenêtres, portes, baies vitrées, vérandas et cloisons vitrées, en conservant vos menuiseries quand elles sont en bon état.',
@@ -198,6 +201,7 @@ export const services: Service[] = [
     h1: 'Miroirs sur mesure dans l’Oise et en Île-de-France',
     resume: 'Découpe, façonnage et pose de miroirs à vos dimensions, du placard à la salle de sport.',
     icone: 'miroir',
+    fondPhoto: true,
     intro: [
       'Un miroir bien posé agrandit une pièce et apporte de la lumière. Encore faut-il qu’il soit coupé aux bonnes dimensions et fixé solidement.',
       'La Miroiterie du Valois prend les mesures, fait découper et façonner le miroir, puis le pose chez vous : salle de bain, entrée, dressing, porte de placard ou grand mur de salle de sport.',
