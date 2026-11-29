@@ -1,0 +1,7 @@
+---
+interface Props { data: object | object[] }
+const liste = Array.isArray(Astro.props.data) ? Astro.props.data : [Astro.props.data];
+// Échappe "<" pour empêcher toute fermeture prématurée de la balise script.
+const json = (o: object) => JSON.stringify(o).replace(/</g, '\\u003c');
+---
+{liste.map((o) => <script type="application/ld+json" set:html={json(o)} />)}

@@ -1,0 +1,13 @@
+---
+interface Props { items: { nom: string; url: string }[] }
+const { items } = Astro.props;
+---
+<nav class="ariane" aria-label="Fil d’Ariane">
+  <ol>
+    {items.map((it, i) =>
+      i === items.length - 1
+        ? <li><span aria-current="page">{it.nom}</span></li>
+        : <li><a href={it.url}>{it.nom}</a></li>
+    )}
+  </ol>
+</nav>

@@ -1,0 +1,13 @@
+---
+interface Props { items: { q: string; r: string }[]; niveau?: 'h2' | 'h3' }
+const { items, niveau = 'h3' } = Astro.props;
+const H = niveau;
+---
+<div class="faq">
+  {items.map((i) => (
+    <details>
+      <summary><H class="faq__q">{i.q}</H></summary>
+      <div class="faq__rep"><p>{i.r}</p></div>
+    </details>
+  ))}
+</div>

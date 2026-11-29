@@ -1,0 +1,103 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ariane from '../../components/Ariane.astro';
+import CartesServices from '../../components/CartesServices.astro';
+import ListeFaq from '../../components/ListeFaq.astro';
+import Cta from '../../components/Cta.astro';
+import Icone from '../../components/Icone.astro';
+import { site, telLien } from '../../config/site';
+import { services, type Service } from '../../data/services';
+import { schemaService, schemaFaq } from '../../lib/schema';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const ariane = [{ nom: 'Services', url: '/services/' }, { nom: s.court, url: `/services/${s.slug}/` }];
+const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && r.data.service === s.slug);
+const autres = services.filter((x) => x.slug !== s.slug).slice(0, 3);
+---
+<Base titre={s.titre} description={s.description} ariane={ariane} arianeDansPage jsonld={[schemaService(s.slug), schemaFaq(s.faq)]}>
+  <section class="hero motif">
+    <div class="wrap">
+      <Ariane items={[{ nom: 'Accueil', url: '/' }, ...ariane]} />
+      {s.urgence && <p class="hero__slogan espace-haut">Dépannage d’urgence 7 j/7 — {site.horaires.texte}</p>}
+      <h1 class:list={{ 'espace-haut': !s.urgence }}>{s.h1}</h1>
+      {s.intro.map((p) => <p class="hero__texte">{p}</p>)}
+      <div class="actions">
+        <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap deux-col">
+      <div>
+        <h2>Ce qui est inclus</h2>
+        <ul class="coches">{s.inclus.map((i) => <li>{i}</li>)}</ul>
+        {s.pourQui && <p class="encart"><strong>Pour qui ?</strong> {s.pourQui}</p>}
+      </div>
+      <div>
+        <h2>Quand nous appeler ?</h2>
+        <ul class="coches">{s.quandAppeler.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  {s.options && (
+    <section class="section section--fond">
+      <div class="wrap">
+        <h2>Les solutions que nous proposons</h2>
+        <div class="grille">
+          {s.options.map((o) => <div class="carte"><h3>{o.titre}</h3><p>{o.texte}</p></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--marine motif">
+    <div class="wrap">
+      <h2>Déroulé de l’intervention</h2>
+      <ol class="etapes">{s.deroule.map((e) => <li>{e}</li>)}</ol>
+      <p class="espace-haut">Conditions de paiement : {site.paiement}</p>
+    </div>
+  </section>
+
+  {realisations.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Réalisations : {s.court.toLowerCase()}</h2>
+        <ul>{realisations.map((r) => <li>{r.data.titre} — {r.data.ville}</li>)}</ul>
+        <a href="/realisations/">Voir toutes nos réalisations</a>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap deux-col">
+      <div>
+        <h2>Questions fréquentes</h2>
+        <ListeFaq items={s.faq} />
+      </div>
+      <div>
+        <h2>Zone d’intervention</h2>
+        <p>Nous intervenons pour ce service dans tout l’Oise et tout le Val-d’Oise, au départ de {site.adresse.ville}, ainsi que dans {site.zones.secondaire}.</p>
+        <ul class="coches">
+          <li><a href="/zone-intervention/oise/">{s.court} dans l’Oise (60)</a></li>
+          <li><a href="/zone-intervention/val-d-oise/">{s.court} dans le Val-d’Oise (95)</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--fond">
+    <div class="wrap">
+      <h2>Nos autres services</h2>
+      <CartesServices liste={autres} />
+    </div>
+  </section>
+
+  <Cta titre={s.urgence ? 'Une urgence ? Appelez maintenant.' : `Un projet de ${s.court.toLowerCase()} ?`} />
+</Base>

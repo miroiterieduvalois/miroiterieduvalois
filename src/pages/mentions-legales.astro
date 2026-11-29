@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, estConfirme, mailLien, telLien } from '../config/site';
+const l = site.legal;
+const complet = estConfirme([l.adresseSiege, l.assurance, l.mediateur, l.hebergeur]);
+const fin = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(l.assurance.validiteJusquau));
+---
+<Base
+  titre="Mentions légales | Miroiterie du Valois"
+  description="Mentions légales du site de la Miroiterie du Valois : éditeur, SIRET, assurance décennale, médiateur de la consommation, hébergeur."
+  noindex={!complet}
+  ariane={[{ nom: 'Mentions légales', url: '/mentions-legales/' }]}
+>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Mentions légales</h1>
+      <h2>Éditeur du site</h2>
+      <dl>
+        <dt>Nom commercial</dt><dd>{l.nomCommercial}</dd>
+        <dt>Exploitant</dt><dd>{l.exploitant}</dd>
+        <dt>Statut</dt><dd>{l.forme}</dd>
+        <dt>SIRET</dt><dd>{l.siret}</dd>
+        <dt>TVA</dt><dd>{l.tva}</dd>
+        <dt>Adresse</dt><dd>{l.adresseSiege}</dd>
+        <dt>Téléphone</dt><dd><a href={telLien}>{site.contact.telephoneAffiche}</a></dd>
+        <dt>Email</dt><dd><a href={mailLien}>{site.contact.email}</a></dd>
+        <dt>Directeur de la publication</dt><dd>{l.directeurPublication}</dd>
+      </dl>
+      <h2>Assurance professionnelle</h2>
+      <dl>
+        <dt>Garanties</dt><dd>{l.assurance.type}</dd>
+        <dt>Assureur</dt><dd>{l.assurance.assureur}</dd>
+        <dt>N° de contrat</dt><dd>{l.assurance.contrat}</dd>
+        <dt>Activité assurée</dt><dd>{l.assurance.activite}</dd>
+        <dt>Couverture géographique</dt><dd>{l.assurance.couverture}</dd>
+        <dt>Attestation valable jusqu’au</dt><dd>{fin}</dd>
+      </dl>
+      <h2>Médiation de la consommation</h2>
+      <p>Conformément aux articles L. 611-1 et suivants du Code de la consommation, en cas de litige non résolu, le client consommateur peut recourir gratuitement au médiateur suivant :</p>
+      <dl>
+        <dt>Médiateur</dt><dd>{l.mediateur.nom}</dd>
+        <dt>Site</dt><dd>{l.mediateur.site}</dd>
+      </dl>
+      <h2>Hébergeur</h2>
+      <dl>
+        <dt>Hébergeur</dt><dd>{l.hebergeur.nom}</dd>
+        <dt>Adresse</dt><dd>{l.hebergeur.adresse}</dd>
+        <dt>Site</dt><dd><a href={l.hebergeur.site} rel="noopener">{l.hebergeur.site}</a></dd>
+      </dl>
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, photos et éléments graphiques de ce site sont la propriété de {l.nomCommercial}, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
+      <h2>Données personnelles et cookies</h2>
+      <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Pour le traitement des données du formulaire, consultez la <a href="/politique-de-confidentialite/">politique de confidentialité</a>.</p>
+    </div>
+  </section>
+</Base>

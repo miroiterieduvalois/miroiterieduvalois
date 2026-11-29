@@ -1,0 +1,14 @@
+---
+import { site, telLien, mailLien, whatsappLien } from '../config/site';
+import Icone from './Icone.astro';
+---
+<div class="actions">
+  <a class="btn btn--marine" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+  {whatsappLien && <a class="btn btn--contour" href={whatsappLien}><Icone nom="whatsapp" /> WhatsApp</a>}
+</div>
+<ul class="coches espace-haut">
+  <li>Email : <a href={mailLien}>{site.contact.email}</a></li>
+  <li>{site.horaires.detail}</li>
+  <li>Basé à {site.adresse.ville} ({site.adresse.codePostal}) — interventions dans l’Oise, le Val-d’Oise et {site.zones.secondaire}.</li>
+  <li><a href={site.google.ficheUrl} rel="noopener">Voir notre fiche et l’itinéraire sur Google Maps</a></li>
+</ul>

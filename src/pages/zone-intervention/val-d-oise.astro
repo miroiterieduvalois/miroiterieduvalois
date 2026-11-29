@@ -1,0 +1,17 @@
+---
+import Hub from '../../components/Hub.astro';
+import { site } from '../../config/site';
+---
+<Hub
+  dep="val-d-oise"
+  titre="Vitrier dans le Val-d’Oise (95) | Miroiterie du Valois"
+  description="Vitrier miroitier dans tout le Val-d’Oise : bris de glace, double vitrage, vitrine, miroirs sur mesure. Urgence 7j/7, devis gratuit sous 1 h."
+  h1="Vitrier dans le Val-d’Oise (95)"
+  intro={[
+    'La Miroiterie du Valois intervient dans tout le Val-d’Oise : de Roissy-en-France et Gonesse à l’est jusqu’à Argenteuil, Deuil-la-Barre et L’Isle-Adam.',
+    `Basés à ${site.adresse.ville}, dans l’Oise voisine, nous nous déplaçons pour les dépannages d’urgence comme pour les projets sur mesure : vitrage, vitrine de magasin, miroirs, crédences, marquises.`,
+  ]}
+  titreVilles="Tout le Val-d’Oise, par exemple :"
+  noteVilles="Nous couvrons l’ensemble du département du Val-d’Oise (95). Quelques communes où nous intervenons :"
+  villes={site.zones.villesValDOise}
+/>

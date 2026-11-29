@@ -1,0 +1,52 @@
+---
+import { services } from '../data/services';
+---
+<form class="form" name="devis" method="POST" action="/merci/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="adresse-web">
+  <input type="hidden" name="form-name" value="devis" />
+  <p class="piege" aria-hidden="true">
+    <label>Ne pas remplir : <input name="adresse-web" tabindex="-1" autocomplete="off" /></label>
+  </p>
+  <p class="mention-rgpd">Les champs marqués <span class="requis">*</span> sont obligatoires.</p>
+  <div class="form__ligne">
+    <div class="champ">
+      <label for="f-nom">Nom <span class="requis">*</span></label>
+      <input id="f-nom" name="nom" autocomplete="name" required />
+    </div>
+    <div class="champ">
+      <label for="f-tel">Téléphone <span class="requis">*</span></label>
+      <input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required />
+    </div>
+  </div>
+  <div class="form__ligne">
+    <div class="champ">
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" />
+    </div>
+    <div class="champ">
+      <label for="f-ville">Ville de l’intervention <span class="requis">*</span></label>
+      <input id="f-ville" name="ville" autocomplete="address-level2" required />
+    </div>
+  </div>
+  <div class="champ">
+    <label for="f-besoin">Type de besoin <span class="requis">*</span></label>
+    <select id="f-besoin" name="besoin" required>
+      <option value="">Choisissez…</option>
+      {services.map((s) => <option>{s.court}</option>)}
+      <option>Autre</option>
+    </select>
+  </div>
+  <div class="champ">
+    <label for="f-message">Votre demande <span class="requis">*</span> <span class="aide">Nature du verre, dimensions approximatives, urgence…</span></label>
+    <textarea id="f-message" name="message" required></textarea>
+  </div>
+  <div class="champ">
+    <label for="f-photo">Photo (facultatif) <span class="aide">Une image, 8 Mo maximum.</span></label>
+    <input id="f-photo" name="photo" type="file" accept="image/*" />
+  </div>
+  <div class="champ champ--case">
+    <input id="f-rgpd" name="consentement" type="checkbox" value="oui" required />
+    <label for="f-rgpd">J’accepte que mes données soient utilisées pour être recontacté au sujet de ma demande. <span class="requis">*</span></label>
+  </div>
+  <button class="btn btn--marine" type="submit">Envoyer ma demande de devis</button>
+  <p class="mention-rgpd">Vos données servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni transmises à des tiers, hors notre hébergeur technique. Vous pouvez demander leur suppression à tout moment. <a href="/politique-de-confidentialite/">En savoir plus</a>.</p>
+</form>

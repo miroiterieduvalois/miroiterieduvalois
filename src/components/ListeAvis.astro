@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+interface Props { max?: number }
+const { max } = Astro.props;
+const tous = (await getCollection('avis')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const liste = max ? tous.slice(0, max) : tous;
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
+const rendus = await Promise.all(liste.map(async (a) => ({ a, Contenu: (await render(a)).Content })));
+---
+{liste.length > 0 && (
+  <div class="grille">
+    {rendus.map(({ a, Contenu }) => (
+      <figure class="avis">
+        <p class="etoiles" aria-label={`Note : ${a.data.note} sur 5`}>{'★'.repeat(a.data.note)}</p>
+        <blockquote><Contenu /></blockquote>
+        <figcaption><strong>{a.data.auteur}</strong> · avis Google · {fmt.format(a.data.date)}{a.data.ville && ` · ${a.data.ville}`}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}

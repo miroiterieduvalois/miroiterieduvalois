@@ -1,0 +1,19 @@
+---
+import { site, telLien } from '../config/site';
+import Icone from './Icone.astro';
+interface Props { titre?: string; texte?: string }
+const {
+  titre = 'Une vitre cassée ? Un projet sur mesure ?',
+  texte = `Appelez directement ${site.contact.prenomArtisan} ou demandez votre devis gratuit : réponse ${site.promesses.delaiDevis}.`,
+} = Astro.props;
+---
+<section class="section section--marine motif cta" aria-labelledby="cta-titre">
+  <div class="wrap">
+    <h2 id="cta-titre" class="cta__titre">{titre}</h2>
+    <p class="chapo">{texte}</p>
+    <div class="actions">
+      <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
+      <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit</a>
+    </div>
+  </div>
+</section>

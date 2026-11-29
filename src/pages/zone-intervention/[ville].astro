@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cta from '../../components/Cta.astro';
+import { getCollection, render } from 'astro:content';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const villes = await getCollection('villes');
+  return villes.map((v) => ({ params: { ville: v.id }, props: { v } }));
+}
+const { v } = Astro.props;
+const { Content } = await render(v);
+const zone = site.zones.principales.find((z) => z.slug === v.data.departement)!;
+const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && r.data.ville === v.data.nom);
+const avis = (await getCollection('avis')).filter((a) => a.data.ville === v.data.nom);
+// Règle anti « doorway » : indexable seulement si publiée ET preuve locale réelle.
+const indexable = v.data.publie && (realisations.length > 0 || avis.length > 0);
+---
+<Base
+  titre={v.data.titre}
+  description={v.data.description}
+  noindex={!indexable}
+  ariane={[{ nom: `Vitrier ${zone.article}`, url: `/zone-intervention/${zone.slug}/` }, { nom: v.data.nom, url: `/zone-intervention/${v.id}/` }]}
+>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Vitrier à {v.data.nom} ({v.data.codePostal})</h1>
+      <Content />
+      {realisations.length > 0 && <><h2>Nos chantiers à {v.data.nom}</h2><ul>{realisations.map((r) => <li>{r.data.titre}</li>)}</ul></>}
+    </div>
+  </section>
+  <Cta titre={`Un vitrier à ${v.data.nom} ?`} />
+</Base>

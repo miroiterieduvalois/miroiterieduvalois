@@ -1,0 +1,14 @@
+---
+import { site } from '../config/site';
+import Icone from './Icone.astro';
+const p = site.promesses;
+const items = [
+  { ico: 'eclair', titre: p.urgence, texte: `Joignable ${site.horaires.texte}` },
+  { ico: 'devis', titre: `${p.devisGratuit} ${p.delaiDevis}`, texte: 'Envoyez une photo, recevez votre devis' },
+  { ico: 'euro', titre: p.tarifs, texte: 'Sans mauvaise surprise' },
+  { ico: 'outil', titre: p.travail, texte: p.artisan },
+];
+---
+<ul class="promesses">
+  {items.map((i) => <li><Icone nom={i.ico} /><div><strong>{i.titre}</strong><span>{i.texte}</span></div></li>)}
+</ul>

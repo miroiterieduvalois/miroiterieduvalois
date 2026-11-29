@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import ListeFaq from '../components/ListeFaq.astro';
+import Cta from '../components/Cta.astro';
+import { chargerFaq } from '../lib/faq';
+import { schemaFaq } from '../lib/schema';
+const items = await chargerFaq();
+---
+<Base
+  titre="Questions fréquentes vitrier | Miroiterie du Valois"
+  description="Urgence, devis gratuit sous 1 h, zones, paiement, types de verre : les réponses aux questions fréquentes sur nos interventions de vitrerie et miroiterie."
+  ariane={[{ nom: 'Questions fréquentes', url: '/faq/' }]}
+  jsonld={[schemaFaq(items)]}
+>
+  <section class="section">
+    <div class="wrap texte">
+      <h1>Questions fréquentes</h1>
+      <p class="chapo">Vous ne trouvez pas votre réponse ? Appelez-nous directement, nous répondons à toutes vos questions.</p>
+      <ListeFaq items={items} niveau="h2" />
+    </div>
+  </section>
+  <Cta />
+</Base>

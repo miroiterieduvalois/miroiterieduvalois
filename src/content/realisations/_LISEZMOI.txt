@@ -1,0 +1,3 @@
+Une réalisation = un fichier .md (voir modele-realisation.md).
+Mettre les photos dans src/assets/realisations/ et passer publie: true
+seulement pour un chantier réel, avec l'accord du client pour les photos.

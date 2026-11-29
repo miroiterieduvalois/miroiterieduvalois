@@ -1,0 +1,17 @@
+---
+import Hub from '../../components/Hub.astro';
+import { site } from '../../config/site';
+---
+<Hub
+  dep="oise"
+  titre="Vitrier Oise (60) : urgence 7j/7 | Miroiterie du Valois"
+  description="Vitrier miroitier basé à Crépy-en-Valois : bris de glace, double vitrage, vitrines, miroirs dans tout l’Oise. Urgence 7j/7, devis gratuit sous 1 h."
+  h1="Vitrier dans l’Oise (60)"
+  intro={[
+    `La Miroiterie du Valois est installée à ${site.adresse.ville}, au cœur du Valois. L’Oise est notre base : nous intervenons dans tout le département, de Crépy-en-Valois à Compiègne, Senlis ou Chantilly.`,
+    'Vitre cassée, double vitrage embué, vitrine de commerce, miroir ou crédence sur mesure : un seul artisan pour vos travaux de verre, chez les particuliers comme chez les professionnels.',
+  ]}
+  titreVilles="Communes de l’Oise où nous intervenons"
+  noteVilles="Exemples de communes desservies au départ de Crépy-en-Valois :"
+  villes={site.zones.villesOise}
+/>

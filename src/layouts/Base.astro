@@ -1,0 +1,150 @@
+---
+import '../styles/global.css';
+import { site, telLien, mailLien, whatsappLien } from '../config/site';
+import { services } from '../data/services';
+import { schemaEntreprise, schemaAriane } from '../lib/schema';
+import JsonLd from '../components/JsonLd.astro';
+import Ariane from '../components/Ariane.astro';
+import Logo from '../components/Logo.astro';
+import Icone from '../components/Icone.astro';
+
+interface Props {
+  titre: string;
+  description: string;
+  /** true = page exclue de Google et du sitemap */
+  noindex?: boolean;
+  /** Fil d'Ariane (hors accueil). Le premier élément « Accueil » est ajouté automatiquement. */
+  ariane?: { nom: string; url: string }[];
+  jsonld?: object[];
+  /** Le fil d'Ariane est rendu par la page elle-même (dans le hero). */
+  arianeDansPage?: boolean;
+}
+
+const { titre, description, noindex = false, ariane, jsonld = [], arianeDansPage = false } = Astro.props;
+const canonique = new URL(Astro.url.pathname, site.url).href;
+const image = new URL('/og-image.png', site.url).href;
+const chemin = Astro.url.pathname;
+const filAriane = ariane ? [{ nom: 'Accueil', url: '/' }, ...ariane] : null;
+const schemas = [schemaEntreprise(), ...(filAriane ? [schemaAriane(filAriane)] : []), ...jsonld];
+
+const nav = [
+  { nom: 'Services', url: '/services/' },
+  { nom: 'Oise (60)', url: '/zone-intervention/oise/' },
+  { nom: 'Val-d’Oise (95)', url: '/zone-intervention/val-d-oise/' },
+  { nom: 'Avis', url: '/avis/' },
+  { nom: 'FAQ', url: '/faq/' },
+  { nom: 'Contact', url: '/contact/' },
+];
+const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsWith(url)) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonique} />}
+    <meta name="theme-color" content="#193255" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titre} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <JsonLd data={schemas} />
+  </head>
+  <body>
+    <a class="sr-only lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <div class="wrap entete__barre">
+        <Logo />
+        <nav class="nav" aria-label="Navigation principale">
+          <ul>
+            {nav.map((n) => <li><a href={n.url} aria-current={actif(n.url)}>{n.nom}</a></li>)}
+          </ul>
+        </nav>
+        <div class="entete__actions">
+          <a class="entete__tel" href={telLien}>{site.contact.telephoneAffiche}</a>
+          <a class="btn btn--plein entete__devis" href="/devis/">Devis gratuit</a>
+          <details class="menu-mobile">
+            <summary aria-label="Ouvrir le menu"><Icone nom="menu" /></summary>
+            <nav aria-label="Navigation mobile">
+              <ul>
+                <li><a href="/">Accueil</a></li>
+                {nav.map((n) => <li><a href={n.url}>{n.nom}</a></li>)}
+                <li><a href="/devis/">Demander un devis gratuit</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </header>
+
+    {filAriane && !arianeDansPage && <div class="wrap"><Ariane items={filAriane} /></div>}
+
+    <main id="contenu">
+      <slot />
+    </main>
+
+    <footer class="pied">
+      <div class="wrap">
+        <div class="pied__grille">
+          <div>
+            <Logo />
+            <p>{site.slogan}</p>
+            <p>
+              <a href={telLien}><strong>{site.contact.telephoneAffiche}</strong></a><br />
+              <a href={mailLien}>{site.contact.email}</a><br />
+              {site.horaires.texte}<br />
+              Basé à {site.adresse.ville} ({site.adresse.codePostal})
+            </p>
+          </div>
+          <div>
+            <h2>Services</h2>
+            <ul>
+              {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.court}</a></li>)}
+            </ul>
+          </div>
+          <div>
+            <h2>Zones d’intervention</h2>
+            <ul>
+              <li><a href="/zone-intervention/oise/">Vitrier dans l’Oise (60)</a></li>
+              <li><a href="/zone-intervention/val-d-oise/">Vitrier dans le Val-d’Oise (95)</a></li>
+            </ul>
+            <h2 class="pied__espace">Informations</h2>
+            <ul>
+              <li><a href="/devis/">Devis gratuit</a></li>
+              <li><a href="/tarifs/">Comment est calculé votre devis</a></li>
+              <li><a href="/avis/">Avis clients</a></li>
+              <li><a href="/faq/">Questions fréquentes</a></li>
+              <li><a href="/contact/">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pied__bas">
+          <span>© {new Date().getFullYear()} {site.nom} · SIRET {site.legal.siret}</span>
+          <span>
+            <a href="/mentions-legales/">Mentions légales</a> ·
+            <a href="/politique-de-confidentialite/">Confidentialité</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <div class:list={['barre-appel', { 'barre-appel--wa': whatsappLien }]}>
+      <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+      {whatsappLien && <a class="btn btn--contour barre-appel__wa" href={whatsappLien}>WhatsApp</a>}
+      <a class="btn btn--marine barre-appel__devis" href="/devis/">Devis gratuit</a>
+    </div>
+  </body>
+</html>

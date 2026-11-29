@@ -1,0 +1,143 @@
+/**
+ * SOURCE UNIQUE DE VÉRITÉ — Miroiterie du Valois
+ *
+ * Toutes les coordonnées, promesses, horaires et zones du site viennent d'ici.
+ * Ne jamais écrire un téléphone, un email ou une adresse en dur ailleurs.
+ *
+ * Toute information non confirmée par Yann = A_CONFIRMER.
+ * Une page qui afficherait A_CONFIRMER doit rester en noindex :
+ * le script `npm run verifier` bloque la mise en ligne sinon.
+ */
+import { SITE_URL } from './url';
+
+export const A_CONFIRMER = 'À CONFIRMER';
+
+/** Vrai si la valeur est renseignée (ni vide, ni A_CONFIRMER). */
+export function estConfirme(valeur: unknown): boolean {
+  if (valeur === null || valeur === undefined) return false;
+  if (typeof valeur === 'string') return valeur.trim() !== '' && !valeur.includes(A_CONFIRMER);
+  if (Array.isArray(valeur)) return valeur.length > 0 && valeur.every(estConfirme);
+  if (typeof valeur === 'object') return Object.values(valeur).every(estConfirme);
+  return true;
+}
+
+export const site = {
+  url: SITE_URL,
+  nom: 'Miroiterie du Valois',
+  activite: 'Vitrerie · Miroiterie · Dépannage d’urgence',
+  slogan: 'Réactivité – Efficacité – Rapidité',
+
+  contact: {
+    telephoneAffiche: '06 95 09 94 28',
+    telephoneLien: '+33695099428',
+    telephoneInternational: '+33 6 95 09 94 28',
+    email: 'miroiterieduvalois@gmail.com',
+    /** null = WhatsApp non proposé. Mettre le numéro au format international sans + (ex. 33695099428) pour l'activer. */
+    whatsapp: null as string | null,
+    prenomArtisan: 'Yann',
+  },
+
+  /** Adresse : seule la ville est publiée tant que Yann n'a pas validé l'adresse complète. */
+  adresse: {
+    rue: null as string | null, // null = non publiée (zone de service uniquement)
+    codePostal: '60800',
+    ville: 'Crépy-en-Valois',
+    departement: 'Oise',
+    pays: 'FR',
+  },
+
+  horaires: {
+    texte: '24 h/24, 7 j/7',
+    detail: 'Joignable 24 h/24 et 7 j/7, y compris pour les dépannages d’urgence.',
+    // schema.org : ouvert tous les jours de 00:00 à 23:59
+    ouvert24h7j: true,
+  },
+
+  promesses: {
+    urgence: 'Dépannage d’urgence 7 j/7',
+    devisGratuit: 'Devis gratuit',
+    delaiDevis: 'sous 1 h',
+    travail: 'Travail soigné',
+    artisan: 'Artisan qualifié',
+    tarifs: 'Tarifs clairs',
+  },
+
+  paiement:
+    'Acompte de 50 % exigé à la validation du devis. Le solde est dû à l’issue de l’intervention, avant départ du chantier.',
+
+  zones: {
+    principales: [
+      { slug: 'oise', nom: 'Oise', code: '60', article: 'dans l’Oise' },
+      { slug: 'val-d-oise', nom: 'Val-d’Oise', code: '95', article: 'dans le Val-d’Oise' },
+    ],
+    /** Mentionnée comme zone de déplacement, sans page dédiée. */
+    secondaire: 'le reste de l’Île-de-France (Paris et départements limitrophes)',
+    /** Villes de la zone d'intervention déclarée sur la fiche Google (source : fiche Google, novembre 2026). */
+    // Sources : fiche Google + présentation « Deck Miroiterie du Valois » (novembre 2026)
+    villesOise: [
+      'Crépy-en-Valois', 'Senlis', 'Chantilly', 'Compiègne', 'Nanteuil-le-Haudouin',
+      'Saint-Maximin', 'Verberie', 'Pont-Sainte-Maxence', 'Mortefontaine',
+    ],
+    villesValDOise: ['Argenteuil', 'Deuil-la-Barre', 'L’Isle-Adam', 'Gonesse', 'Roissy-en-France'],
+    villesIleDeFrance: [
+      'Paris', 'Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy',
+      'Le Raincy', 'Vincennes', 'Asnières-sur-Seine', 'Claye-Souilly', 'Mitry-Mory', 'Dammartin-en-Goële',
+    ],
+  },
+
+  google: {
+    ficheUrl: 'https://maps.google.com/maps?cid=5602050484131230724',
+    laisserAvisUrl: 'https://search.google.com/local/writereview?placeid=ChIJz3YCyJfELSQRBHRyADx7vk0',
+    /** À revérifier à chaque mise en ligne. Jamais en JSON-LD (aggregateRating interdit). */
+    note: 5,
+    nombreAvis: 31,
+    verifieLe: '2026-11-29',
+  },
+
+  reseaux: {
+    facebook: null as string | null,
+    linkedin: null as string | null,
+  },
+
+  legal: {
+    exploitant: 'Yann Nkounkou Dongo Adessa',
+    forme: 'Entrepreneur individuel (micro-entreprise)',
+    nomCommercial: 'Miroiterie du Valois',
+    siret: '984 293 639 00014',
+    tva: 'TVA non applicable, art. 293 B du CGI',
+    directeurPublication: 'Yann Nkounkou',
+    adresseSiege: A_CONFIRMER, // adresse connue (attestation d'assurance) : publication à valider par Yann
+    // Source : attestation APRIL / ERGO du 20/02/2026. À RENOUVELER : valable jusqu'au 31/12/2026.
+    assurance: {
+      type: 'Responsabilité civile professionnelle, dont assurance de responsabilité décennale obligatoire',
+      assureur: 'ERGO Versicherung AG, succursale France (ERGO France), 12 bis rue de la Victoire, 75009 Paris — par l’intermédiaire du courtier April Partenaires',
+      contrat: '26026590789',
+      activite: '4.4 Vitrerie, miroiterie',
+      couverture: 'Travaux réalisés en France métropolitaine et dans les départements d’outre-mer',
+      validiteJusquau: '2026-12-31',
+    },
+    mediateur: {
+      nom: A_CONFIRMER,
+      site: A_CONFIRMER,
+    },
+    hebergeur: {
+      nom: 'Netlify, Inc.',
+      adresse: A_CONFIRMER, // à vérifier sur netlify.com avant mise en ligne
+      site: 'https://www.netlify.com',
+    },
+    conservationDonnees: A_CONFIRMER, // proposition : « 3 ans à compter du dernier contact »
+  },
+
+  /** Statistiques sans cookie : à activer en phase 3 (outil à choisir). */
+  statistiques: {
+    cloudflareToken: null as string | null,
+  },
+} as const;
+
+export type Site = typeof site;
+
+export const telLien = `tel:${site.contact.telephoneLien}`;
+export const mailLien = `mailto:${site.contact.email}`;
+export const whatsappLien = site.contact.whatsapp ? `https://wa.me/${site.contact.whatsapp}` : null;
+/** Lien d'itinéraire / fiche (pas d'iframe Google Maps). */
+export const ficheGoogleLien = site.google.ficheUrl;

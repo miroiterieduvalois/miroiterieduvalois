@@ -1,0 +1,23 @@
+# Site Miroiterie du Valois — règles du projet
+
+Langue du site et des échanges : **français**. Le brief complet est dans `docs/BRIEF.md` (source de vérité).
+
+## Règles absolues
+1. **Ne jamais inventer** : ni avis, ni chantier, ni chiffre, ni tarif, ni certification, ni année d'expérience, ni délai. Toute info absente = `A_CONFIRMER` dans `src/config/site.ts`, et la page concernée reste en `noindex` tant qu'elle l'affiche.
+2. **Pas d'orange.** Palette : marine `#193255`, blanc, bleu clair `#5B8ED4` (+ gris très clair `#f3f6fa`).
+3. **Une seule source de vérité** pour nom, adresse, téléphone, email, horaires, promesses, zones : `src/config/site.ts`. Aucune coordonnée écrite en dur ailleurs.
+4. **Pas de pages « doorway »** : une page ville n'est indexable que si `publie: true` ET qu'elle a un chantier réel ou un avis réel de la ville, avec des éléments locaux vérifiés. Jamais de texte dupliqué en changeant seulement le nom de la ville.
+5. Chaque modification : branche → aperçu de déploiement Netlify → vérifications → merge sur `main`.
+6. Pas de cookies tiers, pas de Google Fonts CDN, pas d'iframe Google Maps (donc pas de bandeau cookies). Polices auto-hébergées via `@fontsource`.
+7. Ne jamais mettre `aggregateRating` ni `Review` en JSON-LD.
+8. **Fiche Google** : ne jamais modifier la fiche (zones, catégories, prestations, description, horaires, posts, réponses aux avis…) sans l'accord explicite de Yann, point par point.
+
+## Promesses confirmées (ne pas en ajouter d'autres sans accord)
+Urgence 7j/7, joignable 24h/24 · devis gratuit sous 1 h · tarifs clairs · travail soigné · artisan qualifié · acompte 50 % / solde avant départ du chantier.
+Non confirmées, à ne PAS publier : « 10 ans d'expérience », « intervention sous 2 h », « devis sous 30 min » (présents dans le deck partenaires mais non validés pour le site).
+
+## Technique
+- Astro (statique, 0 JS client), TypeScript. Netlify (build `npm run build`, dossier `dist`).
+- `npm run build` = build Astro + `scripts/verifier.mjs`, qui génère `sitemap.xml` (pages indexables uniquement) et **fait échouer le build** si : « À CONFIRMER » sur une page indexable, aggregateRating, title > 60 ou description > 155 car., titres/descriptions en double, ≠ 1 `<h1>`, canonical manquante, lien interne cassé, couleur orangée.
+- CSP stricte dans `netlify.toml` : pas de `<script>` ni d'attribut `style=""` en ligne (utiliser des classes CSS).
+- Contenu éditable : `src/config/site.ts`, `src/data/services.ts`, `src/content/{avis,faq,realisations,villes}/`.

@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, estConfirme, mailLien } from '../config/site';
+const l = site.legal;
+const complet = estConfirme([l.conservationDonnees, l.adresseSiege]);
+---
+<Base
+  titre="Politique de confidentialité | Miroiterie du Valois"
+  description="Comment la Miroiterie du Valois utilise et protège les données envoyées via le formulaire de devis : finalité, durée de conservation, vos droits."
+  noindex={!complet}
+  ariane={[{ nom: 'Politique de confidentialité', url: '/politique-de-confidentialite/' }]}
+>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Politique de confidentialité</h1>
+      <h2>Responsable du traitement</h2>
+      <p>{l.exploitant}, {l.nomCommercial}, {l.adresseSiege}. Contact : <a href={mailLien}>{site.contact.email}</a>.</p>
+      <h2>Données collectées</h2>
+      <p>Via le formulaire de devis : nom, téléphone, email (facultatif), ville d’intervention, type de besoin, message et photo éventuelle.</p>
+      <h2>Finalité et base légale</h2>
+      <p>Ces données servent uniquement à répondre à votre demande de devis et à organiser l’intervention. Le traitement repose sur votre consentement, donné en cochant la case du formulaire, et sur les mesures précontractuelles prises à votre demande.</p>
+      <h2>Destinataires</h2>
+      <p>Les données sont destinées à la seule {l.nomCommercial}. Elles ne sont ni vendues ni cédées. Elles transitent par notre hébergeur, {l.hebergeur.nom}, qui assure la réception du formulaire en tant que sous-traitant technique ; ce prestataire étant établi aux États-Unis, ce transfert est encadré par les garanties prévues par le RGPD.</p>
+      <h2>Durée de conservation</h2>
+      <p>{l.conservationDonnees}.</p>
+      <h2>Vos droits</h2>
+      <p>Vous disposez d’un droit d’accès, de rectification, d’effacement, de limitation et d’opposition sur vos données, ainsi que du droit de retirer votre consentement. Pour les exercer, écrivez à <a href={mailLien}>{site.contact.email}</a>. Vous pouvez aussi adresser une réclamation à la CNIL (www.cnil.fr).</p>
+      <h2>Cookies</h2>
+      <p>Ce site ne dépose aucun cookie publicitaire ni de mesure d’audience. Aucun bandeau cookies n’est donc nécessaire.</p>
+    </div>
+  </section>
+</Base>

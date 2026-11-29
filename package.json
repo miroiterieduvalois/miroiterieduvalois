@@ -1,0 +1,16 @@
+{
+  "name": "miroiterie-du-valois",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/verifier.mjs",
+    "preview": "astro preview",
+    "verifier": "node scripts/verifier.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.13"
+  }
+}

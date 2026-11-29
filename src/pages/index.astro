@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Promesses from '../components/Promesses.astro';
+import CartesServices from '../components/CartesServices.astro';
+import Processus from '../components/Processus.astro';
+import ListeAvis from '../components/ListeAvis.astro';
+import ListeFaq from '../components/ListeFaq.astro';
+import Cta from '../components/Cta.astro';
+import Icone from '../components/Icone.astro';
+import { site, telLien } from '../config/site';
+import { chargerFaq } from '../lib/faq';
+import { getCollection } from 'astro:content';
+
+const faq = await chargerFaq((d) => d.accueil);
+const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
+const nbAvis = (await getCollection('avis')).length;
+---
+<Base
+  titre="Miroiterie du Valois — Vitrier à Crépy-en-Valois (60) & 95"
+  description="Vitrier miroitier dans l’Oise et le Val-d’Oise : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit 1 h."
+>
+  <section class="hero motif">
+    <div class="wrap">
+      <p class="hero__slogan">{site.slogan}</p>
+      <h1>Miroitier-vitrier dans l’Oise et le Val-d’Oise — dépannage d’urgence 7j/7</h1>
+      <p class="hero__texte">Vitre cassée, double vitrage à changer, vitrine de magasin, miroir ou crédence sur mesure : la Miroiterie du Valois, basée à {site.adresse.ville}, intervient chez les particuliers, les commerçants et les syndics.</p>
+      <div class="actions">
+        <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> Appeler {site.contact.prenomArtisan} — {site.contact.telephoneAffiche}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+      </div>
+      <p class="hero__note"><span class="etoiles" aria-hidden="true">★★★★★</span> {site.google.note}/5 sur Google · <a href="/avis/">{site.google.nombreAvis} avis clients</a></p>
+    </div>
+  </section>
+
+  <section class="section section--fond" aria-label="Nos engagements">
+    <div class="wrap"><Promesses /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="surtitre">Nos services</p>
+      <h2>Vitrerie, miroiterie et dépannage d’urgence</h2>
+      <p class="chapo">Du remplacement d’une vitre cassée à la pose d’un miroir sur mesure, un seul interlocuteur pour tous vos travaux de verre.</p>
+      <CartesServices />
+    </div>
+  </section>
+
+  <section class="section section--fond">
+    <div class="wrap deux-col">
+      <div>
+        <p class="surtitre">Zones d’intervention</p>
+        <h2>Un vitrier dans l’Oise et dans tout le Val-d’Oise</h2>
+        <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout le département de l’Oise et dans tout le Val-d’Oise. Nous nous déplaçons aussi dans {site.zones.secondaire}.</p>
+        <div class="actions">
+          <a class="btn btn--marine" href="/zone-intervention/oise/"><Icone nom="carte" /> Vitrier dans l’Oise (60)</a>
+          <a class="btn btn--contour" href="/zone-intervention/val-d-oise/"><Icone nom="carte" /> Vitrier dans le Val-d’Oise (95)</a>
+        </div>
+      </div>
+      <div>
+        <h3>Quelques villes desservies</h3>
+        <ul class="puces">
+          {[...site.zones.villesOise, ...site.zones.villesValDOise].map((v) => <li>{v}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {realisations.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <p class="surtitre">Réalisations</p>
+        <h2>Nos derniers chantiers</h2>
+        <a href="/realisations/">Voir toutes les réalisations</a>
+      </div>
+    </section>
+  )}
+
+  {nbAvis > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <p class="surtitre">Avis clients</p>
+        <h2>{site.google.note}/5 sur Google, {site.google.nombreAvis} avis</h2>
+        <ListeAvis max={3} />
+        <p class="actions espace-haut"><a class="btn btn--contour" href="/avis/">Lire les avis clients</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--marine motif">
+    <div class="wrap">
+      <p class="surtitre">Comment ça se passe</p>
+      <h2>4 étapes simples</h2>
+      <Processus />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap texte">
+      <p class="surtitre">Questions fréquentes</p>
+      <h2>Vos questions, nos réponses</h2>
+      <ListeFaq items={faq} />
+      <p class="espace-haut"><a href="/faq/">Toutes les questions fréquentes</a></p>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

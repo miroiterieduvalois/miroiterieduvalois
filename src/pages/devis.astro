@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import FormDevis from '../components/FormDevis.astro';
+import Coordonnees from '../components/Coordonnees.astro';
+import { site } from '../config/site';
+---
+<Base
+  titre="Devis gratuit vitrier sous 1 h | Miroiterie du Valois"
+  description="Demandez votre devis gratuit de vitrerie ou miroiterie : envoyez une photo et des dimensions, réponse sous 1 h. Oise, Val-d’Oise et Île-de-France."
+  ariane={[{ nom: 'Devis gratuit', url: '/devis/' }]}
+>
+  <section class="section">
+    <div class="wrap deux-col">
+      <div>
+        <h1>Devis gratuit {site.promesses.delaiDevis}</h1>
+        <p class="chapo">Pour une urgence, appelez directement : c’est le plus rapide. Pour un projet, remplissez le formulaire, si possible avec une photo.</p>
+        <Coordonnees />
+        <h2 class="espace-haut">Conditions de paiement</h2>
+        <p class="encart">{site.paiement}</p>
+        <p>{site.legal.tva}.</p>
+      </div>
+      <div>
+        <h2 class="sr-only">Formulaire de demande de devis</h2>
+        <FormDevis />
+      </div>
+    </div>
+  </section>
+</Base>

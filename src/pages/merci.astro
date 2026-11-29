@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, telLien } from '../config/site';
+---
+<Base titre="Demande envoyée | Miroiterie du Valois" description="Votre demande de devis a bien été envoyée à la Miroiterie du Valois." noindex>
+  <section class="section">
+    <div class="wrap texte">
+      <h1>Merci, votre demande est bien envoyée</h1>
+      <p class="chapo">Vous recevrez votre devis gratuit {site.promesses.delaiDevis}. Pour une urgence, appelez directement {site.contact.prenomArtisan} au <a href={telLien}>{site.contact.telephoneAffiche}</a>.</p>
+      <a class="btn btn--marine" href="/">Retour à l’accueil</a>
+    </div>
+  </section>
+</Base>
