@@ -9,6 +9,7 @@ import Icone from '../components/Icone.astro';
 import { site, telLien } from '../config/site';
 import { chargerFaq } from '../lib/faq';
 import { getCollection } from 'astro:content';
+import { departementsIdf, villesOise, urlLieu } from '../data/zones';
 
 const faq = await chargerFaq((d) => d.accueil);
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
@@ -81,9 +82,13 @@ const nbAvis = (await getCollection('avis')).length;
         </div>
       </div>
       <div>
-        <h3>Quelques villes desservies</h3>
-        <ul class="puces">
-          {[...site.zones.villesOise, ...site.zones.villesIleDeFrance].map((v) => <li>{v}</li>)}
+        <h3>Dans l’Oise</h3>
+        <ul class="boutons-zones">
+          {villesOise.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
+        </ul>
+        <h3 class="espace-haut">En Île-de-France</h3>
+        <ul class="boutons-zones">
+          {departementsIdf.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
         </ul>
       </div>
     </div>

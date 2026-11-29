@@ -1,0 +1,356 @@
+/**
+ * Pages locales : départements d'Île-de-France et villes de l'Oise (choix de Yann, 29/11/2026).
+ *
+ * Règle anti « doorway » : chaque page a un texte réellement différent
+ * (situation, lien avec la base de Crépy-en-Valois, communes, particularités locales
+ * vérifiables). Ne jamais dupliquer un texte en changeant seulement le nom.
+ * Aucune promesse de délai, aucun chantier inventé : les réalisations et avis
+ * s'affichent automatiquement quand leur `ville` correspond à `communes` ou `nom`.
+ */
+
+export interface QuestionReponse { q: string; r: string }
+
+export interface Lieu {
+  slug: string;
+  /** Région parente : détermine l'URL /zone-intervention/<parent>/<slug>/ */
+  parent: 'oise' | 'ile-de-france';
+  type: 'departement' | 'ville';
+  nom: string;
+  /** « dans le Val-d’Oise », « à Compiègne »… */
+  article: string;
+  /** Numéro de département ou code postal */
+  code: string;
+  /** Libellé court des boutons */
+  bouton: string;
+  titre: string; // <title> ≤ 60
+  description: string; // ≤ 155
+  h1: string;
+  intro: string[];
+  /** Paragraphe propre au lieu (bâti, activité, accès…) */
+  local: { titre: string; texte: string };
+  /** Communes citées (départements) ou communes voisines (villes) */
+  communes: string[];
+  titreCommunes: string;
+  faq: QuestionReponse[];
+}
+
+export const departementsIdf: Lieu[] = [
+  {
+    slug: 'seine-et-marne-77',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Seine-et-Marne',
+    article: 'en Seine-et-Marne',
+    code: '77',
+    bouton: 'Seine-et-Marne (77)',
+    titre: 'Vitrier Seine-et-Marne (77) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier en Seine-et-Marne (77), de Dammartin-en-Goële à Meaux et Melun : bris de glace, double vitrage, miroirs. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier en Seine-et-Marne (77)',
+    intro: [
+      'La Seine-et-Marne est le plus vaste département d’Île-de-France, et sa partie nord touche directement l’Oise. Depuis notre base de Crépy-en-Valois, le nord du département (Dammartin-en-Goële, Mitry-Mory, Claye-Souilly) est à portée immédiate.',
+      'Nous intervenons dans toute la Seine-et-Marne, jusqu’à Meaux, Chelles ou Melun, pour les dépannages d’urgence comme pour les projets sur mesure.',
+    ],
+    local: {
+      titre: 'Maisons, pavillons et commerces du 77',
+      texte: 'Entre villes et villages, la Seine-et-Marne compte beaucoup de maisons individuelles : remplacement de double vitrage, chatière sur baie vitrée, pare-douche ou crédence lors d’une rénovation. Pour les commerces des centres-villes, nous sécurisons et remplaçons les vitrines après un bris.',
+    },
+    communes: ['Dammartin-en-Goële', 'Mitry-Mory', 'Claye-Souilly', 'Meaux', 'Chelles', 'Melun'],
+    titreCommunes: 'Quelques communes de Seine-et-Marne où nous intervenons',
+    faq: [
+      { q: 'Intervenez-vous dans le sud de la Seine-et-Marne ?', r: 'Oui, nous intervenons dans tout le département, du nord (Dammartin-en-Goële, Mitry-Mory) jusqu’à Melun. Indiquez votre commune lors de votre appel.' },
+      { q: 'Vous êtes basés dans l’Oise : est-ce loin du 77 ?', r: 'Non. Crépy-en-Valois est située tout près de la limite nord de la Seine-et-Marne, ce qui facilite nos déplacements dans le département.' },
+    ],
+  },
+  {
+    slug: 'yvelines-78',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Yvelines',
+    article: 'dans les Yvelines',
+    code: '78',
+    bouton: 'Yvelines (78)',
+    titre: 'Vitrier Yvelines (78) : urgence 7j/7 | Miroiterie du Valois',
+    description: 'Vitrier miroitier dans les Yvelines (78) : Versailles, Saint-Germain-en-Laye, Sartrouville. Vitrage, miroirs, vitrines. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier dans les Yvelines (78)',
+    intro: [
+      'À l’ouest de Paris, les Yvelines mêlent villes historiques, communes résidentielles et vallée de la Seine. La Miroiterie du Valois y intervient pour tous vos travaux de vitrerie et de miroiterie.',
+      'Versailles, Saint-Germain-en-Laye, Sartrouville, Poissy ou Mantes-la-Jolie : nous nous déplaçons dans tout le département.',
+    ],
+    local: {
+      titre: 'Fenêtres anciennes et maisons de caractère',
+      texte: 'Le département compte de nombreuses maisons et immeubles anciens. Pour les menuiseries en bois d’origine, nous posons du verre antique ou cathédrale sur mastic, et nous remplaçons les simples vitrages par du double vitrage quand la menuiserie le permet.',
+    },
+    communes: ['Versailles', 'Saint-Germain-en-Laye', 'Sartrouville', 'Poissy', 'Mantes-la-Jolie'],
+    titreCommunes: 'Quelques communes des Yvelines où nous intervenons',
+    faq: [
+      { q: 'Pouvez-vous conserver mes fenêtres anciennes en bois ?', r: 'Oui, si la menuiserie est saine : nous remplaçons seulement le verre, y compris en verre antique ou cathédrale posé sur mastic.' },
+      { q: 'Intervenez-vous à Versailles ?', r: 'Oui, nous intervenons à Versailles et dans toutes les communes des Yvelines.' },
+    ],
+  },
+  {
+    slug: 'essonne-91',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Essonne',
+    article: 'en Essonne',
+    code: '91',
+    bouton: 'Essonne (91)',
+    titre: 'Vitrier Essonne (91) : urgence 7j/7 | Miroiterie du Valois',
+    description: 'Vitrier miroitier en Essonne (91) : Évry-Courcouronnes, Massy, Palaiseau, Corbeil-Essonnes. Bris de glace, vitrage, miroirs. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier en Essonne (91)',
+    intro: [
+      'Au sud de Paris, l’Essonne réunit des villes très actives comme Évry-Courcouronnes, Massy ou Palaiseau et de nombreuses communes résidentielles. La Miroiterie du Valois y assure dépannages et travaux de verre sur mesure.',
+      'Envoyez-nous une photo de votre vitre, de votre miroir ou de votre mur : vous recevez votre devis gratuit sous 1 h.',
+    ],
+    local: {
+      titre: 'Résidences, copropriétés et commerces',
+      texte: 'En Essonne, nous intervenons aussi bien chez les particuliers que pour les syndics de copropriété (portes vitrées d’immeuble, marquises) et les commerçants (vitrines de magasin brisées ou vandalisées).',
+    },
+    communes: ['Évry-Courcouronnes', 'Massy', 'Palaiseau', 'Corbeil-Essonnes', 'Savigny-sur-Orge'],
+    titreCommunes: 'Quelques communes de l’Essonne où nous intervenons',
+    faq: [
+      { q: 'Travaillez-vous avec les syndics en Essonne ?', r: 'Oui. Nous intervenons pour les portes vitrées d’immeuble, les marquises et les parties communes, à la demande du syndic ou du gestionnaire.' },
+      { q: 'Comment obtenir un devis rapidement ?', r: 'Envoyez une photo et des dimensions approximatives via le formulaire de devis ou appelez-nous : le devis gratuit est envoyé sous 1 h.' },
+    ],
+  },
+  {
+    slug: 'hauts-de-seine-92',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Hauts-de-Seine',
+    article: 'dans les Hauts-de-Seine',
+    code: '92',
+    bouton: 'Hauts-de-Seine (92)',
+    titre: 'Vitrier Hauts-de-Seine (92) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier dans les Hauts-de-Seine (92) : Boulogne, Nanterre, Asnières, Issy-les-Moulineaux. Vitrines, miroirs, vitrage. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier dans les Hauts-de-Seine (92)',
+    intro: [
+      'Aux portes de Paris, les Hauts-de-Seine concentrent appartements, immeubles de bureaux et commerces, de Boulogne-Billancourt à Nanterre. La Miroiterie du Valois y intervient pour la vitrerie, la miroiterie et le dépannage d’urgence.',
+      'Asnières-sur-Seine, Issy-les-Moulineaux, Châtillon, Colombes : nous nous déplaçons dans tout le département.',
+    ],
+    local: {
+      titre: 'Appartements et commerces en milieu urbain',
+      texte: 'En appartement, les demandes les plus courantes sont le remplacement d’un double vitrage, d’un miroir de porte ou de placard, ou la pose d’une crédence. Pour les commerces, nous sécurisons puis remplaçons les vitrines endommagées.',
+    },
+    communes: ['Boulogne-Billancourt', 'Nanterre', 'Asnières-sur-Seine', 'Issy-les-Moulineaux', 'Châtillon', 'Colombes'],
+    titreCommunes: 'Quelques communes des Hauts-de-Seine où nous intervenons',
+    faq: [
+      { q: 'Pouvez-vous remplacer le miroir d’une porte de placard en appartement ?', r: 'Oui. Nous prenons les mesures et remplaçons le miroir cassé ou abîmé, sur porte de placard comme de dressing.' },
+      { q: 'Intervenez-vous pour les commerces du 92 ?', r: 'Oui, nous intervenons pour les vitrines de magasin brisées ou vandalisées : mise en sécurité puis remplacement.' },
+    ],
+  },
+  {
+    slug: 'seine-saint-denis-93',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Seine-Saint-Denis',
+    article: 'en Seine-Saint-Denis',
+    code: '93',
+    bouton: 'Seine-Saint-Denis (93)',
+    titre: 'Vitrier Seine-Saint-Denis (93) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier en Seine-Saint-Denis (93) : Saint-Denis, Aulnay-sous-Bois, Tremblay, Drancy. Bris de glace et vitrines 7j/7. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier en Seine-Saint-Denis (93)',
+    intro: [
+      'Entre Paris et l’aéroport Roissy-Charles-de-Gaulle, la Seine-Saint-Denis est facilement accessible depuis notre base de Crépy-en-Valois, par le nord.',
+      'Saint-Denis, Aulnay-sous-Bois, Tremblay-en-France, Villepinte, Le Bourget, Drancy ou Le Raincy : vitrerie, miroiterie et dépannage d’urgence 7 j/7.',
+    ],
+    local: {
+      titre: 'Commerces, locaux d’activité et logements',
+      texte: 'Le département compte de nombreux commerces et locaux d’activité : en cas d’effraction ou de vandalisme, nous mettons la vitrine en sécurité puis remplaçons le vitrage. Chez les particuliers, nous remplaçons vitres cassées et doubles vitrages.',
+    },
+    communes: ['Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy', 'Le Raincy', 'Bobigny'],
+    titreCommunes: 'Quelques communes de Seine-Saint-Denis où nous intervenons',
+    faq: [
+      { q: 'Ma vitrine a été vandalisée la nuit, pouvez-vous intervenir ?', r: 'Nous sommes joignables 24 h/24 et le dépannage d’urgence est assuré 7 j/7. Appelez-nous dès le constat : nous vous indiquons quand nous pouvons intervenir pour sécuriser la vitrine.' },
+      { q: 'Intervenez-vous à Saint-Denis et à Aulnay-sous-Bois ?', r: 'Oui, ainsi que dans toutes les communes de la Seine-Saint-Denis.' },
+    ],
+  },
+  {
+    slug: 'val-de-marne-94',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Val-de-Marne',
+    article: 'dans le Val-de-Marne',
+    code: '94',
+    bouton: 'Val-de-Marne (94)',
+    titre: 'Vitrier Val-de-Marne (94) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier dans le Val-de-Marne (94) : Créteil, Vincennes, Saint-Maur-des-Fossés. Double vitrage, miroirs, crédences. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier dans le Val-de-Marne (94)',
+    intro: [
+      'Au sud-est de Paris, le Val-de-Marne s’étend de Vincennes à Créteil et le long de la Marne. La Miroiterie du Valois y intervient pour la vitrerie, la miroiterie et le verre sur mesure.',
+      'Créteil, Vincennes, Saint-Maur-des-Fossés, Vitry-sur-Seine, Champigny-sur-Marne : nous nous déplaçons dans tout le département.',
+    ],
+    local: {
+      titre: 'Rénovation de cuisines et salles de bain',
+      texte: 'Dans le Val-de-Marne comme ailleurs, beaucoup de demandes accompagnent une rénovation : crédence en verre laqué ou miroir, pare-douche sur mesure, miroir de salle de bain. Nous prenons les cotes sur place pour un ajustement précis.',
+    },
+    communes: ['Créteil', 'Vincennes', 'Saint-Maur-des-Fossés', 'Vitry-sur-Seine', 'Champigny-sur-Marne'],
+    titreCommunes: 'Quelques communes du Val-de-Marne où nous intervenons',
+    faq: [
+      { q: 'Posez-vous des crédences et pare-douches dans le Val-de-Marne ?', r: 'Oui. Crédences en verre laqué ou miroir, pare-douches et parois sur mesure : nous prenons les mesures chez vous puis posons.' },
+      { q: 'Intervenez-vous à Créteil ?', r: 'Oui, nous intervenons à Créteil et dans toutes les communes du Val-de-Marne.' },
+    ],
+  },
+  {
+    slug: 'val-d-oise-95',
+    parent: 'ile-de-france',
+    type: 'departement',
+    nom: 'Val-d’Oise',
+    article: 'dans le Val-d’Oise',
+    code: '95',
+    bouton: 'Val-d’Oise (95)',
+    titre: 'Vitrier Val-d’Oise (95) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier dans le Val-d’Oise (95) : Argenteuil, Cergy, Gonesse, Roissy, L’Isle-Adam. Bris de glace, vitrage, miroirs. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier dans le Val-d’Oise (95)',
+    intro: [
+      'Voisin direct de l’Oise, le Val-d’Oise est l’un de nos secteurs naturels depuis Crépy-en-Valois. Nous y intervenons de Roissy-en-France et Gonesse à l’est jusqu’à Cergy, Argenteuil et L’Isle-Adam.',
+      'Vitre cassée, double vitrage, vitrine de magasin, miroir ou crédence sur mesure : un seul artisan pour vos travaux de verre dans le 95.',
+    ],
+    local: {
+      titre: 'De la plaine de France à la vallée de l’Oise',
+      texte: 'Pavillons, maisons anciennes des bords de l’Oise, commerces et locaux autour de Roissy : nous adaptons le vitrage à chaque situation, du verre feuilleté pour une vitrine au verre antique sur mastic pour une fenêtre ancienne.',
+    },
+    communes: ['Argenteuil', 'Cergy', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
+    titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
+    faq: [
+      { q: 'Couvrez-vous tout le Val-d’Oise ?', r: 'Oui, nous intervenons dans tout le département, de l’est (Roissy-en-France, Gonesse) à l’ouest (Cergy, L’Isle-Adam).' },
+      { q: 'Intervenez-vous à Argenteuil ?', r: 'Oui, nous intervenons à Argenteuil et dans les communes voisines comme Deuil-la-Barre ou Enghien-les-Bains.' },
+    ],
+  },
+];
+
+export const villesOise: Lieu[] = [
+  {
+    slug: 'crepy-en-valois',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Crépy-en-Valois',
+    article: 'à Crépy-en-Valois',
+    code: '60800',
+    bouton: 'Crépy-en-Valois',
+    titre: 'Vitrier à Crépy-en-Valois (60800) | Miroiterie du Valois',
+    description: 'La Miroiterie du Valois est basée à Crépy-en-Valois : vitrier miroitier de proximité, dépannage 7j/7, double vitrage, miroirs. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier à Crépy-en-Valois (60800)',
+    intro: [
+      'C’est à Crépy-en-Valois qu’est basée la Miroiterie du Valois. Pour les habitants et les commerces de la ville, c’est l’assurance d’un vitrier de proximité, joignable 24 h/24.',
+      'Vitre cassée, double vitrage embué, miroir ou crédence sur mesure, marquise à nettoyer : nous intervenons dans toute la ville et dans les communes du Valois.',
+    ],
+    local: {
+      titre: 'Un artisan du Valois',
+      texte: 'Crépy-en-Valois, capitale historique du Valois, compte de nombreuses maisons anciennes en pierre comme des pavillons récents. Nous travaillons sur les deux : verre antique sur mastic pour les menuiseries anciennes, double vitrage et chatière pour les maisons plus récentes.',
+    },
+    communes: ['Nanteuil-le-Haudouin', 'Le Plessis-Belleville', 'Betz', 'Senlis', 'Compiègne'],
+    titreCommunes: 'Autour de Crépy-en-Valois',
+    faq: [
+      { q: 'Où êtes-vous situés ?', r: 'La Miroiterie du Valois est basée à Crépy-en-Valois (60800). Nous nous déplaçons chez vous pour la prise de mesures et la pose.' },
+      { q: 'Intervenez-vous dans les villages autour de Crépy-en-Valois ?', r: 'Oui, dans tout le Valois et au-delà : Nanteuil-le-Haudouin, Le Plessis-Belleville, Betz et l’ensemble de l’Oise.' },
+    ],
+  },
+  {
+    slug: 'compiegne',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Compiègne',
+    article: 'à Compiègne',
+    code: '60200',
+    bouton: 'Compiègne',
+    titre: 'Vitrier à Compiègne (60200) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier à Compiègne et alentours (Margny-lès-Compiègne, Verberie) : bris de glace, double vitrage, vitrines, miroirs. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier à Compiègne (60200)',
+    intro: [
+      'Sous-préfecture de l’Oise, au bord de l’Oise et de sa grande forêt, Compiègne est une ville commerçante et résidentielle où la Miroiterie du Valois intervient depuis Crépy-en-Valois.',
+      'Particuliers, commerçants du centre-ville et syndics : vitrerie, miroiterie et dépannage d’urgence 7 j/7 à Compiègne et dans les communes voisines.',
+    ],
+    local: {
+      titre: 'Centre-ville commerçant et quartiers résidentiels',
+      texte: 'Dans le centre-ville, nous intervenons pour les vitrines de magasin et les portes vitrées d’immeuble. Dans les quartiers résidentiels, pour le remplacement de vitrages, les miroirs sur mesure, les crédences et les pare-douches.',
+    },
+    communes: ['Margny-lès-Compiègne', 'Venette', 'Verberie', 'Pont-Sainte-Maxence', 'Crépy-en-Valois'],
+    titreCommunes: 'Autour de Compiègne',
+    faq: [
+      { q: 'Intervenez-vous pour les commerces du centre de Compiègne ?', r: 'Oui : mise en sécurité et remplacement de vitrines brisées ou vandalisées, et remplacement de portes vitrées.' },
+      { q: 'Vous déplacez-vous à Margny-lès-Compiègne ?', r: 'Oui, ainsi qu’à Venette, Verberie, Pont-Sainte-Maxence et dans tout l’Oise.' },
+    ],
+  },
+  {
+    slug: 'chantilly',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Chantilly',
+    article: 'à Chantilly',
+    code: '60500',
+    bouton: 'Chantilly',
+    titre: 'Vitrier à Chantilly (60500) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier à Chantilly, Gouvieux, Lamorlaye : miroirs sur mesure, double vitrage, crédences, bris de glace 7j/7. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier à Chantilly (60500)',
+    intro: [
+      'Ville du château et du célèbre hippodrome, Chantilly est entourée de communes résidentielles comme Gouvieux et Lamorlaye. La Miroiterie du Valois y intervient pour tous vos travaux de verre.',
+      'Miroir sur mesure pour une entrée, crédence pour une cuisine rénovée, double vitrage à changer ou vitre cassée à remplacer en urgence : un seul artisan.',
+    ],
+    local: {
+      titre: 'Belles demeures et intérieurs soignés',
+      texte: 'Autour de Chantilly, beaucoup de demandes portent sur la décoration et la rénovation : grands miroirs sur mesure, crédences en verre laqué ou miroir, pare-douches. Nous prenons les cotes sur place pour un résultat précis.',
+    },
+    communes: ['Gouvieux', 'Lamorlaye', 'Saint-Maximin', 'Senlis'],
+    titreCommunes: 'Autour de Chantilly',
+    faq: [
+      { q: 'Réalisez-vous de grands miroirs sur mesure à Chantilly ?', r: 'Oui : prise de mesures, découpe, façonnage et pose de miroirs sur mesure, pour une entrée, une salle de bain ou un dressing.' },
+      { q: 'Intervenez-vous à Lamorlaye et Gouvieux ?', r: 'Oui, ainsi qu’à Saint-Maximin, Senlis et dans tout l’Oise.' },
+    ],
+  },
+  {
+    slug: 'senlis',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Senlis',
+    article: 'à Senlis',
+    code: '60300',
+    bouton: 'Senlis',
+    titre: 'Vitrier à Senlis (60300) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier à Senlis : verre antique sur mastic pour fenêtres anciennes, double vitrage, miroirs, bris de glace 7j/7. Devis gratuit sous 1 h.',
+    h1: 'Vitrier miroitier à Senlis (60300)',
+    intro: [
+      'Cité médiévale réputée pour sa cathédrale et ses rues anciennes, Senlis demande un vitrier qui respecte le caractère du bâti. La Miroiterie du Valois y intervient depuis Crépy-en-Valois.',
+      'Remplacement de vitres sur menuiseries anciennes, double vitrage, miroirs, crédences, vitrines du centre historique : nous nous adaptons à chaque chantier.',
+    ],
+    local: {
+      titre: 'Fenêtres anciennes du centre historique',
+      texte: 'Dans les maisons anciennes de Senlis, les menuiseries en bois d’origine méritent d’être conservées. Nous remplaçons le verre en posant du verre antique ou cathédrale sur mastic, pour garder l’aspect d’époque.',
+    },
+    communes: ['Chantilly', 'Mortefontaine', 'Pont-Sainte-Maxence', 'Crépy-en-Valois'],
+    titreCommunes: 'Autour de Senlis',
+    faq: [
+      { q: 'Pouvez-vous remplacer une vitre sur une fenêtre ancienne à Senlis ?', r: 'Oui. Nous posons du verre antique ou cathédrale sur mastic, adapté aux menuiseries anciennes en bois.' },
+      { q: 'Intervenez-vous pour les commerces du centre historique ?', r: 'Oui, pour le remplacement de vitrines et de portes vitrées, y compris en urgence après un bris.' },
+    ],
+  },
+  {
+    slug: 'le-plessis-belleville',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Le Plessis-Belleville',
+    article: 'au Plessis-Belleville',
+    code: '60330',
+    bouton: 'Le Plessis-Belleville',
+    titre: 'Vitrier au Plessis-Belleville (60330) | Miroiterie du Valois',
+    description: 'Vitrier miroitier au Plessis-Belleville et alentours (Nanteuil-le-Haudouin, Dammartin-en-Goële) : vitrage, miroirs, urgence 7j/7. Devis gratuit 1 h.',
+    h1: 'Vitrier miroitier au Plessis-Belleville (60330)',
+    intro: [
+      'Entre Crépy-en-Valois et Roissy, le long de la N2, Le Plessis-Belleville est tout proche de notre base. La Miroiterie du Valois y intervient pour les particuliers comme pour les entreprises et commerces du secteur.',
+      'Bris de glace, remplacement de double vitrage, vitrine, miroir ou crédence sur mesure : devis gratuit sous 1 h.',
+    ],
+    local: {
+      titre: 'Maisons, zones d’activité et commerces',
+      texte: 'Au Plessis-Belleville et dans les communes voisines, nous intervenons aussi bien dans les maisons individuelles (vitrages, chatières, pare-douches) que pour les locaux professionnels et commerces (vitrines, portes vitrées).',
+    },
+    communes: ['Nanteuil-le-Haudouin', 'Crépy-en-Valois', 'Dammartin-en-Goële'],
+    titreCommunes: 'Autour du Plessis-Belleville',
+    faq: [
+      { q: 'Êtes-vous loin du Plessis-Belleville ?', r: 'Non : nous sommes basés à Crépy-en-Valois, tout proche, ce qui facilite nos interventions au Plessis-Belleville et alentour.' },
+      { q: 'Intervenez-vous pour les entreprises du secteur ?', r: 'Oui, pour les vitrines, portes vitrées et vitrages des commerces et locaux professionnels.' },
+    ],
+  },
+];
+
+export const lieux: Lieu[] = [...departementsIdf, ...villesOise];
+export const urlLieu = (l: Lieu) => `/zone-intervention/${l.parent}/${l.slug}/`;

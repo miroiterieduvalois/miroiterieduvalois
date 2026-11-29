@@ -1,6 +1,6 @@
 ---
-import Hub from '../../components/Hub.astro';
-import { site } from '../../config/site';
+import Hub from '../../../components/Hub.astro';
+import { site } from '../../../config/site';
 ---
 <Hub
   dep="oise"
@@ -11,7 +11,7 @@ import { site } from '../../config/site';
     `La Miroiterie du Valois est installée à ${site.adresse.ville}, au cœur du Valois. L’Oise est notre base : nous intervenons dans tout le département, de Crépy-en-Valois à Compiègne, Senlis ou Chantilly.`,
     'Vitre cassée, double vitrage embué, vitrine de commerce, miroir ou crédence sur mesure : un seul artisan pour vos travaux de verre, chez les particuliers comme chez les professionnels.',
   ]}
-  titreVilles="Communes de l’Oise où nous intervenons"
-  noteVilles="Exemples de communes desservies au départ de Crépy-en-Valois :"
+  titreVilles="Nos villes d’intervention dans l’Oise"
+  noteVilles="Choisissez votre ville, ou appelez-nous pour toute autre commune de l’Oise :"
   villes={site.zones.villesOise}
 />

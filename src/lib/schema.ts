@@ -1,5 +1,6 @@
 import { site, estConfirme } from '../config/site';
 import { services } from '../data/services';
+import { departementsIdf, villesOise } from '../data/zones';
 
 export const ID_ENTREPRISE = `${site.url}/#entreprise`;
 
@@ -33,7 +34,8 @@ export function schemaEntreprise() {
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Oise' },
       { '@type': 'AdministrativeArea', name: 'Île-de-France' },
-      ...[...site.zones.villesOise, ...site.zones.villesIleDeFrance].map((name) => ({ '@type': 'City', name })),
+      ...departementsIdf.map((d) => ({ '@type': 'AdministrativeArea', name: d.nom })),
+      ...villesOise.map((v) => ({ '@type': 'City', name: v.nom })),
     ],
     ...(site.horaires.ouvert24h7j
       ? {

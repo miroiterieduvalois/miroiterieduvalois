@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Ariane from './Ariane.astro';
+import ServicesSimples from './ServicesSimples.astro';
+import Processus from './Processus.astro';
+import ListeFaq from './ListeFaq.astro';
+import Cta from './Cta.astro';
+import Icone from './Icone.astro';
+import { site, telLien } from '../config/site';
+import { type Lieu, lieux, urlLieu } from '../data/zones';
+import { schemaFaq, ID_ENTREPRISE } from '../lib/schema';
+import { getCollection } from 'astro:content';
+
+interface Props { lieu: Lieu }
+const { lieu } = Astro.props;
+const parent = site.zones.principales.find((z) => z.slug === lieu.parent)!;
+const ariane = [
+  { nom: `Vitrier ${parent.article}`, url: `/zone-intervention/${lieu.parent}/` },
+  { nom: lieu.type === 'departement' ? `${lieu.nom} (${lieu.code})` : lieu.nom, url: urlLieu(lieu) },
+];
+const lieuxLocaux = [lieu.nom, ...lieu.communes];
+const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && lieuxLocaux.includes(r.data.ville));
+const avis = (await getCollection('avis')).filter((a) => a.data.ville && lieuxLocaux.includes(a.data.ville));
+const voisins = lieux.filter((l) => l.parent === lieu.parent && l.slug !== lieu.slug);
+// Liens vers les communes voisines qui ont leur propre page
+const pageDe = (nom: string) => lieux.find((l) => l.nom === nom);
+const schemaService = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Vitrerie et miroiterie ${lieu.article}`,
+  serviceType: 'Vitrier miroitier',
+  provider: { '@id': ID_ENTREPRISE },
+  areaServed: { '@type': lieu.type === 'departement' ? 'AdministrativeArea' : 'City', name: lieu.nom },
+  url: new URL(urlLieu(lieu), site.url).href,
+};
+---
+<Base titre={lieu.titre} description={lieu.description} ariane={ariane} arianeDansPage jsonld={[schemaService, schemaFaq(lieu.faq)]}>
+  <section class="hero verre">
+    <div class="wrap">
+      <Ariane items={[{ nom: 'Accueil', url: '/' }, ...ariane]} />
+      <h1 class="espace-haut">{lieu.h1}</h1>
+      {lieu.intro.map((p) => <p class="hero__texte">{p}</p>)}
+      <div class="actions">
+        <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap deux-col">
+      <div>
+        <p class="surtitre">{lieu.nom}</p>
+        <h2>{lieu.local.titre}</h2>
+        <p>{lieu.local.texte}</p>
+        <p>Dépannage d’urgence 7 j/7, joignable {site.horaires.texte}, devis gratuit {site.promesses.delaiDevis} et {site.experience.texte} dans les métiers du verre.</p>
+      </div>
+      <div>
+        <h3>{lieu.titreCommunes}</h3>
+        <ul class="boutons-zones">
+          {lieu.communes.map((c) => { const p = pageDe(c); return <li>{p ? <a href={urlLieu(p)}>{c}</a> : <span>{c}</span>}</li>; })}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--fond">
+    <div class="wrap">
+      <p class="surtitre">Services</p>
+      <h2>Nos services {lieu.article}</h2>
+      <ServicesSimples />
+    </div>
+  </section>
+
+  {realisations.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Nos chantiers {lieu.article}</h2>
+        <ul>{realisations.map((r) => <li>{r.data.titre}, {r.data.ville}</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  {avis.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Avis de clients {lieu.article}</h2>
+        <ul>{avis.map((a) => <li>{a.data.auteur} ({a.data.ville})</li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--marine verre">
+    <div class="wrap">
+      <p class="surtitre">Comment ça se passe</p>
+      <h2>4 étapes simples</h2>
+      <Processus />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap deux-col">
+      <div>
+        <h2>Questions fréquentes</h2>
+        <ListeFaq items={lieu.faq} />
+      </div>
+      <div>
+        <h2>{lieu.type === 'departement' ? 'Autres départements' : 'Autres villes de l’Oise'}</h2>
+        <ul class="boutons-zones">
+          {voisins.map((v) => <li><a href={urlLieu(v)}>{v.bouton}</a></li>)}
+          <li><a href={`/zone-intervention/${lieu.parent}/`}>Tout {lieu.parent === 'oise' ? 'l’Oise' : 'l’Île-de-France'}</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <Cta titre={`Besoin d’un vitrier ${lieu.article} ?`} />
+</Base>

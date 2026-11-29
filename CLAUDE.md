@@ -17,6 +17,7 @@ Urgence 7j/7, joignable 24h/24 · 10 ans d'expérience (confirmé par Yann le 29
 Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 30 min » (présents dans le deck partenaires mais non validés pour le site).
 
 ## Choix de Yann (29/11/2026)
+- Pages locales (`src/data/zones.ts`, gabarit `PageLieu.astro`) : 7 départements IDF (77, 78, 91, 92, 93, 94, 95) sous `/zone-intervention/ile-de-france/<dep>/` et 5 villes de l'Oise (Crépy-en-Valois, Compiègne, Chantilly, Senlis, Le Plessis-Belleville) sous `/zone-intervention/oise/<ville>/`. Demandées par Yann : indexables, chacune avec un texte réellement différent (règle 4 adaptée).
 - **Zones ciblées : Oise (60) + Île-de-France** (remplace « Oise + Val-d'Oise » du brief). Hubs : `/zone-intervention/oise/` et `/zone-intervention/ile-de-france/`.
 - Service « Fenêtres & volets roulants » : toujours préciser « volets roulants ».
 - **Pas de tiret long « — »** dans les textes (bloqué par le build).
@@ -33,4 +34,4 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - `npm run build` = build Astro + `scripts/verifier.mjs`, qui génère `sitemap.xml` (pages indexables uniquement) et **fait échouer le build** si : « À CONFIRMER » sur une page indexable, aggregateRating, title > 60 ou description > 155 car., titres/descriptions en double, ≠ 1 `<h1>`, canonical manquante, lien interne cassé, couleur orangée.
 - CSP stricte dans `netlify.toml` : pas de `<script>` ni d'attribut `style=""` en ligne (utiliser des classes CSS).
 - Avis Google : mise à jour hebdomadaire automatique selon `docs/MAJ-AVIS.md` (lecture seule sur la fiche).
-- Contenu éditable : `src/config/site.ts`, `src/data/services.ts`, `src/content/{avis,faq,realisations,villes}/`.
+- Contenu éditable : `src/config/site.ts`, `src/data/services.ts`, `src/data/zones.ts`, `src/content/{avis,faq,realisations}/`.

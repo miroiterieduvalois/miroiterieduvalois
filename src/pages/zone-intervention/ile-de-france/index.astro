@@ -1,6 +1,6 @@
 ---
-import Hub from '../../components/Hub.astro';
-import { site } from '../../config/site';
+import Hub from '../../../components/Hub.astro';
+import { site } from '../../../config/site';
 ---
 <Hub
   dep="ile-de-france"
@@ -11,7 +11,7 @@ import { site } from '../../config/site';
     'La Miroiterie du Valois intervient en Île-de-France, de Paris au Val-d’Oise et à la Seine-Saint-Denis : Argenteuil, Gonesse, Roissy-en-France, Saint-Denis, Aulnay-sous-Bois, Tremblay-en-France et bien d’autres communes.',
     `Basés à ${site.adresse.ville}, dans l’Oise toute proche, nous nous déplaçons pour les dépannages d’urgence comme pour les projets sur mesure : vitrage, vitrine de magasin, miroirs, crédences, marquises.`,
   ]}
-  titreVilles="Communes d’Île-de-France où nous intervenons"
-  noteVilles="Quelques communes desservies :"
+  titreVilles="Nos départements d’intervention en Île-de-France"
+  noteVilles="Choisissez votre département : Paris et les sept départements de la petite et de la grande couronne."
   villes={site.zones.villesIleDeFrance}
 />

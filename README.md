@@ -17,7 +17,7 @@ npm run build      # construit le site + vérifications + sitemap
 | Ajouter un avis Google | `src/content/avis/` |
 | Ajouter une question à la FAQ | `src/content/faq/` |
 | Ajouter une réalisation | `src/content/realisations/` |
-| Créer une page ville | `src/content/villes/` |
+| Pages locales (départements IDF, villes de l'Oise) | `src/data/zones.ts` |
 
 ### Ajouter un avis
 Créer `src/content/avis/AAAA-MM-JJ-nom.md` :
@@ -42,8 +42,8 @@ Une tâche planifiée Claude recopie chaque semaine les nouveaux avis de la fich
 2. Copier `src/content/realisations/modele-realisation.md`, remplir, passer `publie: true`.
 La page `/realisations/` devient indexable dès qu'une réalisation est publiée.
 
-### Ajouter une ville
-Copier `src/content/villes/crepy-en-valois.md`. La page n'est indexée par Google que si `publie: true` **et** qu'il existe une réalisation publiée ou un avis dont la `ville` correspond. Rédiger un texte propre à la ville (jamais un copier-coller).
+### Ajouter une page locale (ville ou département)
+Ajouter une entrée dans `src/data/zones.ts` (`departementsIdf` ou `villesOise`). **Texte propre au lieu obligatoire** (situation, particularités, communes voisines) : jamais un copier-coller en changeant le nom, sinon Google peut pénaliser ces pages. Les réalisations et avis dont la `ville` correspond s'y affichent automatiquement.
 
 ### Changer les horaires
 `site.ts` → `horaires`.

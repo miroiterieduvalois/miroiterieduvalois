@@ -7,6 +7,7 @@ import Cta from './Cta.astro';
 import Icone from './Icone.astro';
 import { site, telLien } from '../config/site';
 import { getCollection } from 'astro:content';
+import { lieux, urlLieu } from '../data/zones';
 
 interface Props {
   dep: 'oise' | 'ile-de-france';
@@ -22,7 +23,8 @@ const { dep, titre, description, h1, intro, villes, titreVilles, noteVilles } = 
 const zone = site.zones.principales.find((z) => z.slug === dep)!;
 const url = `/zone-intervention/${dep}/`;
 const ariane = [{ nom: `Vitrier ${zone.article}`, url }];
-const pagesVilles = (await getCollection('villes')).filter((v) => v.data.publie && v.data.departement === dep);
+const sousPages = lieux.filter((l) => l.parent === dep);
+const autresCommunes = villes.filter((v) => !sousPages.some((l) => l.nom === v));
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
 ---
 <Base titre={titre} description={description} ariane={ariane} arianeDansPage>
@@ -47,15 +49,19 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 
   <section class="section section--fond">
     <div class="wrap">
+      <p class="surtitre">Zones</p>
       <h2>{titreVilles}</h2>
       {noteVilles && <p class="chapo">{noteVilles}</p>}
-      <ul class="puces">
-        {villes.map((v) => {
-          const page = pagesVilles.find((p) => p.data.nom === v);
-          return <li>{page ? <a href={`/zone-intervention/${page.id}/`}>{v}</a> : v}</li>;
-        })}
+      <ul class="boutons-zones boutons-zones--grand">
+        {sousPages.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
       </ul>
-      <p class="espace-haut">Votre commune n’apparaît pas dans la liste ? Appelez-nous : nous intervenons dans tout le département.</p>
+      {autresCommunes.length > 0 && (
+        <>
+          <h3 class="espace-haut">Autres communes desservies</h3>
+          <ul class="boutons-zones">{autresCommunes.map((v) => <li><span>{v}</span></li>)}</ul>
+        </>
+      )}
+      <p class="espace-haut">Votre commune n’apparaît pas dans la liste ? Appelez-nous : nous intervenons {zone.article === 'en Île-de-France' ? 'dans toute l’Île-de-France' : 'dans tout le département'}.</p>
     </div>
   </section>
 

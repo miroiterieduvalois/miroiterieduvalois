@@ -1,0 +1,9 @@
+---
+import PageLieu from '../../../components/PageLieu.astro';
+import { villesOise } from '../../../data/zones';
+export function getStaticPaths() {
+  return villesOise.map((lieu) => ({ params: { ville: lieu.slug }, props: { lieu } }));
+}
+const { lieu } = Astro.props;
+---
+<PageLieu lieu={lieu} />

@@ -78,7 +78,7 @@ export const site = {
     /** Villes de la zone d'intervention déclarée sur la fiche Google (source : fiche Google, novembre 2026). */
     // Sources : fiche Google + présentation « Deck Miroiterie du Valois » (novembre 2026)
     villesOise: [
-      'Crépy-en-Valois', 'Senlis', 'Chantilly', 'Compiègne', 'Nanteuil-le-Haudouin',
+      'Crépy-en-Valois', 'Senlis', 'Chantilly', 'Compiègne', 'Le Plessis-Belleville', 'Nanteuil-le-Haudouin',
       'Saint-Maximin', 'Verberie', 'Pont-Sainte-Maxence', 'Mortefontaine',
     ],
     // Zones ciblées (choix de Yann, 29/11/2026) : Oise + Île-de-France

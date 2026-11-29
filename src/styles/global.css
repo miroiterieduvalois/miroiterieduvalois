@@ -401,3 +401,11 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
   .hero__boites a { transition: transform .2s ease, border-color .2s, background .2s; }
   .hero__boites a:hover { transform: translateY(-3px); }
 }
+
+/* Boutons de zones (départements, villes) */
+.boutons-zones { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.boutons-zones a, .boutons-zones span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--marine); font-weight: 600; font-size: .95rem; text-decoration: none; }
+.boutons-zones a { background: var(--blanc); color: var(--marine); transition: background .18s, color .18s, transform .18s; }
+.boutons-zones a:hover { background: var(--marine); color: var(--blanc); transform: translateY(-2px); }
+.boutons-zones span { border-color: var(--ligne); color: var(--texte-doux); font-weight: 400; }
+.boutons-zones--grand a { padding: 12px 20px; font-size: 1rem; }

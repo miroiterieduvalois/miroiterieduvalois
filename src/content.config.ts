@@ -47,20 +47,4 @@ const realisations = defineCollection({
     }),
 });
 
-/**
- * Pages ville. Une ville n'est indexée que si publie: true ET qu'elle a
- * un chantier réel ou un avis réel, et des éléments locaux vérifiés.
- */
-const villes = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/villes' }),
-  schema: z.object({
-    nom: z.string(),
-    codePostal: z.string(),
-    departement: z.enum(['oise', 'ile-de-france']),
-    titre: z.string().max(60),
-    description: z.string().max(155),
-    publie: z.boolean().default(false),
-  }),
-});
-
-export const collections = { avis, faq, realisations, villes };
+export const collections = { avis, faq, realisations };
