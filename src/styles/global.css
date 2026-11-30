@@ -419,3 +419,32 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .barre-appel .btn svg { width: 18px; height: 18px; }
 .barre-appel--wa { grid-template-columns: 1.15fr .8fr 1fr; }
 @media (max-width: 360px) { .barre-appel .btn { font-size: .88rem; padding: 10px 6px; } }
+
+/* ===== Menu transparent sur la photo (inspiration Montfort) =====
+   Sans support d'animation-timeline : menu bleu marine classique. */
+@supports (animation-timeline: scroll()) {
+  @keyframes mdv-entete { from { background-color: rgba(16,35,61,0); box-shadow: none; } to { background-color: rgba(16,35,61,.96); box-shadow: 0 2px 12px rgba(0,0,0,.2); } }
+  body.avec-hero .entete {
+    position: fixed; left: 0; right: 0;
+    animation-name: mdv-entete; animation-timing-function: linear; animation-fill-mode: both; animation-duration: auto;
+    animation-timeline: var(--mdv-tl-page, scroll(root)); animation-range: 0px 160px;
+  }
+  body.avec-hero .hero { padding-top: calc(68px + 40px); }
+  body.avec-hero .hero--accueil { min-height: 100svh; padding-top: 110px; }
+}
+.pied__grille { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+/* ===== Maquette allégée (inspiration Montfort) ===== */
+.apropos { display: grid; gap: 36px; align-items: center; }
+@media (min-width: 900px) { .apropos { grid-template-columns: 1.2fr 1fr; gap: 56px; } }
+.apropos__visuel { border-radius: var(--rayon); padding: 40px 28px; color: var(--blanc); display: grid; justify-items: center; gap: 28px; min-height: 340px; align-content: center; }
+.apropos__logo { height: 70px; width: auto; }
+.chiffres--visuel { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 22px 28px; width: 100%; }
+.chiffres--visuel strong { color: var(--blanc); }
+.chiffres--visuel span { color: #dbe6f5; }
+.services-simples--compact li a { padding: 22px 18px; }
+.services-simples--compact .carte__ico { width: 48px; height: 48px; margin-bottom: 10px; }
+.services-simples--compact .carte__ico svg { width: 24px; height: 24px; }
+.services-simples--compact h3 { font-size: 1.35rem; }
+.services-simples--compact p { font-size: .92rem; }
+.contact__devis { background: var(--fond); border-radius: var(--rayon); padding: 28px; align-self: start; }

@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import ServicesSimples from '../components/ServicesSimples.astro';
-import Processus from '../components/Processus.astro';
+import Coordonnees from '../components/Coordonnees.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-miroiterie-du-valois-blanc.png';
 import CarrouselAvis from '../components/CarrouselAvis.astro';
 import ListeFaq from '../components/ListeFaq.astro';
 import Cta from '../components/Cta.astro';
@@ -9,7 +11,6 @@ import Icone from '../components/Icone.astro';
 import { site, telLien } from '../config/site';
 import { chargerFaq } from '../lib/faq';
 import { getCollection } from 'astro:content';
-import { departementsIdf, villesOise, urlLieu } from '../data/zones';
 
 const faq = await chargerFaq((d) => d.accueil);
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
@@ -35,30 +36,29 @@ const nbAvis = (await getCollection('avis')).length;
     </div>
   </section>
 
-  <section class="section chiffres-section" aria-label="En bref">
-    <div class="wrap">
-      <ul class="chiffres">
-        <li><strong>{site.experience.annees} ans</strong><span>d’expérience</span></li>
-        <li><strong>{site.google.note}/5</strong><span>sur Google ({site.google.nombreAvis} avis)</span></li>
-        <li><strong>7j/7</strong><span>dépannage d’urgence</span></li>
-        <li><strong>{site.promesses.delaiDevis.replace('sous ', '')}</strong><span>pour recevoir votre devis gratuit</span></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="section" id="a-propos">
-    <div class="wrap texte">
-      <p class="surtitre">À propos</p>
-      <h2>Qui sommes-nous ?</h2>
-      <h3>Miroiterie du Valois : votre artisan vitrier miroitier</h3>
-      <p class="chapo chapo--italique">La Miroiterie du Valois est une entreprise artisanale spécialisée dans la vitrerie, la miroiterie et la pose de produits verriers sur mesure. Basée à {site.adresse.ville}, elle intervient chez les particuliers, commerçants, syndics et copropriétés de l’Oise et de toute l’Île-de-France.</p>
-      <p>Derrière la Miroiterie du Valois, un artisan qualifié fort de <strong>{site.experience.texte}</strong> dans les métiers du verre : un savoir-faire acquis chantier après chantier, du simple remplacement de vitre aux projets sur mesure.</p>
-      <ul class="coches">
-        <li>Dépannage d’urgence 7j/7 : bris de glace, vitrine, mise en sécurité</li>
-        <li>Fourniture et pose sur mesure, du conseil à la pose</li>
-        <li>Devis express et gratuit {site.promesses.delaiDevis}</li>
-      </ul>
-      <p>Remplacement d’un double vitrage, chatière, miroir sur mesure, crédence ou verre décoratif : chaque chantier est réalisé avec soin, avec des tarifs clairs et sans mauvaise surprise.</p>
+    <div class="wrap apropos">
+      <div>
+        <p class="surtitre">À propos</p>
+        <h2>Qui sommes-nous ?</h2>
+        <h3>Miroiterie du Valois : votre artisan vitrier miroitier</h3>
+        <p class="chapo chapo--italique">La Miroiterie du Valois est une entreprise artisanale spécialisée dans la vitrerie, la miroiterie et la pose de produits verriers sur mesure. Basée à {site.adresse.ville}, elle intervient chez les particuliers, commerçants, syndics et copropriétés de l’Oise et de toute l’Île-de-France.</p>
+        <ul class="coches">
+          <li>Dépannage d’urgence 7j/7 : bris de glace, vitrine, mise en sécurité</li>
+          <li>Fourniture et pose sur mesure, du conseil à la pose</li>
+          <li>Devis express et gratuit {site.promesses.delaiDevis}</li>
+        </ul>
+        <p>Remplacement d’un double vitrage, chatière, miroir sur mesure, crédence ou verre décoratif : chaque chantier est réalisé avec soin, avec des tarifs clairs et sans mauvaise surprise.</p>
+      </div>
+      <div class="apropos__visuel verre">
+        <Image src={logo} alt="" height={70} densities={[1, 2]} format="webp" class="apropos__logo" />
+        <ul class="chiffres chiffres--visuel">
+          <li><strong>{site.experience.annees} ans</strong><span>d’expérience</span></li>
+          <li><strong>{site.google.note}/5</strong><span>sur Google</span></li>
+          <li><strong>7j/7</strong><span>urgences</span></li>
+          <li><strong>{site.promesses.delaiDevis.replace('sous ', '')}</strong><span>devis gratuit</span></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -66,33 +66,11 @@ const nbAvis = (await getCollection('avis')).length;
     <div class="wrap">
       <p class="surtitre">Services</p>
       <h2>Découvrez nos services</h2>
-      <ServicesSimples />
+      <ServicesSimples compact />
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap deux-col">
-      <div>
-        <p class="surtitre">Zones d’intervention</p>
-        <h2>Nos zones d’intervention</h2>
-        <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout le département de l’Oise et en Île-de-France.</p>
-        <div class="actions">
-          <a class="btn btn--marine" href="/zone-intervention/oise/"><Icone nom="carte" /> Vitrier dans l’Oise (60)</a>
-          <a class="btn btn--contour" href="/zone-intervention/ile-de-france/"><Icone nom="carte" /> Vitrier en Île-de-France</a>
-        </div>
-      </div>
-      <div>
-        <h3>Dans l’Oise</h3>
-        <ul class="boutons-zones">
-          {villesOise.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
-        </ul>
-        <h3 class="espace-haut">En Île-de-France</h3>
-        <ul class="boutons-zones">
-          {departementsIdf.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
+  <Cta titre="Une question ? Un devis ?" texte={`Vitre cassée, miroir, crédence ou volet roulant : envoyez-nous une photo et les dimensions, vous recevez votre devis gratuit ${site.promesses.delaiDevis}.`} />
 
   {realisations.length > 0 && (
     <section class="section">
@@ -119,22 +97,39 @@ const nbAvis = (await getCollection('avis')).length;
     </section>
   )}
 
-  <section class="section section--marine verre">
+  <section class="section" id="zones">
     <div class="wrap">
-      <p class="surtitre">Comment ça se passe</p>
-      <h2>4 étapes simples</h2>
-      <Processus />
+      <p class="surtitre">Zones</p>
+      <h2>Nos zones d’intervention</h2>
+      <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout l’Oise et en Île-de-France.</p>
+      <div class="actions">
+        <a class="btn btn--marine" href="/zone-intervention/oise/"><Icone nom="carte" /> Vitrier dans l’Oise (60)</a>
+        <a class="btn btn--contour" href="/zone-intervention/ile-de-france/"><Icone nom="carte" /> Vitrier en Île-de-France</a>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="faq">
+  <section class="section section--fond" id="faq">
     <div class="wrap texte">
       <p class="surtitre">Questions fréquentes</p>
       <h2>Vos questions, nos réponses</h2>
-      <ListeFaq items={faq} />
+      <ListeFaq items={faq.slice(0, 3)} />
       <p class="espace-haut"><a class="btn btn--contour" href="/faq/">Toutes les questions fréquentes</a></p>
     </div>
   </section>
 
-  <Cta />
+  <section class="section" id="contact">
+    <div class="wrap deux-col">
+      <div>
+        <p class="surtitre">Contact</p>
+        <h2>Nous contacter</h2>
+        <Coordonnees />
+      </div>
+      <div class="contact__devis">
+        <h3>Devis gratuit {site.promesses.delaiDevis}</h3>
+        <p>Décrivez votre besoin et joignez une photo : nous vous répondons rapidement avec un devis clair et détaillé.</p>
+        <a class="btn btn--marine" href="/devis/"><Icone nom="devis" /> Demander un devis gratuit</a>
+      </div>
+    </div>
+  </section>
 </Base>

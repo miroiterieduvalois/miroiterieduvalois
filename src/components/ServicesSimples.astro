@@ -3,11 +3,11 @@
 // La carte entière mène à la page du service (utile pour Google), sans texte « Voir le service ».
 import { services, type Service } from '../data/services';
 import Icone from './Icone.astro';
-interface Props { liste?: Service[]; niveau?: 'h2' | 'h3' }
-const { liste = services, niveau = 'h3' } = Astro.props;
+interface Props { liste?: Service[]; niveau?: 'h2' | 'h3'; compact?: boolean }
+const { liste = services, niveau = 'h3', compact = false } = Astro.props;
 const H = niveau;
 ---
-<ul class="services-simples">
+<ul class:list={["services-simples", { "services-simples--compact": compact }]}>
   {liste.map((s) => (
     <li>
       <a href={`/services/${s.slug}/`}>

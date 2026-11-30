@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ServicesSimples from '../../components/ServicesSimples.astro';
-import Processus from '../../components/Processus.astro';
 import Cta from '../../components/Cta.astro';
 import { site } from '../../config/site';
 ---
@@ -15,12 +14,6 @@ import { site } from '../../config/site';
       <h1>Nos services de vitrerie et de miroiterie</h1>
       <p class="chapo">Dépannage d’urgence, remplacement de vitrage ou projet sur mesure : la Miroiterie du Valois intervient dans l’Oise et en Île-de-France. Devis gratuit {site.promesses.delaiDevis}.</p>
       <ServicesSimples niveau="h2" />
-    </div>
-  </section>
-  <section class="section section--marine verre">
-    <div class="wrap">
-      <h2>Comment se déroule une intervention</h2>
-      <Processus />
     </div>
   </section>
   <Cta />

@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { site, telLien, mailLien, whatsappLien } from '../config/site';
-import { services } from '../data/services';
 import { schemaEntreprise, schemaAriane } from '../lib/schema';
 import JsonLd from '../components/JsonLd.astro';
 import Ariane from '../components/Ariane.astro';
@@ -24,6 +23,8 @@ const { titre, description, noindex = false, ariane, jsonld = [], arianeDansPage
 const canonique = new URL(Astro.url.pathname, site.url).href;
 const image = new URL('/og-image.png', site.url).href;
 const chemin = Astro.url.pathname;
+// Menu transparent posé sur la photo (pages qui commencent par un grand bandeau)
+const avecHero = arianeDansPage || chemin === '/';
 const filAriane = ariane ? [{ nom: 'Accueil', url: '/' }, ...ariane] : null;
 const schemas = [schemaEntreprise(), ...(filAriane ? [schemaAriane(filAriane)] : []), ...jsonld];
 
@@ -62,7 +63,7 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
     <meta name="twitter:image" content={image} />
     <JsonLd data={schemas} />
   </head>
-  <body>
+  <body class:list={{ 'avec-hero': avecHero }}>
     <a class="sr-only lien-evitement" href="#contenu">Aller au contenu</a>
     <header class="entete">
       <div class="wrap entete__barre">
@@ -106,12 +107,6 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
               {site.horaires.texte}<br />
               Basé à {site.adresse.ville} ({site.adresse.codePostal})
             </p>
-          </div>
-          <div>
-            <h2>Services</h2>
-            <ul>
-              {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.court}</a></li>)}
-            </ul>
           </div>
           <div>
             <h2>Navigation</h2>

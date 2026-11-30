@@ -1,8 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Ariane from './Ariane.astro';
-import ServicesSimples from './ServicesSimples.astro';
-import Processus from './Processus.astro';
+import { services } from '../data/services';
 import ListeFaq from './ListeFaq.astro';
 import Cta from './Cta.astro';
 import Icone from './Icone.astro';
@@ -68,7 +67,9 @@ const schemaService = {
     <div class="wrap">
       <p class="surtitre">Services</p>
       <h2>Nos services {lieu.article}</h2>
-      <ServicesSimples />
+      <ul class="boutons-zones">
+        {services.map((x) => <li><a href={`/services/${x.slug}/`}>{x.court}</a></li>)}
+      </ul>
     </div>
   </section>
 
@@ -89,14 +90,6 @@ const schemaService = {
       </div>
     </section>
   )}
-
-  <section class="section section--marine verre">
-    <div class="wrap">
-      <p class="surtitre">Comment ça se passe</p>
-      <h2>4 étapes simples</h2>
-      <Processus />
-    </div>
-  </section>
 
   <section class="section">
     <div class="wrap deux-col">

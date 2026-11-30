@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import FormDevis from '../components/FormDevis.astro';
 import Coordonnees from '../components/Coordonnees.astro';
+import Processus from '../components/Processus.astro';
 import { site } from '../config/site';
 ---
 <Base
@@ -23,6 +24,13 @@ import { site } from '../config/site';
         <h2 class="sr-only">Formulaire de demande de devis</h2>
         <FormDevis />
       </div>
+    </div>
+  </section>
+  <section class="section section--marine verre">
+    <div class="wrap">
+      <p class="surtitre">Comment ça se passe</p>
+      <h2>4 étapes simples</h2>
+      <Processus />
     </div>
   </section>
 </Base>

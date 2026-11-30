@@ -384,23 +384,23 @@ export const services: Service[] = [
     ],
   },
   {
-    slug: 'fenetres-volets-roulants',
-    nom: 'Fenêtres et volets roulants',
-    court: 'Fenêtres & volets roulants',
-    titre: 'Fenêtres et volets roulants : pose et dépannage, Oise, IDF',
+    slug: 'menuiseries-volets-roulants',
+    nom: 'Menuiseries et volets roulants',
+    court: 'Menuiseries & volets roulants',
+    titre: 'Menuiseries et volets roulants : pose, dépannage, Oise, IDF',
     description:
-      'Pose et remplacement de fenêtres PVC, aluminium et bois, réglage de fenêtres, dépannage de volets roulants dans l’Oise et en Île-de-France.',
-    h1: 'Fenêtres et volets roulants dans l’Oise et en Île-de-France',
-    resume: 'Pose et remplacement de fenêtres, réglage, dépannage de volets roulants.',
+      'Menuiseries PVC, alu et bois (fenêtres, portes-fenêtres, portes) et volets roulants manuels, électriques ou solaires, dans l’Oise et en Île-de-France.',
+    h1: 'Menuiseries et volets roulants dans l’Oise et en Île-de-France',
+    resume: 'Fenêtres, portes-fenêtres et portes ; pose, réglage et dépannage de volets roulants.',
     icone: 'fenetre',
     intro: [
       'Une fenêtre qui ferme mal laisse passer l’air et le bruit ; un volet roulant bloqué empêche de fermer correctement la maison. Ces problèmes se règlent souvent vite, à condition d’intervenir au bon moment.',
-      'La Miroiterie du Valois fournit et pose des fenêtres et portes-fenêtres en PVC, aluminium et bois, règle et répare les fenêtres existantes, et installe ou dépanne les volets roulants manuels et électriques.',
+      'La Miroiterie du Valois fournit et pose des menuiseries en PVC, aluminium et bois (fenêtres, portes-fenêtres, portes), règle et répare les menuiseries existantes, et installe ou dépanne les volets roulants manuels, électriques et solaires.',
     ],
     inclus: [
-      'La fourniture et la pose de fenêtres et de portes-fenêtres en PVC, aluminium ou bois.',
+      'La fourniture et la pose de menuiseries en PVC, aluminium ou bois : fenêtres, portes-fenêtres et portes.',
       'Le réglage et la réparation de fenêtres qui ferment mal, sont bloquées ou laissent passer l’air.',
-      'L’installation, le réglage et le dépannage de volets roulants manuels et électriques.',
+      'L’installation, le réglage et le dépannage de volets roulants manuels, électriques et solaires.',
     ],
     quandAppeler: [
       'Votre fenêtre frotte, ferme mal ou ne s’ouvre plus.',
@@ -426,11 +426,11 @@ export const services: Service[] = [
       },
       {
         q: 'Dépannez-vous les volets roulants électriques ?',
-        r: 'Oui, nous intervenons sur les volets roulants manuels et électriques : installation, réglage et dépannage.',
+        r: 'Oui, nous intervenons sur les volets roulants manuels, électriques et solaires : installation, réglage et dépannage.',
       },
       {
-        q: 'Quels matériaux de fenêtres posez-vous ?',
-        r: 'Nous posons des fenêtres et portes-fenêtres en PVC, aluminium et bois.',
+        q: 'Quelles menuiseries posez-vous ?',
+        r: 'Nous posons des fenêtres, portes-fenêtres et portes en PVC, aluminium et bois.',
       },
     ],
   },

@@ -19,7 +19,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 ## Choix de Yann (29/11/2026)
 - Pages locales (`src/data/zones.ts`, gabarit `PageLieu.astro`) : 7 départements IDF (77, 78, 91, 92, 93, 94, 95) sous `/zone-intervention/ile-de-france/<dep>/` et 5 villes de l'Oise (Crépy-en-Valois, Compiègne, Chantilly, Senlis, Le Plessis-Belleville) sous `/zone-intervention/oise/<ville>/`. Demandées par Yann : indexables, chacune avec un texte réellement différent (règle 4 adaptée).
 - **Zones ciblées : Oise (60) + Île-de-France** (remplace « Oise + Val-d'Oise » du brief). Hubs : `/zone-intervention/oise/` et `/zone-intervention/ile-de-france/`.
-- Service « Fenêtres & volets roulants » : toujours préciser « volets roulants ».
+- Service « Menuiseries & volets roulants » (ex-« Fenêtres & volets roulants ») : fenêtres, portes-fenêtres, portes ; volets roulants manuels, électriques et solaires.
 - **Pas de tiret long « — »** dans les textes (bloqué par le build).
 - Liens externes (fiche Google, etc.) : `target="_blank" rel="noopener"` + « (nouvel onglet) » pour les lecteurs d'écran (bloqué par le build sinon).
 - Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.

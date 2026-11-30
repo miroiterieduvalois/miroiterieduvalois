@@ -29,6 +29,11 @@
 
 # Redirections 301
 [[redirects]]
+  from = "/services/fenetres-volets-roulants/"
+  to = "/services/menuiseries-volets-roulants/"
+  status = 301
+
+[[redirects]]
   from = "/services/credence/"
   to = "/services/credence-pare-douche/"
   status = 301

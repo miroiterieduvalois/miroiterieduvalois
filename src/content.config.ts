@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 const SERVICES = [
   'bris-de-glace', 'vitrage', 'vitrine-de-magasin', 'miroirs-sur-mesure', 'credence-pare-douche',
-  'marquise', 'chatiere-double-vitrage', 'fenetres-volets-roulants', 'verre-sur-mesure',
+  'marquise', 'chatiere-double-vitrage', 'menuiseries-volets-roulants', 'verre-sur-mesure',
 ] as const;
 
 /** Avis Google recopiés tels quels (nom affiché comme sur Google). */
