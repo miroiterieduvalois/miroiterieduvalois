@@ -82,8 +82,14 @@ export const site = {
     ],
     // Zones ciblées (choix de Yann, 29/11/2026) : Oise + Île-de-France
     villesIleDeFrance: [
-      'Paris', 'Argenteuil', 'Deuil-la-Barre', 'L’Isle-Adam', 'Gonesse', 'Roissy-en-France', 'Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy',
-      'Le Raincy', 'Vincennes', 'Asnières-sur-Seine', 'Claye-Souilly', 'Mitry-Mory', 'Dammartin-en-Goële',
+      // Liste équilibrée : 3 communes par département (choix de Yann, 01/12/2026)
+      'Meaux', 'Chelles', 'Melun', // 77
+      'Versailles', 'Saint-Germain-en-Laye', 'Poissy', // 78
+      'Évry-Courcouronnes', 'Massy', 'Palaiseau', // 91
+      'Nanterre', 'Asnières-sur-Seine', 'Issy-les-Moulineaux', // 92
+      'Saint-Denis', 'Aulnay-sous-Bois', 'Montreuil', // 93
+      'Créteil', 'Vitry-sur-Seine', 'Champigny-sur-Marne', // 94
+      'Argenteuil', 'Cergy', 'Gonesse', // 95
     ],
   },
 

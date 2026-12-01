@@ -1,8 +1,8 @@
 ---
 import PageLieu from '../../../components/PageLieu.astro';
-import { departementsIdf } from '../../../data/zones';
+import { departementsIdf, villesIdf } from '../../../data/zones';
 export function getStaticPaths() {
-  return departementsIdf.map((lieu) => ({ params: { departement: lieu.slug }, props: { lieu } }));
+  return [...departementsIdf, ...villesIdf].map((lieu) => ({ params: { departement: lieu.slug }, props: { lieu } }));
 }
 const { lieu } = Astro.props;
 ---

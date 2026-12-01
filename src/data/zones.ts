@@ -352,5 +352,166 @@ export const villesOise: Lieu[] = [
   },
 ];
 
-export const lieux: Lieu[] = [...departementsIdf, ...villesOise];
+
+/** Villes d'Île-de-France avec leur propre page (choix de Yann, 01/12/2026). Texte propre à chaque ville. */
+export const villesIdf: Lieu[] = [
+  {
+    slug: 'paris',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Paris',
+    article: 'à Paris',
+    code: '75',
+    bouton: 'Paris',
+    titre: 'Vitrier à Paris : urgence 7j/7 | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Paris : bris de glace, vitrines de commerces, double vitrage, miroirs sur mesure, crédences. Joignable 24h/24, devis gratuit.',
+    h1: 'Vitrier miroitier à Paris',
+    intro: [
+      'Appartements haussmanniens, immeubles anciens, boutiques et restaurants : à Paris, le verre est partout et les besoins sont variés. La Miroiterie du Valois intervient dans tous les arrondissements.',
+      'Vitre cassée, vitrine de commerce vandalisée, double vitrage embué, miroir de porte ou de salle de bain, crédence : un seul artisan, joignable 24 h/24.',
+    ],
+    local: {
+      titre: 'Immeubles anciens, commerces et syndics',
+      texte: 'Dans les immeubles parisiens, nous intervenons pour les particuliers (fenêtres anciennes, miroirs, crédences), pour les commerçants (vitrines, portes vitrées) et pour les syndics (portes d’immeuble, verrières et parties communes).',
+    },
+    communes: ['Boulogne-Billancourt', 'Vincennes', 'Saint-Denis', 'Issy-les-Moulineaux'],
+    titreCommunes: 'Autour de Paris',
+    faq: [
+      { q: 'Intervenez-vous dans tous les arrondissements de Paris ?', r: 'Oui, nous intervenons dans tout Paris. Indiquez votre arrondissement lors de votre appel ou dans le formulaire de devis.' },
+      { q: 'Pouvez-vous intervenir pour une vitrine de boutique à Paris ?', r: 'Oui : mise en sécurité après un bris ou un acte de vandalisme, puis remplacement du vitrage de la vitrine.' },
+    ],
+  },
+  {
+    slug: 'boulogne-billancourt',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Boulogne-Billancourt',
+    article: 'à Boulogne-Billancourt',
+    code: '92100',
+    bouton: 'Boulogne-Billancourt',
+    titre: 'Vitrier à Boulogne-Billancourt (92100) | Miroiterie',
+    description: 'Vitrier miroitier à Boulogne-Billancourt : double vitrage, miroirs sur mesure, crédences, vitrines, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Boulogne-Billancourt (92100)',
+    intro: [
+      'Ville la plus peuplée des Hauts-de-Seine, entre la Seine et le bois de Boulogne, Boulogne-Billancourt compte de nombreux appartements, immeubles de bureaux et commerces. La Miroiterie du Valois y intervient pour tous vos travaux de verre.',
+      'Remplacement de vitrage, miroirs et crédences sur mesure, vitrines, dépannage d’urgence : nous nous déplaçons dans tous les quartiers.',
+    ],
+    local: {
+      titre: 'Appartements, bureaux et commerces',
+      texte: 'À Boulogne-Billancourt, beaucoup de demandes concernent des appartements : remplacement d’un double vitrage, miroir de dressing ou de salle de bain, crédence de cuisine. Pour les bureaux et commerces, nous remplaçons portes vitrées et vitrines.',
+    },
+    communes: ['Issy-les-Moulineaux', 'Paris'],
+    titreCommunes: 'Autour de Boulogne-Billancourt',
+    faq: [
+      { q: 'Posez-vous des miroirs sur mesure en appartement ?', r: 'Oui : prise de mesures, découpe et pose de miroirs pour salle de bain, entrée ou dressing.' },
+      { q: 'Intervenez-vous pour les bureaux à Boulogne-Billancourt ?', r: 'Oui, pour le remplacement de portes vitrées, cloisons et vitrages de locaux professionnels.' },
+    ],
+  },
+  {
+    slug: 'vincennes',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Vincennes',
+    article: 'à Vincennes',
+    code: '94300',
+    bouton: 'Vincennes',
+    titre: 'Vitrier à Vincennes (94300) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier à Vincennes : fenêtres anciennes, double vitrage, miroirs, crédences, vitrines, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Vincennes (94300)',
+    intro: [
+      'Aux portes de Paris, entre son château et son bois, Vincennes est une ville résidentielle aux nombreux immeubles anciens et commerces de centre-ville. La Miroiterie du Valois y intervient pour la vitrerie et la miroiterie.',
+      'Vitre cassée, double vitrage, miroir ou crédence sur mesure, vitrine de commerce : devis gratuit et dépannage d’urgence 7 j/7.',
+    ],
+    local: {
+      titre: 'Immeubles anciens et commerces de centre-ville',
+      texte: 'Dans les immeubles anciens de Vincennes, nous remplaçons les vitrages en respectant les menuiseries d’origine, y compris en verre antique sur mastic. Pour les commerces, nous intervenons sur les vitrines et portes vitrées.',
+    },
+    communes: ['Saint-Mandé', 'Montreuil', 'Fontenay-sous-Bois', 'Paris'],
+    titreCommunes: 'Autour de Vincennes',
+    faq: [
+      { q: 'Pouvez-vous conserver mes fenêtres anciennes à Vincennes ?', r: 'Oui, si la menuiserie est saine : nous remplaçons seulement le verre, y compris en verre antique sur mastic.' },
+      { q: 'Intervenez-vous à Saint-Mandé et Fontenay-sous-Bois ?', r: 'Oui, ainsi que dans tout le Val-de-Marne et à Paris.' },
+    ],
+  },
+  {
+    slug: 'saint-maur-des-fosses',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Saint-Maur-des-Fossés',
+    article: 'à Saint-Maur-des-Fossés',
+    code: '94',
+    bouton: 'Saint-Maur-des-Fossés',
+    titre: 'Vitrier à Saint-Maur-des-Fossés (94) | Miroiterie',
+    description: 'Vitrier miroitier à Saint-Maur-des-Fossés : double vitrage, chatière, pare-douche, miroirs, volets roulants, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Saint-Maur-des-Fossés',
+    intro: [
+      'Nichée dans une boucle de la Marne, Saint-Maur-des-Fossés est une ville très résidentielle, faite de maisons et de pavillons autant que d’immeubles. La Miroiterie du Valois y intervient dans tous les quartiers.',
+      'Double vitrage, chatière sur baie vitrée, pare-douche, miroirs, menuiseries et volets roulants : un seul artisan pour la maison.',
+    ],
+    local: {
+      titre: 'Maisons et pavillons des bords de Marne',
+      texte: 'Dans les maisons de Saint-Maur, les demandes portent souvent sur la rénovation : remplacement de doubles vitrages, chatière sur porte-fenêtre ou baie vitrée, pare-douche sur mesure, volets roulants à réparer ou à motoriser.',
+    },
+    communes: ['Joinville-le-Pont', 'Créteil', 'Champigny-sur-Marne', 'Bonneuil-sur-Marne'],
+    titreCommunes: 'Autour de Saint-Maur-des-Fossés',
+    faq: [
+      { q: 'Posez-vous des chatières sur baie vitrée à Saint-Maur ?', r: 'Oui : nous fournissons un double vitrage neuf percé à la bonne dimension, puis posons le vitrage et la chatière.' },
+      { q: 'Réparez-vous les volets roulants ?', r: 'Oui, nous installons, réglons et dépannons les volets roulants manuels, électriques et solaires.' },
+    ],
+  },
+  {
+    slug: 'le-raincy',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Le Raincy',
+    article: 'au Raincy',
+    code: '93340',
+    bouton: 'Le Raincy',
+    titre: 'Vitrier au Raincy (93340) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier au Raincy et alentours (Villemomble, Gagny, Livry-Gargan) : vitrage, miroirs, crédences, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier au Raincy (93340)',
+    intro: [
+      'Petite ville résidentielle de Seine-Saint-Denis, connue pour son église Notre-Dame et ses célèbres vitraux, Le Raincy compte de belles maisons et des immeubles de caractère. La Miroiterie du Valois y intervient pour tous vos travaux de verre.',
+      'Vitrage, miroirs, crédences, pare-douches, dépannage d’urgence : nous intervenons au Raincy et dans les communes voisines.',
+    ],
+    local: {
+      titre: 'Maisons de caractère et rénovation',
+      texte: 'Au Raincy, beaucoup de maisons anciennes conservent leurs menuiseries d’origine : nous y remplaçons les vitrages avec soin. Lors des rénovations, nous posons aussi crédences, miroirs et pare-douches sur mesure.',
+    },
+    communes: ['Villemomble', 'Gagny', 'Livry-Gargan', 'Clichy-sous-Bois'],
+    titreCommunes: 'Autour du Raincy',
+    faq: [
+      { q: 'Intervenez-vous sur des maisons anciennes au Raincy ?', r: 'Oui, nous remplaçons les vitrages des menuiseries anciennes, y compris en verre antique sur mastic.' },
+      { q: 'Vous déplacez-vous à Villemomble et Gagny ?', r: 'Oui, ainsi que dans toute la Seine-Saint-Denis.' },
+    ],
+  },
+  {
+    slug: 'enghien-les-bains',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Enghien-les-Bains',
+    article: 'à Enghien-les-Bains',
+    code: '95880',
+    bouton: 'Enghien-les-Bains',
+    titre: 'Vitrier à Enghien-les-Bains (95880) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Enghien-les-Bains et alentours (Deuil-la-Barre, Montmorency) : vitrage, miroirs, vitrines, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Enghien-les-Bains (95880)',
+    intro: [
+      'Ville thermale du Val-d’Oise, au bord de son lac, Enghien-les-Bains mêle villas anciennes, immeubles et commerces animés. La Miroiterie du Valois y intervient pour la vitrerie, la miroiterie et le dépannage d’urgence.',
+      'Remplacement de vitrage, miroirs et crédences sur mesure, vitrines de commerces : devis gratuit, joignable 24 h/24.',
+    ],
+    local: {
+      titre: 'Villas, immeubles et commerces du centre',
+      texte: 'Entre les villas anciennes des bords du lac et les commerces du centre-ville, nous adaptons chaque intervention : verre antique sur mastic pour les menuiseries d’époque, double vitrage pour l’isolation, verre feuilleté pour les vitrines.',
+    },
+    communes: ['Deuil-la-Barre', 'Montmorency', 'Saint-Gratien', 'Soisy-sous-Montmorency', 'Argenteuil'],
+    titreCommunes: 'Autour d’Enghien-les-Bains',
+    faq: [
+      { q: 'Intervenez-vous pour les commerces d’Enghien-les-Bains ?', r: 'Oui, pour les vitrines et portes vitrées, y compris en urgence après un bris ou un acte de vandalisme.' },
+      { q: 'Vous déplacez-vous à Deuil-la-Barre et Montmorency ?', r: 'Oui, ainsi que dans tout le Val-d’Oise.' },
+    ],
+  },
+];
+
+export const lieux: Lieu[] = [...departementsIdf, ...villesIdf, ...villesOise];
 export const urlLieu = (l: Lieu) => `/zone-intervention/${l.parent}/${l.slug}/`;

@@ -20,7 +20,7 @@ const ariane = [
 const lieuxLocaux = [lieu.nom, ...lieu.communes];
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && lieuxLocaux.includes(r.data.ville));
 const avis = (await getCollection('avis')).filter((a) => a.data.ville && lieuxLocaux.includes(a.data.ville));
-const voisins = lieux.filter((l) => l.parent === lieu.parent && l.slug !== lieu.slug);
+const voisins = lieux.filter((l) => l.parent === lieu.parent && l.type === lieu.type && l.slug !== lieu.slug);
 // Liens vers les communes voisines qui ont leur propre page
 const pageDe = (nom: string) => lieux.find((l) => l.nom === nom);
 const schemaService = {
@@ -98,7 +98,7 @@ const schemaService = {
         <ListeFaq items={lieu.faq} />
       </div>
       <div>
-        <h2>{lieu.type === 'departement' ? 'Autres départements' : 'Autres villes de l’Oise'}</h2>
+        <h2>{lieu.type === 'departement' ? 'Autres départements' : lieu.parent === 'oise' ? 'Autres villes de l’Oise' : 'Autres villes d’Île-de-France'}</h2>
         <ul class="boutons-zones">
           {voisins.map((v) => <li><a href={urlLieu(v)}>{v.bouton}</a></li>)}
           <li><a href={`/zone-intervention/${lieu.parent}/`}>Tout {lieu.parent === 'oise' ? 'l’Oise' : 'l’Île-de-France'}</a></li>

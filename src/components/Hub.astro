@@ -23,6 +23,8 @@ const zone = site.zones.principales.find((z) => z.slug === dep)!;
 const url = `/zone-intervention/${dep}/`;
 const ariane = [{ nom: `Vitrier ${zone.article}`, url }];
 const sousPages = lieux.filter((l) => l.parent === dep);
+const sousDeps = sousPages.filter((l) => l.type === 'departement');
+const sousVilles = sousPages.filter((l) => l.type === 'ville');
 const autresCommunes = villes.filter((v) => !sousPages.some((l) => l.nom === v));
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
 ---
@@ -53,9 +55,19 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       <p class="surtitre">Zones</p>
       <h2>{titreVilles}</h2>
       {noteVilles && <p class="chapo">{noteVilles}</p>}
-      <ul class="boutons-zones boutons-zones--grand">
-        {sousPages.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
-      </ul>
+      {sousDeps.length > 0 && (
+        <ul class="boutons-zones boutons-zones--grand">
+          {sousDeps.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
+        </ul>
+      )}
+      {sousVilles.length > 0 && (
+        <>
+          {sousDeps.length > 0 && <h3 class="espace-haut">Nos villes</h3>}
+          <ul class="boutons-zones boutons-zones--grand">
+            {sousVilles.map((l) => <li><a href={urlLieu(l)}>{l.bouton}</a></li>)}
+          </ul>
+        </>
+      )}
       {autresCommunes.length > 0 && (
         <>
           <h3 class="espace-haut">Autres communes desservies</h3>

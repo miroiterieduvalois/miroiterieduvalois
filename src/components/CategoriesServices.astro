@@ -4,7 +4,7 @@
 import { categories, servicesDe, services } from '../data/services';
 import Icone from './Icone.astro';
 interface Props { niveau?: 'h2' | 'h3'; focus?: boolean }
-const { niveau = 'h3', focus = true } = Astro.props;
+const { niveau = 'h3', focus = false } = Astro.props;
 const H = niveau;
 const aLaUne = services.filter((s) => s.focus);
 ---
@@ -13,7 +13,6 @@ const aLaUne = services.filter((s) => s.focus);
     <li id={c.id}>
       <span class="carte__ico"><Icone nom={c.icone} /></span>
       <H>{c.nom}</H>
-      <p>{c.description}</p>
       <ul class="categories__liens">
         {servicesDe(c.id).map((s) => <li><a href={`/services/${s.slug}/`}>{s.court}</a></li>)}
       </ul>
