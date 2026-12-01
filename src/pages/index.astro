@@ -2,8 +2,6 @@
 import Base from '../layouts/Base.astro';
 import CategoriesServices from '../components/CategoriesServices.astro';
 import Coordonnees from '../components/Coordonnees.astro';
-import { Image } from 'astro:assets';
-import logo from '../assets/logo-miroiterie-du-valois-blanc.png';
 import CarrouselAvis from '../components/CarrouselAvis.astro';
 import ListeFaq from '../components/ListeFaq.astro';
 import Cta from '../components/Cta.astro';
@@ -37,27 +35,30 @@ const nbAvis = (await getCollection('avis')).length;
     </div>
   </section>
 
+  <section class="section chiffres-section" aria-label="En bref">
+    <div class="wrap">
+      <ul class="chiffres">
+        <li><strong>{site.experience.annees} ans</strong><span>d’expérience</span></li>
+        <li><strong>{site.google.note}/5</strong><span>sur Google ({site.google.nombreAvis} avis)</span></li>
+        <li><strong>7j/7</strong><span>dépannage d’urgence</span></li>
+        <li><strong>24h/24</strong><span>joignable</span></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section" id="a-propos">
-    <div class="wrap apropos">
-      <div>
-        <p class="surtitre">À propos</p>
-        <h2>Qui sommes-nous ?</h2>
-        <p class="chapo">Artisan vitrier miroitier basé à {site.adresse.ville}, la Miroiterie du Valois intervient chez les particuliers, commerçants et syndics de l’Oise et d’Île-de-France, avec {site.experience.texte} dans les métiers du verre.</p>
-        <ul class="coches">
-          <li>Urgences 7j/7, joignable 24h/24</li>
-          <li>Fourniture et pose sur mesure</li>
-          <li>Devis gratuit, tarifs clairs</li>
-        </ul>
-      </div>
-      <div class="apropos__visuel verre">
-        <Image src={logo} alt="" height={70} densities={[1, 2]} format="webp" class="apropos__logo" />
-        <ul class="chiffres chiffres--visuel">
-          <li><strong>{site.experience.annees} ans</strong><span>d’expérience</span></li>
-          <li><strong>{site.google.note}/5</strong><span>sur Google</span></li>
-          <li><strong>7j/7</strong><span>urgences</span></li>
-          <li><strong>24h/24</strong><span>joignable</span></li>
-        </ul>
-      </div>
+    <div class="wrap texte">
+      <p class="surtitre">À propos</p>
+      <h2>Qui sommes-nous ?</h2>
+      <h3>Votre artisan vitrier miroitier, de l’urgence au sur-mesure</h3>
+      <p class="chapo chapo--italique">Une vitre cassée en pleine nuit, un double vitrage embué, un miroir ou une crédence à poser ? La Miroiterie du Valois est une entreprise artisanale basée à {site.adresse.ville}, au service des particuliers, commerçants, syndics et copropriétés de l’Oise et de toute l’Île-de-France.</p>
+      <p>Fort de <strong>{site.experience.texte}</strong> dans les métiers du verre, nous vous accompagnons du premier appel à la pose : conseil, prise de mesures, fourniture et installation, avec le même soin pour une petite vitre que pour une grande vitrine.</p>
+      <ul class="coches">
+        <li><strong>Dépannage d’urgence 7j/7</strong>, joignable 24h/24 : bris de glace, vitrine, mise en sécurité</li>
+        <li><strong>Sur mesure</strong> : vitrage, miroirs, crédences, pare-douches, chatières, menuiseries et volets roulants</li>
+        <li><strong>Un interlocuteur unique</strong>, du devis à la fin du chantier</li>
+        <li><strong>Devis gratuit et tarifs clairs</strong>, sans mauvaise surprise</li>
+      </ul>
     </div>
   </section>
 
