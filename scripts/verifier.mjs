@@ -55,6 +55,7 @@ for (const p of pages) {
   const texteVisible = p.html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   if (/—|&mdash;|&#8212;/.test(texteVisible)) erreurs.push(`${ici} tiret long « — » interdit (choix de Yann)`);
   if (!/mentions-legales|politique-de-confidentialite/.test(p.url) && /\bYann\b/.test(texteVisible)) erreurs.push(`${ici} prénom « Yann » affiché (choix de Yann : « appelez-nous »)`);
+  if (/sous\s?1\s?h\b|en\s?1\s?h\b|1\s?h pour/i.test(texteVisible.replace(/<[^>]+>/g, ' '))) erreurs.push(`${ici} délai « devis sous 1 h » interdit (retiré par Yann)`);
   if (p.noindex) continue;
   if (p.html.includes('À CONFIRMER')) erreurs.push(`${ici} contient « À CONFIRMER » alors qu’elle est indexable`);
   if (!p.canonique?.startsWith('https://')) erreurs.push(`${ici} canonical absente ou non absolue`);

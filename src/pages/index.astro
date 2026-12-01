@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ServicesSimples from '../components/ServicesSimples.astro';
+import CategoriesServices from '../components/CategoriesServices.astro';
 import Coordonnees from '../components/Coordonnees.astro';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-miroiterie-du-valois-blanc.png';
@@ -18,19 +18,20 @@ const nbAvis = (await getCollection('avis')).length;
 ---
 <Base
   titre="Vitrier miroitier Oise, Île-de-France | Miroiterie du Valois"
-  description="Vitrier miroitier dans l’Oise et en Île-de-France : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit 1 h."
+  description="Vitrier miroitier dans l’Oise et en Île-de-France : bris de glace, double vitrage, vitrine, miroirs sur mesure, crédence. Urgence 7j/7, devis gratuit."
 >
   <section class="hero hero--accueil verre">
     <div class="wrap">
       <p class="hero__marque">Miroiterie du Valois<span>.</span></p>
       <h1>Vitrier miroitier dans l’Oise et en Île-de-France, dépannage d’urgence 7j/7</h1>
-      <div class="hero__boites">
-        <a href="/services/miroirs-sur-mesure/"><Icone nom="miroir" /><strong>Miroiterie</strong></a>
-        <a href="/services/vitrage/"><Icone nom="vitrage" /><strong>Vitrerie</strong></a>
+      <div class="hero__boites hero__boites--3">
+        <a href="/services/#vitrerie"><Icone nom="vitrage" /><strong>Vitrerie</strong></a>
+        <a href="/services/#miroiterie"><Icone nom="miroir" /><strong>Miroiterie</strong></a>
+        <a href="/services/menuiseries-volets-roulants/"><Icone nom="fenetre" /><strong>Menuiseries & volets</strong></a>
       </div>
       <div class="actions">
         <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
-        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit</a>
       </div>
       <p class="hero__note"><span class="etoiles" aria-hidden="true">★★★★★</span> {site.google.note}/5 sur Google · <a href="#avis">{site.google.nombreAvis} avis clients</a></p>
     </div>
@@ -41,14 +42,12 @@ const nbAvis = (await getCollection('avis')).length;
       <div>
         <p class="surtitre">À propos</p>
         <h2>Qui sommes-nous ?</h2>
-        <h3>Miroiterie du Valois : votre artisan vitrier miroitier</h3>
-        <p class="chapo chapo--italique">La Miroiterie du Valois est une entreprise artisanale spécialisée dans la vitrerie, la miroiterie et la pose de produits verriers sur mesure. Basée à {site.adresse.ville}, elle intervient chez les particuliers, commerçants, syndics et copropriétés de l’Oise et de toute l’Île-de-France.</p>
+        <p class="chapo">Artisan vitrier miroitier basé à {site.adresse.ville}, la Miroiterie du Valois intervient chez les particuliers, commerçants et syndics de l’Oise et d’Île-de-France, avec {site.experience.texte} dans les métiers du verre.</p>
         <ul class="coches">
-          <li>Dépannage d’urgence 7j/7 : bris de glace, vitrine, mise en sécurité</li>
-          <li>Fourniture et pose sur mesure, du conseil à la pose</li>
-          <li>Devis express et gratuit {site.promesses.delaiDevis}</li>
+          <li>Urgences 7j/7, joignable 24h/24</li>
+          <li>Fourniture et pose sur mesure</li>
+          <li>Devis gratuit, tarifs clairs</li>
         </ul>
-        <p>Remplacement d’un double vitrage, chatière, miroir sur mesure, crédence ou verre décoratif : chaque chantier est réalisé avec soin, avec des tarifs clairs et sans mauvaise surprise.</p>
       </div>
       <div class="apropos__visuel verre">
         <Image src={logo} alt="" height={70} densities={[1, 2]} format="webp" class="apropos__logo" />
@@ -56,7 +55,7 @@ const nbAvis = (await getCollection('avis')).length;
           <li><strong>{site.experience.annees} ans</strong><span>d’expérience</span></li>
           <li><strong>{site.google.note}/5</strong><span>sur Google</span></li>
           <li><strong>7j/7</strong><span>urgences</span></li>
-          <li><strong>{site.promesses.delaiDevis.replace('sous ', '')}</strong><span>devis gratuit</span></li>
+          <li><strong>24h/24</strong><span>joignable</span></li>
         </ul>
       </div>
     </div>
@@ -66,11 +65,11 @@ const nbAvis = (await getCollection('avis')).length;
     <div class="wrap">
       <p class="surtitre">Services</p>
       <h2>Découvrez nos services</h2>
-      <ServicesSimples compact />
+      <CategoriesServices />
     </div>
   </section>
 
-  <Cta titre="Une question ? Un devis ?" texte={`Vitre cassée, miroir, crédence ou volet roulant : envoyez-nous une photo et les dimensions, vous recevez votre devis gratuit ${site.promesses.delaiDevis}.`} />
+  <Cta titre="Une question ? Un devis ?" texte={`Vitre cassée, miroir, crédence ou volet roulant : envoyez-nous une photo et les dimensions, vous recevez votre devis gratuit.`} />
 
   {realisations.length > 0 && (
     <section class="section">
@@ -101,7 +100,7 @@ const nbAvis = (await getCollection('avis')).length;
     <div class="wrap">
       <p class="surtitre">Zones</p>
       <h2>Nos zones d’intervention</h2>
-      <p>Basée à {site.adresse.ville} ({site.adresse.codePostal}), la Miroiterie du Valois intervient dans tout l’Oise et en Île-de-France.</p>
+      <p>Basée à {site.adresse.ville}, la Miroiterie du Valois intervient dans tout l’Oise et en Île-de-France.</p>
       <div class="actions">
         <a class="btn btn--marine" href="/zone-intervention/oise/"><Icone nom="carte" /> Vitrier dans l’Oise (60)</a>
         <a class="btn btn--contour" href="/zone-intervention/ile-de-france/"><Icone nom="carte" /> Vitrier en Île-de-France</a>
@@ -126,7 +125,7 @@ const nbAvis = (await getCollection('avis')).length;
         <Coordonnees />
       </div>
       <div class="contact__devis">
-        <h3>Devis gratuit {site.promesses.delaiDevis}</h3>
+        <h3>Devis gratuit</h3>
         <p>Décrivez votre besoin et joignez une photo : nous vous répondons rapidement avec un devis clair et détaillé.</p>
         <a class="btn btn--marine" href="/devis/"><Icone nom="devis" /> Demander un devis gratuit</a>
       </div>

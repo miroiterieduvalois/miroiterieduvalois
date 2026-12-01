@@ -448,3 +448,25 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .services-simples--compact h3 { font-size: 1.35rem; }
 .services-simples--compact p { font-size: .92rem; }
 .contact__devis { background: var(--fond); border-radius: var(--rayon); padding: 28px; align-self: start; }
+
+/* 3 catégories de services + « à la une » */
+.categories { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 860px) { .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.categories > li { background: var(--blanc); border: 1px solid var(--ligne); padding: 28px 24px; text-align: center; scroll-margin-top: 90px; }
+.categories h2, .categories h3 { font: 600 1.6rem/1.15 var(--titre); color: var(--marine); text-transform: none; letter-spacing: 0; margin: 0 0 8px; }
+.categories > li > p { color: var(--texte-doux); font-size: .95rem; margin: 0 0 16px; }
+.categories__liens { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.categories__liens a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--fond); color: var(--marine); font-size: .88rem; font-weight: 600; text-decoration: none; border: 1px solid var(--ligne); }
+.categories__liens a:hover { background: var(--marine); color: var(--blanc); border-color: var(--marine); }
+.a-la-une { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 860px) { .a-la-une { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.a-la-une a { display: flex; align-items: center; gap: 16px; padding: 22px 24px; border-radius: var(--rayon); color: var(--blanc); text-decoration: none; min-height: 110px; }
+.a-la-une a:hover { color: var(--blanc); }
+.a-la-une strong { display: block; font: 700 1.5rem/1.1 var(--titre); margin-bottom: 4px; }
+.a-la-une a > span > span { font-size: .93rem; color: #dbe6f5; }
+.a-la-une__ico { flex: none; width: 52px; height: 52px; border-radius: 50%; background: var(--blanc); color: var(--marine); display: grid; place-items: center; }
+.a-la-une__ico svg { width: 26px; height: 26px; }
+.a-la-une__fleche { margin-left: auto; font-size: 1.6rem; transition: transform .2s; }
+.a-la-une a:hover .a-la-une__fleche { transform: translateX(4px); }
+.hero__boites--3 { grid-template-columns: repeat(3, minmax(0, 200px)); }
+@media (max-width: 560px) { .hero__boites--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hero__boites--3 a { padding: 14px 6px; } .hero__boites--3 strong { font-size: 1rem; } }

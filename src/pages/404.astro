@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import ServicesSimples from '../components/ServicesSimples.astro';
+import CategoriesServices from '../components/CategoriesServices.astro';
 import { site, telLien } from '../config/site';
 ---
 <Base titre="Page introuvable | Miroiterie du Valois" description="Cette page n’existe pas ou a été déplacée." noindex>
@@ -8,7 +8,7 @@ import { site, telLien } from '../config/site';
     <div class="wrap">
       <h1>Page introuvable</h1>
       <p class="chapo">Cette page n’existe pas ou a été déplacée. Besoin d’un vitrier ? Appelez le <a href={telLien}>{site.contact.telephoneAffiche}</a> ou choisissez un service :</p>
-      <ServicesSimples niveau="h2" />
+      <CategoriesServices niveau="h2" />
     </div>
   </section>
 </Base>

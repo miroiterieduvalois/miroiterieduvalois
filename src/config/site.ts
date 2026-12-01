@@ -55,7 +55,6 @@ export const site = {
   promesses: {
     urgence: 'Dépannage d’urgence 7 j/7',
     devisGratuit: 'Devis gratuit',
-    delaiDevis: 'sous 1 h',
     travail: 'Travail soigné',
     artisan: 'Artisan qualifié',
     tarifs: 'Tarifs clairs',

@@ -10,6 +10,8 @@ export interface QuestionReponse {
   r: string;
 }
 
+export type CategorieId = 'vitrerie' | 'miroiterie' | 'menuiserie';
+
 export interface Service {
   slug: string;
   nom: string;
@@ -23,6 +25,12 @@ export interface Service {
   resume: string;
   icone: 'urgence' | 'vitrage' | 'vitrine' | 'miroir' | 'credence' | 'marquise' | 'chatiere' | 'douche' | 'fenetre' | 'verre';
   urgence?: boolean;
+  /** Catégorie d'affichage (3 blocs : Vitrerie, Miroiterie, Menuiserie et volets roulants) */
+  categorie: CategorieId;
+  /** Service mis en avant (bloc « À la une » sur l'accueil et la page Services) */
+  focus?: boolean;
+  /** Contenu éditorial supplémentaire (pages travaillées pour le SEO) */
+  sections?: { titre: string; texte: string[] }[];
   intro: string[];
   inclus: string[];
   quandAppeler: string[];
@@ -34,15 +42,84 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    slug: 'bris-de-glace',
-    nom: 'Bris de glace et dépannage vitrerie d’urgence',
-    court: 'Bris de glace',
-    titre: 'Bris de glace : vitrier d’urgence 7j/7 Oise et Île-de-France',
+    slug: 'depannage-urgence',
+    nom: 'Dépannage vitrerie d’urgence 24h/24, 7j/7',
+    court: 'Dépannage d’urgence',
+    titre: 'Vitrier d’urgence 24h/24, 7j/7 : Oise et Île-de-France',
     description:
-      'Vitre cassée, effraction, vandalisme : mise en sécurité et remplacement du vitrage 7j/7 dans l’Oise et en Île-de-France. Devis gratuit sous 1 h.',
+      'Vitrier d’urgence joignable 24h/24, 7j/7 : vitre cassée, effraction, vitrine vandalisée. Mise en sécurité et remplacement, Oise et Île-de-France.',
+    h1: 'Vitrier d’urgence 24h/24 dans l’Oise et en Île-de-France',
+    resume: 'Vitre cassée, effraction, vitrine vandalisée : mise en sécurité 7j/7, joignable 24h/24.',
+    icone: 'urgence',
+    categorie: 'vitrerie',
+    focus: true,
+    urgence: true,
+    intro: [
+      'Une fenêtre brisée en pleine nuit, une vitrine vandalisée un dimanche, une porte vitrée cassée après une effraction : ces situations ne peuvent pas attendre le lundi matin. Le logement ou le commerce reste ouvert, et les éclats sont dangereux.',
+      'La Miroiterie du Valois est joignable 24 h/24 et assure le dépannage d’urgence 7 jours sur 7 dans l’Oise et en Île-de-France : mise en sécurité de l’ouverture, puis remplacement du vitrage.',
+    ],
+    inclus: [
+      'Un interlocuteur joignable 24 h/24 au téléphone, qui évalue la situation avec vous.',
+      'La mise en sécurité : retrait des éclats, pose provisoire pour refermer l’ouverture si le vitrage définitif doit être fabriqué sur mesure.',
+      'Le remplacement du vitrage : fenêtre, porte vitrée, baie vitrée, vitrine, simple ou double vitrage, verre feuilleté ou trempé.',
+      'Le nettoyage du chantier et l’évacuation du verre cassé.',
+    ],
+    quandAppeler: [
+      'Après un cambriolage ou une tentative d’effraction.',
+      'Après un acte de vandalisme sur une vitrine, une porte d’immeuble ou une fenêtre.',
+      'Après un coup de vent, une chute d’objet ou un accident qui a brisé une vitre.',
+      'Quand un vitrage fêlé menace de céder.',
+    ],
+    deroule: [
+      'Vous appelez : nous évaluons l’urgence avec vous, une photo aide beaucoup.',
+      'Nous vous indiquons quand nous pouvons intervenir et vous recevez un devis gratuit.',
+      'Nous mettons l’ouverture en sécurité, puis nous remplaçons le vitrage.',
+      'Le solde est réglé à la fin de l’intervention.',
+    ],
+    sections: [
+      {
+        titre: 'Particuliers : sécuriser votre logement',
+        texte: [
+          'Une vitre cassée laisse entrer le froid, la pluie et parfois les intrus. Notre priorité est de refermer l’ouverture rapidement, puis de poser un vitrage définitif adapté : double vitrage pour garder l’isolation, verre feuilleté pour les vitrages exposés.',
+        ],
+      },
+      {
+        titre: 'Commerçants et syndics : rouvrir au plus vite',
+        texte: [
+          'Pour une vitrine de magasin ou une porte d’immeuble, chaque heure compte. Nous sécurisons la devanture ou l’entrée, puis nous remplaçons le vitrage, avec une facture détaillée à transmettre à votre assurance.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Êtes-vous joignables la nuit et le week-end ?',
+        r: 'Oui. Nous sommes joignables 24 h/24, et le dépannage d’urgence est assuré 7 jours sur 7, week-ends et jours fériés compris.',
+      },
+      {
+        q: 'Combien coûte un dépannage d’urgence ?',
+        r: 'Le prix dépend du vitrage, de ses dimensions et de l’intervention nécessaire. Vous recevez un devis gratuit avant les travaux.',
+      },
+      {
+        q: 'Que se passe-t-il si le vitrage doit être fabriqué sur mesure ?',
+        r: 'Nous mettons d’abord l’ouverture en sécurité avec une pose provisoire, puis nous revenons poser le vitrage définitif dès qu’il est prêt.',
+      },
+      {
+        q: 'Mon assurance peut-elle prendre en charge l’intervention ?',
+        r: 'Cela dépend de votre contrat. Nous vous remettons un devis puis une facture détaillés à transmettre à votre assureur.',
+      },
+    ],
+  },
+  {
+    slug: 'bris-de-glace',
+    nom: 'Bris de glace : remplacement de vitre cassée',
+    court: 'Bris de glace',
+    titre: 'Bris de glace : remplacement de vitre cassée, Oise et IDF',
+    description:
+      'Vitre cassée, effraction, vandalisme : mise en sécurité et remplacement du vitrage 7j/7 dans l’Oise et en Île-de-France. Devis gratuit.',
     h1: 'Bris de glace dans l’Oise et en Île-de-France',
     resume: 'Vitre cassée, effraction ou vandalisme : mise en sécurité puis remplacement, 7 j/7.',
     icone: 'urgence',
+    categorie: 'vitrerie',
     urgence: true,
     intro: [
       'Une vitre brisée ne peut pas attendre. Le logement ou le commerce n’est plus fermé, le froid et la pluie entrent, et les éclats représentent un danger pour toute la maison.',
@@ -62,7 +139,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous appelez et décrivez la situation (une photo aide beaucoup).',
-      'Vous recevez un devis gratuit, envoyé sous 1 h.',
+      'Vous recevez un devis gratuit.',
       'Après validation du devis et versement de l’acompte, nous intervenons pour mettre en sécurité puis remplacer le vitrage.',
       'Le solde est réglé à la fin de l’intervention, avant le départ du chantier.',
     ],
@@ -96,6 +173,7 @@ export const services: Service[] = [
     h1: 'Vitrine de magasin dans l’Oise et en Île-de-France',
     resume: 'Vitrines brisées ou vandalisées : sécurisation et remplacement pour les commerces.',
     icone: 'vitrine',
+    categorie: 'vitrerie',
     urgence: true,
     pourQui: 'Commerçants, restaurateurs, syndics, gestionnaires et copropriétés.',
     intro: [
@@ -116,7 +194,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Appelez-nous : nous évaluons l’urgence par téléphone et sur photo.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous sécurisons la devanture, puis posons le vitrage définitif.',
       'Le solde est réglé à la fin de l’intervention, facture détaillée à l’appui.',
     ],
@@ -145,6 +223,7 @@ export const services: Service[] = [
     h1: 'Simple et double vitrage dans l’Oise et en Île-de-France',
     resume: 'Remplacement et pose de vitres et de doubles vitrages, toutes dimensions.',
     icone: 'vitrage',
+    categorie: 'vitrerie',
     intro: [
       'Un double vitrage embué, une vitre fêlée ou un vieux simple vitrage qui laisse passer le froid : changer le verre suffit souvent, sans remplacer toute la fenêtre.',
       'La Miroiterie du Valois remplace et installe les vitrages de vos fenêtres, portes, baies vitrées, vérandas et cloisons vitrées, en conservant vos menuiseries quand elles sont en bon état.',
@@ -164,7 +243,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous envoyez une photo et les dimensions approximatives, ou vous nous appelez.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous prenons les cotes exactes et faisons fabriquer le vitrage sur mesure.',
       'Nous posons le vitrage ; le solde est réglé en fin d’intervention.',
     ],
@@ -198,6 +277,7 @@ export const services: Service[] = [
     h1: 'Miroirs sur mesure dans l’Oise et en Île-de-France',
     resume: 'Découpe, façonnage et pose de miroirs à vos dimensions, du placard à la salle de sport.',
     icone: 'miroir',
+    categorie: 'miroiterie',
     intro: [
       'Un miroir bien posé agrandit une pièce et apporte de la lumière. Encore faut-il qu’il soit coupé aux bonnes dimensions et fixé solidement.',
       'La Miroiterie du Valois prend les mesures, fait découper et façonner le miroir, puis le pose chez vous : salle de bain, entrée, dressing, porte de placard ou grand mur de salle de sport.',
@@ -216,7 +296,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous décrivez votre projet avec une photo et des dimensions approximatives.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous prenons les cotes exactes et faisons réaliser le miroir sur mesure.',
       'Nous posons le miroir ; le solde est réglé en fin d’intervention.',
     ],
@@ -250,6 +330,7 @@ export const services: Service[] = [
     h1: 'Crédence et pare-douche dans l’Oise et en Île-de-France',
     resume: 'Crédences en verre laqué ou miroir, parois et pare-douches sur mesure.',
     icone: 'credence',
+    categorie: 'miroiterie',
     intro: [
       'Dans la cuisine comme dans la salle de bain, le verre protège les murs, se nettoie d’un coup d’éponge et apporte de la lumière. Encore faut-il qu’il soit taillé exactement à vos dimensions.',
       'La Miroiterie du Valois réalise et pose des crédences sur mesure en verre laqué ou en miroir, ainsi que des pare-douches et parois vitrées sur mesure. Nous remplaçons aussi les portes et parois de douche cassées ou abîmées.',
@@ -268,7 +349,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous envoyez une photo et les dimensions approximatives.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous prenons les cotes exactes, puis la pièce est fabriquée sur mesure.',
       'Nous la posons ; le solde est réglé en fin d’intervention.',
     ],
@@ -302,6 +383,7 @@ export const services: Service[] = [
     h1: 'Marquise vitrée dans l’Oise et en Île-de-France',
     resume: 'Remplacement du vitrage et nettoyage des marquises au-dessus des entrées.',
     icone: 'marquise',
+    categorie: 'vitrerie',
     intro: [
       'La marquise protège votre porte d’entrée de la pluie et donne du cachet à la façade. Avec le temps, son vitrage se casse, se fend ou se couvre de mousse et de saleté.',
       'La Miroiterie du Valois remplace les vitrages abîmés et nettoie les marquises vitrées de maisons et d’immeubles, pour leur rendre leur fonction et leur aspect.',
@@ -318,7 +400,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous envoyez une photo de la marquise.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous intervenons pour le remplacement et/ou le nettoyage.',
       'Le solde est réglé en fin d’intervention.',
     ],
@@ -341,12 +423,14 @@ export const services: Service[] = [
     slug: 'chatiere-double-vitrage',
     nom: 'Pose de chatière sur double vitrage',
     court: 'Chatière sur vitrage',
-    titre: 'Chatière sur double vitrage : pose, Oise et Île-de-France',
+    titre: 'Chatière sur double vitrage et baie vitrée | Oise et IDF',
     description:
-      'Double vitrage percé et pose de chatière pour votre chat ou petit chien, sans perdre en isolation. Oise et Île-de-France. Devis gratuit sous 1 h.',
+      'Pose de chatière sur double vitrage, baie vitrée ou porte-fenêtre : vitrage neuf percé sur mesure, sans perdre en isolation. Oise et Île-de-France.',
     h1: 'Chatière sur double vitrage dans l’Oise et en Île-de-France',
     resume: 'Fabrication d’un double vitrage percé et pose de la chatière, sans perdre en isolation.',
     icone: 'chatiere',
+    categorie: 'vitrerie',
+    focus: true,
     intro: [
       'Votre chat veut sortir quand il le souhaite, mais votre porte ou votre fenêtre est vitrée ? On ne perce pas un double vitrage existant : il faut un vitrage neuf, fabriqué avec l’ouverture prévue.',
       'La Miroiterie du Valois s’occupe de tout : fourniture d’un double vitrage neuf percé à la bonne dimension, puis pose du vitrage et de la chatière dans votre menuiserie.',
@@ -364,9 +448,31 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous envoyez une photo de la porte ou de la fenêtre et le modèle de chatière, si vous l’avez déjà.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous prenons les cotes, puis le double vitrage percé est fabriqué sur mesure.',
       'Nous posons le vitrage et la chatière ; le solde est réglé en fin d’intervention.',
+    ],
+    sections: [
+      {
+        titre: 'Pourquoi un vitrage neuf pour poser une chatière ?',
+        texte: [
+          'Un double vitrage est composé de deux verres scellés autour d’une lame d’air ou de gaz isolant. Le percer sur place le détruirait : le verre se briserait et l’étanchéité serait perdue.',
+          'La seule solution fiable est de fabriquer un double vitrage neuf, aux dimensions exactes de votre menuiserie, avec l’ouverture de la chatière prévue dès la fabrication. Le vitrage garde ainsi ses qualités d’isolation, et la chatière est posée proprement.',
+        ],
+      },
+      {
+        titre: 'Baie vitrée, porte-fenêtre ou fenêtre : où poser la chatière ?',
+        texte: [
+          'La chatière se pose sur la partie vitrée d’une porte-fenêtre, d’une baie vitrée (coulissante ou non) ou d’une fenêtre accessible à votre animal. Nous vérifions avec vous la menuiserie, la dimension du vitrage et l’accès extérieur avant le devis.',
+          'L’emplacement est choisi avec vous : la chatière doit être à une hauteur confortable pour l’animal, en général à hauteur de son ventre, avec un passage dégagé de chaque côté.',
+        ],
+      },
+      {
+        titre: 'Quelle chatière choisir ?',
+        texte: [
+          'Il existe des chatières adaptées à la pose sur vitrage, de tailles différentes selon le gabarit de l’animal (chat ou petit chien), avec ou sans verrouillage et avec ou sans lecture de puce électronique. Dites-nous si vous avez déjà un modèle : le vitrage sera percé à ses dimensions.',
+        ],
+      },
     ],
     faq: [
       {
@@ -376,6 +482,14 @@ export const services: Service[] = [
       {
         q: 'Est-ce que je perds en isolation ?',
         r: 'Le vitrage reste un double vitrage. La chatière elle-même est la seule zone moins isolée ; son modèle compte aussi.',
+      },
+      {
+        q: 'Peut-on poser une chatière sur une baie vitrée coulissante ?',
+        r: 'Oui, sur la partie vitrée de la baie, avec un double vitrage neuf percé à la bonne dimension. Nous vérifions la menuiserie lors du devis.',
+      },
+      {
+        q: 'Ma chatière convient-elle aussi à un petit chien ?',
+        r: 'Oui, à condition de choisir un modèle adapté à son gabarit. Le vitrage est percé aux dimensions de la chatière retenue.',
       },
       {
         q: 'Sur quelles menuiseries posez-vous une chatière ?',
@@ -393,6 +507,7 @@ export const services: Service[] = [
     h1: 'Menuiseries et volets roulants dans l’Oise et en Île-de-France',
     resume: 'Fenêtres, portes-fenêtres et portes ; pose, réglage et dépannage de volets roulants.',
     icone: 'fenetre',
+    categorie: 'menuiserie',
     intro: [
       'Une fenêtre qui ferme mal laisse passer l’air et le bruit ; un volet roulant bloqué empêche de fermer correctement la maison. Ces problèmes se règlent souvent vite, à condition d’intervenir au bon moment.',
       'La Miroiterie du Valois fournit et pose des menuiseries en PVC, aluminium et bois (fenêtres, portes-fenêtres, portes), règle et répare les menuiseries existantes, et installe ou dépanne les volets roulants manuels, électriques et solaires.',
@@ -410,7 +525,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous décrivez le problème par téléphone ou avec une photo.',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Nous intervenons pour le réglage, la réparation ou la pose.',
       'Le solde est réglé en fin d’intervention.',
     ],
@@ -444,6 +559,7 @@ export const services: Service[] = [
     h1: 'Verre sur mesure dans l’Oise et en Île-de-France',
     resume: 'Plateaux de table, étagères, dessus de meuble et vitres d’insert à vos dimensions.',
     icone: 'verre',
+    categorie: 'vitrerie',
     intro: [
       'Un plateau pour protéger une table, une étagère pour une niche de salle de bain, une vitre d’insert fêlée : tous ces besoins demandent un verre découpé exactement à la bonne dimension.',
       'La Miroiterie du Valois découpe et façonne le verre à vos dimensions, avec des bords polis, et remplace les vitres céramiques d’insert et de poêle.',
@@ -461,7 +577,7 @@ export const services: Service[] = [
     ],
     deroule: [
       'Vous nous transmettez les dimensions et la forme souhaitée (une photo aide).',
-      'Vous recevez votre devis gratuit sous 1 h.',
+      'Vous recevez votre devis gratuit.',
       'Le verre est découpé et façonné à vos dimensions.',
       'Nous livrons et posons ; le solde est réglé en fin d’intervention.',
     ],
@@ -483,3 +599,11 @@ export const services: Service[] = [
 ];
 
 export const servicesParSlug = Object.fromEntries(services.map((s) => [s.slug, s]));
+
+export interface Categorie { id: CategorieId; nom: string; icone: Service['icone']; description: string }
+export const categories: Categorie[] = [
+  { id: 'vitrerie', nom: 'Vitrerie', icone: 'vitrage', description: 'Dépannage d’urgence, bris de glace, simple et double vitrage, vitrines, marquises, chatières et verre sur mesure.' },
+  { id: 'miroiterie', nom: 'Miroiterie', icone: 'miroir', description: 'Miroirs sur mesure, crédences en verre laqué ou miroir, pare-douches et parois vitrées.' },
+  { id: 'menuiserie', nom: 'Menuiseries et volets roulants', icone: 'fenetre', description: 'Fenêtres, portes-fenêtres et portes en PVC, alu ou bois ; volets roulants manuels, électriques et solaires.' },
+];
+export const servicesDe = (c: CategorieId) => services.filter((s) => s.categorie === c);

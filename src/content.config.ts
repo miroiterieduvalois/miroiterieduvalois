@@ -3,7 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const SERVICES = [
-  'bris-de-glace', 'vitrage', 'vitrine-de-magasin', 'miroirs-sur-mesure', 'credence-pare-douche',
+  'depannage-urgence', 'bris-de-glace', 'vitrage', 'vitrine-de-magasin', 'miroirs-sur-mesure', 'credence-pare-douche',
   'marquise', 'chatiere-double-vitrage', 'menuiseries-volets-roulants', 'verre-sur-mesure',
 ] as const;
 

@@ -44,7 +44,7 @@ export const departementsIdf: Lieu[] = [
     code: '77',
     bouton: 'Seine-et-Marne (77)',
     titre: 'Vitrier Seine-et-Marne (77) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier en Seine-et-Marne (77), de Dammartin-en-Goële à Meaux et Melun : bris de glace, double vitrage, miroirs. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier en Seine-et-Marne (77), de Dammartin-en-Goële à Meaux et Melun : bris de glace, double vitrage, miroirs. Devis gratuit.',
     h1: 'Vitrier miroitier en Seine-et-Marne (77)',
     intro: [
       'La Seine-et-Marne est le plus vaste département d’Île-de-France, et sa partie nord touche directement l’Oise. Depuis notre base de Crépy-en-Valois, le nord du département (Dammartin-en-Goële, Mitry-Mory, Claye-Souilly) est à portée immédiate.',
@@ -70,7 +70,7 @@ export const departementsIdf: Lieu[] = [
     code: '78',
     bouton: 'Yvelines (78)',
     titre: 'Vitrier Yvelines (78) : urgence 7j/7 | Miroiterie du Valois',
-    description: 'Vitrier miroitier dans les Yvelines (78) : Versailles, Saint-Germain-en-Laye, Sartrouville. Vitrage, miroirs, vitrines. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier dans les Yvelines (78) : Versailles, Saint-Germain-en-Laye, Sartrouville. Vitrage, miroirs, vitrines. Devis gratuit.',
     h1: 'Vitrier miroitier dans les Yvelines (78)',
     intro: [
       'À l’ouest de Paris, les Yvelines mêlent villes historiques, communes résidentielles et vallée de la Seine. La Miroiterie du Valois y intervient pour tous vos travaux de vitrerie et de miroiterie.',
@@ -96,11 +96,11 @@ export const departementsIdf: Lieu[] = [
     code: '91',
     bouton: 'Essonne (91)',
     titre: 'Vitrier Essonne (91) : urgence 7j/7 | Miroiterie du Valois',
-    description: 'Vitrier miroitier en Essonne (91) : Évry-Courcouronnes, Massy, Palaiseau, Corbeil-Essonnes. Bris de glace, vitrage, miroirs. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier en Essonne (91) : Évry-Courcouronnes, Massy, Palaiseau, Corbeil-Essonnes. Bris de glace, vitrage, miroirs. Devis gratuit.',
     h1: 'Vitrier miroitier en Essonne (91)',
     intro: [
       'Au sud de Paris, l’Essonne réunit des villes très actives comme Évry-Courcouronnes, Massy ou Palaiseau et de nombreuses communes résidentielles. La Miroiterie du Valois y assure dépannages et travaux de verre sur mesure.',
-      'Envoyez-nous une photo de votre vitre, de votre miroir ou de votre mur : vous recevez votre devis gratuit sous 1 h.',
+      'Envoyez-nous une photo de votre vitre, de votre miroir ou de votre mur : vous recevez votre devis gratuit.',
     ],
     local: {
       titre: 'Résidences, copropriétés et commerces',
@@ -110,7 +110,7 @@ export const departementsIdf: Lieu[] = [
     titreCommunes: 'Quelques communes de l’Essonne où nous intervenons',
     faq: [
       { q: 'Travaillez-vous avec les syndics en Essonne ?', r: 'Oui. Nous intervenons pour les portes vitrées d’immeuble, les marquises et les parties communes, à la demande du syndic ou du gestionnaire.' },
-      { q: 'Comment obtenir un devis rapidement ?', r: 'Envoyez une photo et des dimensions approximatives via le formulaire de devis ou appelez-nous : le devis gratuit est envoyé sous 1 h.' },
+      { q: 'Comment obtenir un devis rapidement ?', r: 'Envoyez une photo et des dimensions approximatives via le formulaire de devis ou appelez-nous : le devis est gratuit.' },
     ],
   },
   {
@@ -122,7 +122,7 @@ export const departementsIdf: Lieu[] = [
     code: '92',
     bouton: 'Hauts-de-Seine (92)',
     titre: 'Vitrier Hauts-de-Seine (92) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier dans les Hauts-de-Seine (92) : Boulogne, Nanterre, Asnières, Issy-les-Moulineaux. Vitrines, miroirs, vitrage. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier dans les Hauts-de-Seine (92) : Boulogne, Nanterre, Asnières, Issy-les-Moulineaux. Vitrines, miroirs, vitrage. Devis gratuit.',
     h1: 'Vitrier miroitier dans les Hauts-de-Seine (92)',
     intro: [
       'Aux portes de Paris, les Hauts-de-Seine concentrent appartements, immeubles de bureaux et commerces, de Boulogne-Billancourt à Nanterre. La Miroiterie du Valois y intervient pour la vitrerie, la miroiterie et le dépannage d’urgence.',
@@ -148,7 +148,7 @@ export const departementsIdf: Lieu[] = [
     code: '93',
     bouton: 'Seine-Saint-Denis (93)',
     titre: 'Vitrier Seine-Saint-Denis (93) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier en Seine-Saint-Denis (93) : Saint-Denis, Aulnay-sous-Bois, Tremblay, Drancy. Bris de glace et vitrines 7j/7. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier en Seine-Saint-Denis (93) : Saint-Denis, Aulnay-sous-Bois, Tremblay, Drancy. Bris de glace et vitrines 7j/7. Devis gratuit.',
     h1: 'Vitrier miroitier en Seine-Saint-Denis (93)',
     intro: [
       'Entre Paris et l’aéroport Roissy-Charles-de-Gaulle, la Seine-Saint-Denis est facilement accessible depuis notre base de Crépy-en-Valois, par le nord.',
@@ -174,7 +174,7 @@ export const departementsIdf: Lieu[] = [
     code: '94',
     bouton: 'Val-de-Marne (94)',
     titre: 'Vitrier Val-de-Marne (94) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier dans le Val-de-Marne (94) : Créteil, Vincennes, Saint-Maur-des-Fossés. Double vitrage, miroirs, crédences. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier dans le Val-de-Marne (94) : Créteil, Vincennes, Saint-Maur-des-Fossés. Double vitrage, miroirs, crédences. Devis gratuit.',
     h1: 'Vitrier miroitier dans le Val-de-Marne (94)',
     intro: [
       'Au sud-est de Paris, le Val-de-Marne s’étend de Vincennes à Créteil et le long de la Marne. La Miroiterie du Valois y intervient pour la vitrerie, la miroiterie et le verre sur mesure.',
@@ -200,7 +200,7 @@ export const departementsIdf: Lieu[] = [
     code: '95',
     bouton: 'Val-d’Oise (95)',
     titre: 'Vitrier Val-d’Oise (95) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier dans le Val-d’Oise (95) : Argenteuil, Cergy, Gonesse, Roissy, L’Isle-Adam. Bris de glace, vitrage, miroirs. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier dans le Val-d’Oise (95) : Argenteuil, Cergy, Gonesse, Roissy, L’Isle-Adam. Bris de glace, vitrage, miroirs. Devis gratuit.',
     h1: 'Vitrier miroitier dans le Val-d’Oise (95)',
     intro: [
       'Voisin direct de l’Oise, le Val-d’Oise est l’un de nos secteurs naturels depuis Crépy-en-Valois. Nous y intervenons de Roissy-en-France et Gonesse à l’est jusqu’à Cergy, Argenteuil et L’Isle-Adam.',
@@ -228,9 +228,9 @@ export const villesOise: Lieu[] = [
     article: 'à Crépy-en-Valois',
     code: '60800',
     bouton: 'Crépy-en-Valois',
-    titre: 'Vitrier à Crépy-en-Valois (60800) | Miroiterie du Valois',
-    description: 'La Miroiterie du Valois est basée à Crépy-en-Valois : vitrier miroitier de proximité, dépannage 7j/7, double vitrage, miroirs. Devis gratuit sous 1 h.',
-    h1: 'Vitrier miroitier à Crépy-en-Valois (60800)',
+    titre: 'Vitrier à Crépy-en-Valois : urgence 7j/7 | Miroiterie',
+    description: 'La Miroiterie du Valois est basée à Crépy-en-Valois : vitrier miroitier de proximité, dépannage 7j/7, double vitrage, miroirs. Devis gratuit.',
+    h1: 'Vitrier miroitier à Crépy-en-Valois',
     intro: [
       'C’est à Crépy-en-Valois qu’est basée la Miroiterie du Valois. Pour les habitants et les commerces de la ville, c’est l’assurance d’un vitrier de proximité, joignable 24 h/24.',
       'Vitre cassée, double vitrage embué, miroir ou crédence sur mesure, marquise à nettoyer : nous intervenons dans toute la ville et dans les communes du Valois.',
@@ -242,7 +242,7 @@ export const villesOise: Lieu[] = [
     communes: ['Nanteuil-le-Haudouin', 'Le Plessis-Belleville', 'Betz', 'Senlis', 'Compiègne'],
     titreCommunes: 'Autour de Crépy-en-Valois',
     faq: [
-      { q: 'Où êtes-vous situés ?', r: 'La Miroiterie du Valois est basée à Crépy-en-Valois (60800). Nous nous déplaçons chez vous pour la prise de mesures et la pose.' },
+      { q: 'Où êtes-vous situés ?', r: 'La Miroiterie du Valois est basée à Crépy-en-Valois. Nous nous déplaçons chez vous pour la prise de mesures et la pose.' },
       { q: 'Intervenez-vous dans les villages autour de Crépy-en-Valois ?', r: 'Oui, dans tout le Valois et au-delà : Nanteuil-le-Haudouin, Le Plessis-Belleville, Betz et l’ensemble de l’Oise.' },
     ],
   },
@@ -255,7 +255,7 @@ export const villesOise: Lieu[] = [
     code: '60200',
     bouton: 'Compiègne',
     titre: 'Vitrier à Compiègne (60200) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier à Compiègne et alentours (Margny-lès-Compiègne, Verberie) : bris de glace, double vitrage, vitrines, miroirs. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier à Compiègne et alentours (Margny-lès-Compiègne, Verberie) : bris de glace, double vitrage, vitrines, miroirs. Devis gratuit.',
     h1: 'Vitrier miroitier à Compiègne (60200)',
     intro: [
       'Sous-préfecture de l’Oise, au bord de l’Oise et de sa grande forêt, Compiègne est une ville commerçante et résidentielle où la Miroiterie du Valois intervient depuis Crépy-en-Valois.',
@@ -281,7 +281,7 @@ export const villesOise: Lieu[] = [
     code: '60500',
     bouton: 'Chantilly',
     titre: 'Vitrier à Chantilly (60500) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier à Chantilly, Gouvieux, Lamorlaye : miroirs sur mesure, double vitrage, crédences, bris de glace 7j/7. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier à Chantilly, Gouvieux, Lamorlaye : miroirs sur mesure, double vitrage, crédences, bris de glace 7j/7. Devis gratuit.',
     h1: 'Vitrier miroitier à Chantilly (60500)',
     intro: [
       'Ville du château et du célèbre hippodrome, Chantilly est entourée de communes résidentielles comme Gouvieux et Lamorlaye. La Miroiterie du Valois y intervient pour tous vos travaux de verre.',
@@ -307,7 +307,7 @@ export const villesOise: Lieu[] = [
     code: '60300',
     bouton: 'Senlis',
     titre: 'Vitrier à Senlis (60300) : urgence 7j/7 | Miroiterie',
-    description: 'Vitrier miroitier à Senlis : verre antique sur mastic pour fenêtres anciennes, double vitrage, miroirs, bris de glace 7j/7. Devis gratuit sous 1 h.',
+    description: 'Vitrier miroitier à Senlis : verre antique sur mastic pour fenêtres anciennes, double vitrage, miroirs, bris de glace 7j/7. Devis gratuit.',
     h1: 'Vitrier miroitier à Senlis (60300)',
     intro: [
       'Cité médiévale réputée pour sa cathédrale et ses rues anciennes, Senlis demande un vitrier qui respecte le caractère du bâti. La Miroiterie du Valois y intervient depuis Crépy-en-Valois.',
@@ -333,11 +333,11 @@ export const villesOise: Lieu[] = [
     code: '60330',
     bouton: 'Le Plessis-Belleville',
     titre: 'Vitrier au Plessis-Belleville (60330) | Miroiterie du Valois',
-    description: 'Vitrier miroitier au Plessis-Belleville et alentours (Nanteuil-le-Haudouin, Dammartin-en-Goële) : vitrage, miroirs, urgence 7j/7. Devis gratuit 1 h.',
+    description: 'Vitrier miroitier au Plessis-Belleville et alentours (Nanteuil-le-Haudouin, Dammartin-en-Goële) : vitrage, miroirs, urgence 7j/7. Devis gratuit.',
     h1: 'Vitrier miroitier au Plessis-Belleville (60330)',
     intro: [
       'Entre Crépy-en-Valois et Roissy, le long de la N2, Le Plessis-Belleville est tout proche de notre base. La Miroiterie du Valois y intervient pour les particuliers comme pour les entreprises et commerces du secteur.',
-      'Bris de glace, remplacement de double vitrage, vitrine, miroir ou crédence sur mesure : devis gratuit sous 1 h.',
+      'Bris de glace, remplacement de double vitrage, vitrine, miroir ou crédence sur mesure : devis gratuit.',
     ],
     local: {
       titre: 'Maisons, zones d’activité et commerces',

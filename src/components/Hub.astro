@@ -34,7 +34,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       {intro.map((p) => <p class="hero__texte">{p}</p>)}
       <div class="actions">
         <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
-        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit</a>
       </div>
     </div>
   </section>

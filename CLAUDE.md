@@ -13,7 +13,7 @@ Langue du site et des échanges : **français**. Le brief complet est dans `docs
 8. **Fiche Google** : ne jamais modifier la fiche (zones, catégories, prestations, description, horaires, posts, réponses aux avis…) sans l'accord explicite de Yann, point par point.
 
 ## Promesses confirmées (ne pas en ajouter d'autres sans accord)
-Urgence 7j/7, joignable 24h/24 · 10 ans d'expérience (confirmé par Yann le 29/11/2026) · devis gratuit sous 1 h · tarifs clairs · travail soigné · artisan qualifié · acompte 50 % / solde avant départ du chantier.
+Urgence 7j/7, joignable 24h/24 · 10 ans d'expérience (confirmé par Yann le 29/11/2026) · devis gratuit (**sans délai** : « sous 1 h » retiré par Yann le 01/12/2026, bloqué par le build) · tarifs clairs · travail soigné · artisan qualifié · acompte 50 % / solde avant départ du chantier.
 Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 30 min » (présents dans le deck partenaires mais non validés pour le site).
 
 ## Choix de Yann (29/11/2026)
@@ -24,7 +24,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - Liens externes (fiche Google, etc.) : `target="_blank" rel="noopener"` + « (nouvel onglet) » pour les lecteurs d'écran (bloqué par le build sinon).
 - Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.
 - Boutons d'appel : afficher le numéro. **Aucune mention du prénom « Yann »** sur le site (dire « appelez-nous »), sauf mentions légales et confidentialité (obligation légale : nom de l'exploitant et du directeur de publication). Bloqué par le build.
-- Accueil : cartes services simples (icône, titre, description), sans bouton, en nombre impair (3 colonnes complètes). FAQ complète sur l'accueil (`/#faq`).
+- Services affichés en **3 catégories** (Vitrerie, Miroiterie, Menuiseries et volets roulants) avec leurs prestations en liens (option A : pages détaillées conservées) + « à la une » : Dépannage d'urgence (`/services/depannage-urgence/`) et Chatière. Pas de page Prix (`/tarifs/` → 301 `/devis/`). Pas de code postal à côté de Crépy-en-Valois.
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
 - Animations légères au défilement en CSS pur (`animation-timeline: view()`), respectent `prefers-reduced-motion`. Utiliser les propriétés longues (`animation-name`…) : le minifieur casse le raccourci `animation` avec une timeline.

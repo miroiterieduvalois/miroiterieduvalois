@@ -105,8 +105,18 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
               <a href={telLien}><strong>{site.contact.telephoneAffiche}</strong></a><br />
               <a href={mailLien}>{site.contact.email}</a><br />
               {site.horaires.texte}<br />
-              Basé à {site.adresse.ville} ({site.adresse.codePostal})
+              Basé à {site.adresse.ville}
             </p>
+          </div>
+          <div>
+            <h2>Nos services</h2>
+            <ul>
+              <li><a href="/services/depannage-urgence/">Dépannage d’urgence 24h/24</a></li>
+              <li><a href="/services/#vitrerie">Vitrerie</a></li>
+              <li><a href="/services/#miroiterie">Miroiterie</a></li>
+              <li><a href="/services/menuiseries-volets-roulants/">Menuiseries et volets roulants</a></li>
+              <li><a href="/services/chatiere-double-vitrage/">Chatière sur vitrage</a></li>
+            </ul>
           </div>
           <div>
             <h2>Navigation</h2>
@@ -114,7 +124,6 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
               <li><a href="/">Accueil</a></li>
               {nav.map((n) => <li><a href={n.url}>{n.nom}</a></li>)}
               <li><a href="/devis/">Devis gratuit</a></li>
-              <li><a href="/tarifs/">Prix : comment est calculé votre devis</a></li>
             </ul>
           </div>
         </div>

@@ -49,6 +49,11 @@
   status = 301
 
 [[redirects]]
+  from = "/tarifs/"
+  to = "/devis/"
+  status = 301
+
+[[redirects]]
   from = "/contact/"
   to = "/devis/"
   status = 301

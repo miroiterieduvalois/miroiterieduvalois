@@ -41,7 +41,7 @@ const schemaService = {
       {lieu.intro.map((p) => <p class="hero__texte">{p}</p>)}
       <div class="actions">
         <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
-        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit</a>
       </div>
     </div>
   </section>
@@ -52,7 +52,7 @@ const schemaService = {
         <p class="surtitre">{lieu.nom}</p>
         <h2>{lieu.local.titre}</h2>
         <p>{lieu.local.texte}</p>
-        <p>Dépannage d’urgence 7 j/7, joignable {site.horaires.texte}, devis gratuit {site.promesses.delaiDevis} et {site.experience.texte} dans les métiers du verre.</p>
+        <p>Dépannage d’urgence 7 j/7, joignable {site.horaires.texte}, devis gratuit et {site.experience.texte} dans les métiers du verre.</p>
       </div>
       <div>
         <h3>{lieu.titreCommunes}</h3>

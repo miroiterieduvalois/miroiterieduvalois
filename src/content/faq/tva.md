@@ -1,6 +1,6 @@
 ---
 question: "Pourquoi la TVA n’apparaît-elle pas sur le devis ?"
-ordre: 11
+ordre: 7
 accueil: false
 ---
 

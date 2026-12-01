@@ -25,7 +25,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       {s.intro.map((p) => <p class="hero__texte">{p}</p>)}
       <div class="actions">
         <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
-        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit {site.promesses.delaiDevis}</a>
+        <a class="btn btn--contour" href="/devis/"><Icone nom="devis" /> Devis gratuit</a>
       </div>
     </div>
   </section>
@@ -43,6 +43,14 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       </div>
     </div>
   </section>
+
+  {s.sections && (
+    <section class="section">
+      <div class="wrap texte">
+        {s.sections.map((sec) => (<><h2>{sec.titre}</h2>{sec.texte.map((t) => <p>{t}</p>)}</>))}
+      </div>
+    </section>
+  )}
 
   {s.options && (
     <section class="section section--fond">
