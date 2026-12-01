@@ -115,8 +115,7 @@ ul, ol { padding-left: 1.2em; }
 .barre-appel { position: fixed; inset: auto 0 0 0; z-index: 40; display: grid; grid-template-columns: 2.2fr 1fr; gap: 8px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); background: var(--marine-fonce); box-shadow: 0 -4px 16px rgba(0,0,0,.2); }
 .barre-appel .btn { min-height: 52px; padding: 10px 12px; font-size: .98rem; }
 .barre-appel--wa { grid-template-columns: 1.6fr 1fr 1fr; }
-body { padding-bottom: 76px; }
-@media (min-width: 1000px) { .barre-appel { display: none; } body { padding-bottom: 0; } }
+
 
 /* Hero */
 .hero { color: var(--blanc); padding: 56px 0 64px; }

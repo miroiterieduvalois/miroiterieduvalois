@@ -137,10 +137,5 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
       </div>
     </footer>
 
-    <div class:list={['barre-appel', { 'barre-appel--wa': whatsappLien }]}>
-      <a class="btn btn--plein" href={telLien}><Icone nom="tel" /> {site.contact.telephoneAffiche}</a>
-      {whatsappLien && <a class="btn btn--contour barre-appel__wa" href={whatsappLien} target="_blank" rel="noopener">WhatsApp</a>}
-      <a class="btn btn--marine barre-appel__devis" href="/devis/">Devis gratuit</a>
-    </div>
   </body>
 </html>
