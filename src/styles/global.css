@@ -269,7 +269,7 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .hero__boites { display: grid; grid-template-columns: repeat(2, minmax(0, 220px)); gap: 16px; justify-content: center; margin: 0 0 30px; }
 .hero__boites a { display: block; padding: 22px 14px; border: 1px solid rgba(255,255,255,.4); background: rgba(16,35,61,.35); color: var(--blanc); text-decoration: none; transition: border-color .2s, background .2s; }
 .hero__boites a:hover { border-color: var(--bleu); background: rgba(91,142,212,.18); color: var(--blanc); }
-.hero__boites svg { width: 32px; height: 32px; color: var(--bleu-pale); display: block; margin: 0 auto 8px; }
+.hero__boites svg { width: 32px; height: 32px; color: var(--blanc); display: block; margin: 0 auto 8px; }
 .hero__boites strong { font: 700 1.25rem/1 var(--titre); letter-spacing: .03em; }
 @media (max-width: 420px) { .hero__boites { grid-template-columns: 1fr 1fr; gap: 10px; } .hero__boites a { padding: 16px 8px; } }
 
