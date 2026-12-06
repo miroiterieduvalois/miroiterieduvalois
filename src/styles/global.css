@@ -510,3 +510,16 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .real-slide h3 { font: 600 1.7rem/1.15 var(--titre); color: var(--marine); margin: 0 0 10px; }
 .real-slide p { color: var(--texte-doux); }
 .real-slide .btn { align-self: flex-start; margin-top: 10px; }
+
+/* Défilement automatique du carrousel : barre de temps + bouton pause */
+.carrousel__temps { display: none; height: 3px; margin: 2px 4px 10px; background: var(--ligne); border-radius: 3px; overflow: hidden; }
+.carrousel--auto .carrousel__temps { display: block; }
+.carrousel__temps span { display: block; height: 100%; width: 100%; background: var(--bleu, #5B8ED4); transform-origin: left; transform: scaleX(0); }
+.carrousel__temps span.en-cours { animation-name: mdv-temps; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes mdv-temps { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.carrousel__btn--pause { position: relative; }
+.carrousel__btn--pause::before, .carrousel__btn--pause::after { content: ""; position: absolute; top: 50%; width: 4px; height: 14px; margin-top: -7px; background: currentColor; border-radius: 1px; }
+.carrousel__btn--pause::before { left: 50%; margin-left: -6px; }
+.carrousel__btn--pause::after { left: 50%; margin-left: 2px; }
+.carrousel__btn--pause[aria-pressed="true"]::before { margin-left: -4px; width: 0; height: 0; background: none; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; margin-top: -8px; border-radius: 0; }
+.carrousel__btn--pause[aria-pressed="true"]::after { display: none; }

@@ -29,6 +29,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - Réalisations : **uniquement en carrousel sur l'accueil** (`CarrouselRealisations.astro`, photo + petit texte = corps du Markdown, ordre via `ordre`), pas de page Réalisations (`/realisations/` → 301 `/#realisations`). Légende = prestation, sans ville. Photos réelles fournies par Yann, accord des clients confirmé le 06/12/2026.
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
+- Carrousel des réalisations : défilement automatique toutes les 10 s (`data-auto`), barre de temps, bouton pause, pause au survol/clavier/toucher, désactivé si `prefers-reduced-motion`.
 - Animations légères au défilement en CSS pur (`animation-timeline: view()`), respectent `prefers-reduced-motion`. Utiliser les propriétés longues (`animation-name`…) : le minifieur casse le raccourci `animation` avec une timeline.
 
 ## Technique

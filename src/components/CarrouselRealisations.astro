@@ -1,6 +1,6 @@
 ---
 // Réalisations en carrousel : grande photo + petit texte explicatif (corps du fichier Markdown).
-// Flèches gérées par /js/carrousel.js (même script que les avis).
+// Flèches et défilement automatique (data-auto, en ms) gérés par /js/carrousel.js.
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import { servicesParSlug } from '../data/services';
@@ -12,7 +12,7 @@ const liste = (await getCollection('realisations'))
 const rendus = await Promise.all(liste.map(async (r) => ({ r, Texte: (await render(r)).Content })));
 ---
 {liste.length > 0 && (
-  <div class="carrousel carrousel--realisations" data-carrousel>
+  <div class="carrousel carrousel--realisations" data-carrousel data-auto="10000">
     <ul class="carrousel__piste" tabindex="0" aria-label="Nos réalisations">
       {rendus.map(({ r, Texte }, i) => {
         const s = servicesParSlug[r.data.service];
@@ -31,8 +31,10 @@ const rendus = await Promise.all(liste.map(async (r) => ({ r, Texte: (await rend
         );
       })}
     </ul>
+    <div class="carrousel__temps" aria-hidden="true"><span data-temps></span></div>
     <div class="carrousel__nav" hidden>
       <button type="button" class="carrousel__btn" data-prec aria-label="Réalisation précédente">‹</button>
+      <button type="button" class="carrousel__btn carrousel__btn--pause" data-pause aria-label="Mettre en pause le défilement automatique" aria-pressed="false" hidden></button>
       <button type="button" class="carrousel__btn" data-suiv aria-label="Réalisation suivante">›</button>
     </div>
   </div>
