@@ -26,7 +26,6 @@ const sousPages = lieux.filter((l) => l.parent === dep);
 const sousDeps = sousPages.filter((l) => l.type === 'departement');
 const sousVilles = sousPages.filter((l) => l.type === 'ville');
 const autresCommunes = villes.filter((v) => !sousPages.some((l) => l.nom === v));
-const realisations = (await getCollection('realisations')).filter((r) => r.data.publie);
 ---
 <Base titre={titre} description={description} ariane={ariane} arianeDansPage>
   <section class="hero verre">
@@ -77,12 +76,6 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
       <p class="espace-haut">Votre commune n’apparaît pas dans la liste ? Appelez-nous : nous intervenons {zone.article === 'en Île-de-France' ? 'dans toute l’Île-de-France' : 'dans tout le département'}.</p>
     </div>
   </section>
-
-  {realisations.length > 0 && (
-    <section class="section">
-      <div class="wrap"><h2>Nos réalisations</h2><a href="/realisations/">Voir nos chantiers</a></div>
-    </section>
-  )}
 
   <slot />
 

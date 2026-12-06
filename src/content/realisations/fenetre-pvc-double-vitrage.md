@@ -3,7 +3,7 @@ titre: "Pose d’une fenêtre PVC double vitrage"
 service: "menuiseries-volets-roulants"
 photoApres: ../../assets/realisations/fenetre-pvc-double-vitrage.jpg
 altApres: "Fenêtre PVC double vitrage posée, vue sur jardin"
-ordre: 5
+ordre: 11
 publie: true
 ---
 

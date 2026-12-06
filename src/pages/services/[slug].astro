@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import GrilleRealisations from '../../components/GrilleRealisations.astro';
 import Ariane from '../../components/Ariane.astro';
 import ListeFaq from '../../components/ListeFaq.astro';
 import Cta from '../../components/Cta.astro';
@@ -15,7 +14,6 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Service };
 const ariane = [{ nom: 'Services', url: '/services/' }, { nom: s.court, url: `/services/${s.slug}/` }];
-const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && r.data.service === s.slug);
 ---
 <Base titre={s.titre} description={s.description} ariane={ariane} arianeDansPage jsonld={[schemaService(s.slug), schemaFaq(s.faq)]}>
   <section class="hero verre">
@@ -64,14 +62,6 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
     </section>
   )}
 
-  {realisations.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <h2>Nos réalisations : {s.court.toLowerCase()}</h2>
-        <GrilleRealisations service={s.slug} />
-      </div>
-    </section>
-  )}
 
   <section class="section">
     <div class="wrap texte">
