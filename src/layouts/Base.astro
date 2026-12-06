@@ -62,6 +62,7 @@ const actif = (url: string) => (chemin === url || (url !== '/' && chemin.startsW
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <JsonLd data={schemas} />
+    <script is:inline src="/js/compteur.js" defer></script>
   </head>
   <body class:list={{ 'avec-hero': avecHero }}>
     <a class="sr-only lien-evitement" href="#contenu">Aller au contenu</a>

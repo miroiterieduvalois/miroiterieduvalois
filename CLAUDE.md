@@ -30,6 +30,7 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
 - Carrousel des réalisations : défilement automatique toutes les 10 s (`data-auto`), barre de temps, bouton pause, pause au survol/clavier/toucher, désactivé si `prefers-reduced-motion`.
+- Compteur anonyme des contacts (accord de Yann le 06/12/2026) : `public/js/compteur.js` (clics tel, e-mail, WhatsApp, devis envoyé via `/merci/`) → fonction Netlify `netlify/functions/compteur.mjs` (`/api/compteur`, Netlify Blobs, sans cookie ni IP). Lecture : GET avec `Authorization: Bearer $COMPTEUR_CLE` (variable à définir dans Netlify).
 - Animations légères au défilement en CSS pur (`animation-timeline: view()`), respectent `prefers-reduced-motion`. Utiliser les propriétés longues (`animation-name`…) : le minifieur casse le raccourci `animation` avec une timeline.
 
 ## Technique
