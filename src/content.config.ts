@@ -37,7 +37,9 @@ const realisations = defineCollection({
     z.object({
       titre: z.string(),
       date: z.coerce.date().optional(),
-      ville: z.string(),
+      ville: z.string().optional(),
+      /** Ordre d'affichage (1 = en premier) */
+      ordre: z.number().default(99),
       service: z.enum(SERVICES),
       photoAvant: image().optional(),
       photoApres: image().optional(),

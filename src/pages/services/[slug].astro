@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import GrilleRealisations from '../../components/GrilleRealisations.astro';
 import Ariane from '../../components/Ariane.astro';
 import ListeFaq from '../../components/ListeFaq.astro';
 import Cta from '../../components/Cta.astro';
@@ -66,9 +67,8 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
   {realisations.length > 0 && (
     <section class="section">
       <div class="wrap">
-        <h2>Réalisations : {s.court.toLowerCase()}</h2>
-        <ul>{realisations.map((r) => <li>{r.data.titre}, {r.data.ville}</li>)}</ul>
-        <a href="/realisations/">Voir toutes nos réalisations</a>
+        <h2>Nos réalisations : {s.court.toLowerCase()}</h2>
+        <GrilleRealisations service={s.slug} />
       </div>
     </section>
   )}

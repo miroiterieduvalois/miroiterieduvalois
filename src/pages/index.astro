@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CategoriesServices from '../components/CategoriesServices.astro';
 import Coordonnees from '../components/Coordonnees.astro';
 import CarrouselAvis from '../components/CarrouselAvis.astro';
+import GrilleRealisations from '../components/GrilleRealisations.astro';
 import ListeFaq from '../components/ListeFaq.astro';
 import Cta from '../components/Cta.astro';
 import Icone from '../components/Icone.astro';
@@ -20,7 +21,7 @@ const nbAvis = (await getCollection('avis')).length;
 >
   <section class="hero hero--accueil verre">
     <div class="wrap">
-      <p class="hero__marque">Miroiterie du Valois<span>.</span></p>
+      <p class="hero__marque">Miroiterie du Valois</p>
       <h1>Vitrier miroitier dans l’Oise et en Île-de-France, dépannage d’urgence 7j/7</h1>
       <div class="hero__boites hero__boites--3">
         <a href="/services/#vitrerie"><Icone nom="vitrage" /><strong>Vitrerie</strong></a>
@@ -70,17 +71,16 @@ const nbAvis = (await getCollection('avis')).length;
     </div>
   </section>
 
-  <Cta titre="Une question ? Un devis ?" texte={`Vitre cassée, miroir, crédence ou volet roulant : envoyez-nous une photo et les dimensions, vous recevez votre devis gratuit.`} />
+  <section class="section" id="realisations">
+    <div class="wrap">
+      <p class="surtitre">Réalisations</p>
+      <h2>Nos derniers chantiers</h2>
+      <GrilleRealisations max={6} />
+      <p class="actions espace-haut centre"><a class="btn btn--contour" href="/realisations/">Voir toutes nos réalisations</a></p>
+    </div>
+  </section>
 
-  {realisations.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <p class="surtitre">Réalisations</p>
-        <h2>Nos derniers chantiers</h2>
-        <a href="/realisations/">Voir toutes les réalisations</a>
-      </div>
-    </section>
-  )}
+  <Cta titre="Une question ? Un devis ?" texte={`Vitre cassée, miroir, crédence ou volet roulant : envoyez-nous une photo et les dimensions, vous recevez votre devis gratuit.`} />
 
   {nbAvis > 0 && (
     <section class="section section--fond" id="avis">

@@ -1,32 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import Cta from '../components/Cta.astro';
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
-import { servicesParSlug } from '../data/services';
-const liste = (await getCollection('realisations')).filter((r) => r.data.publie);
-const rendus = await Promise.all(liste.map(async (r) => ({ r, Contenu: (await render(r)).Content })));
+import GrilleRealisations from '../components/GrilleRealisations.astro';
+import { getCollection } from 'astro:content';
+const nb = (await getCollection('realisations')).filter((r) => r.data.publie && r.data.photoApres).length;
 ---
 <Base
   titre="Nos réalisations de vitrerie et miroiterie | Oise & IDF"
-  description="Chantiers réels de la Miroiterie du Valois : remplacement de vitrage, miroirs sur mesure, vitrines, chatières, dans l’Oise et en Île-de-France."
-  noindex={liste.length === 0}
+  description="Chantiers réels de la Miroiterie du Valois en photos : bris de glace, double vitrage, baie vitrée, chatière, fenêtres, miroirs sur mesure."
+  noindex={nb === 0}
   ariane={[{ nom: 'Réalisations', url: '/realisations/' }]}
 >
   <section class="section">
     <div class="wrap">
       <h1>Nos réalisations</h1>
-      {liste.length === 0 && <p class="chapo">Les photos de nos chantiers arrivent bientôt.</p>}
-      <div class="grille">
-        {rendus.map(({ r, Contenu }) => (
-          <article class="carte">
-            {r.data.photoApres && <Image src={r.data.photoApres} alt={r.data.altApres ?? r.data.titre} widths={[400, 800]} sizes="(min-width: 700px) 360px, 100vw" />}
-            <h2 class="h3">{r.data.titre}</h2>
-            <p>{servicesParSlug[r.data.service]?.court} · {r.data.ville}</p>
-            <Contenu />
-          </article>
-        ))}
-      </div>
+      <p class="chapo">Quelques chantiers réalisés par la Miroiterie du Valois, en avant / après lorsque c’est possible.</p>
+      <GrilleRealisations niveau="h2" />
     </div>
   </section>
   <Cta />
