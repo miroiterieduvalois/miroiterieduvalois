@@ -43,7 +43,7 @@ const realisations = (await getCollection('realisations')).filter((r) => r.data.
 
   <section class="section">
     <div class="wrap">
-      <h2>Nos services {zone.article}{zone.code && ` (${zone.code})`}</h2>
+      <h2>Nos services {zone.article}</h2>
       <ul class="boutons-zones">
         {services.map((x) => <li><a href={`/services/${x.slug}/`}>{x.court}</a></li>)}
       </ul>
