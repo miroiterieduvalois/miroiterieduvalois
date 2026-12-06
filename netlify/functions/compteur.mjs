@@ -1,10 +1,10 @@
-// Compteur anonyme des contacts (aucun cookie, aucune adresse IP, aucun identifiant).
+// Compteur anonyme des pages vues et des contacts (aucun cookie, aucune adresse IP, aucun identifiant).
 // POST /api/compteur {type, page} : +1 pour ce type de contact sur cette page, dans la semaine en cours.
 // GET  /api/compteur?semaines=4 avec l'en-tête « Authorization: Bearer <COMPTEUR_CLE> » : totaux par semaine.
 // Stockage : Netlify Blobs (magasin « compteur »), une entrée par événement : semaine/type/page/horodatage.
 import { getStore } from '@netlify/blobs';
 
-const TYPES = ['tel', 'devis', 'whatsapp', 'email'];
+const TYPES = ['vue', 'tel', 'devis', 'whatsapp', 'email'];
 
 function semaineIso(d) {
   // Semaine ISO à l'heure de Paris, ex. « 2026-W50 »

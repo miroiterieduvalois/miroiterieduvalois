@@ -1,4 +1,4 @@
-// Compteur anonyme des contacts : clic sur le numéro, WhatsApp, e-mail, et devis envoyé.
+// Compteur anonyme : pages vues, clics sur le numéro, WhatsApp, e-mail, et devis envoyés.
 // Aucun cookie, aucun identifiant : seuls le type de contact et la page sont envoyés.
 (function () {
   if (navigator.webdriver) return; // robots
@@ -9,6 +9,7 @@
       else fetch('/api/compteur', { method: 'POST', body: corps, keepalive: true });
     } catch (e) { /* sans importance */ }
   }
+  envoyer('vue');
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
