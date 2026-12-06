@@ -6,3 +6,5 @@ altApres: "Avant / après : vitrage dépoli abîmé remplacé dans une salle de 
 ordre: 4
 publie: true
 ---
+
+Le vitrage dépoli, marqué par l’humidité, a été remplacé par un verre dépoli neuf. L’intimité de la salle de bain est préservée et la fenêtre retrouve un aspect net.

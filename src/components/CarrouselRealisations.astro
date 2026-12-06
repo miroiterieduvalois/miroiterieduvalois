@@ -1,0 +1,40 @@
+---
+// Réalisations en carrousel : grande photo + petit texte explicatif (corps du fichier Markdown).
+// Flèches gérées par /js/carrousel.js (même script que les avis).
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { servicesParSlug } from '../data/services';
+interface Props { service?: string }
+const { service } = Astro.props;
+const liste = (await getCollection('realisations'))
+  .filter((r) => r.data.publie && r.data.photoApres && (!service || r.data.service === service))
+  .sort((a, b) => a.data.ordre - b.data.ordre);
+const rendus = await Promise.all(liste.map(async (r) => ({ r, Texte: (await render(r)).Content })));
+---
+{liste.length > 0 && (
+  <div class="carrousel carrousel--realisations" data-carrousel>
+    <ul class="carrousel__piste" tabindex="0" aria-label="Nos réalisations">
+      {rendus.map(({ r, Texte }, i) => {
+        const s = servicesParSlug[r.data.service];
+        return (
+          <li class="carrousel__item">
+            <article class="real-slide">
+              <Image src={r.data.photoApres!} alt={r.data.altApres ?? r.data.titre} widths={[480, 800, 1100]} sizes="(min-width: 900px) 640px, 100vw" class="real-slide__photo" loading={i === 0 ? 'eager' : 'lazy'} />
+              <div class="real-slide__texte">
+                <p class="real-slide__num">{String(i + 1).padStart(2, '0')} / {String(liste.length).padStart(2, '0')}</p>
+                <h3>{r.data.titre}</h3>
+                <Texte />
+                {s && <a class="btn btn--contour" href={`/services/${s.slug}/`}>Découvrir : {s.court}</a>}
+              </div>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="carrousel__nav" hidden>
+      <button type="button" class="carrousel__btn" data-prec aria-label="Réalisation précédente">‹</button>
+      <button type="button" class="carrousel__btn" data-suiv aria-label="Réalisation suivante">›</button>
+    </div>
+  </div>
+)}
+<script is:inline src="/js/carrousel.js" defer></script>

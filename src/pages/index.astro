@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import CategoriesServices from '../components/CategoriesServices.astro';
 import Coordonnees from '../components/Coordonnees.astro';
 import CarrouselAvis from '../components/CarrouselAvis.astro';
-import GrilleRealisations from '../components/GrilleRealisations.astro';
+import CarrouselRealisations from '../components/CarrouselRealisations.astro';
 import ListeFaq from '../components/ListeFaq.astro';
 import Cta from '../components/Cta.astro';
 import Icone from '../components/Icone.astro';
@@ -75,7 +75,7 @@ const nbAvis = (await getCollection('avis')).length;
     <div class="wrap">
       <p class="surtitre">Réalisations</p>
       <h2>Nos derniers chantiers</h2>
-      <GrilleRealisations max={6} />
+      <CarrouselRealisations />
       <p class="actions espace-haut centre"><a class="btn btn--contour" href="/realisations/">Voir toutes nos réalisations</a></p>
     </div>
   </section>

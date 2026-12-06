@@ -6,3 +6,5 @@ altApres: "Avant / après : vitre fissurée remplacée par un vitrage neuf"
 ordre: 1
 publie: true
 ---
+
+Vitre fissurée sur toute sa surface : nous avons posé un vitrage neuf dans la menuiserie existante. La fenêtre retrouve sa sécurité et une vue parfaitement dégagée.

@@ -6,3 +6,5 @@ altApres: "Avant / après : double vitrage neuf avec chatière posé sur une fen
 ordre: 2
 publie: true
 ---
+
+Un double vitrage neuf, percé aux dimensions de la chatière, a été posé dans la fenêtre en bois d’origine. Le chat sort librement et la fenêtre reste isolée.

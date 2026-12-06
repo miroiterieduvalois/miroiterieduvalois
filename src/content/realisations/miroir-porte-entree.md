@@ -6,3 +6,5 @@ altApres: "Miroir sur mesure posé sur une porte d’entrée"
 ordre: 6
 publie: true
 ---
+
+Miroir sur mesure posé sur une porte d’entrée : il agrandit visuellement l’entrée et renvoie la lumière dans le couloir.
