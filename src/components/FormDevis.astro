@@ -4,6 +4,9 @@ import { services } from '../data/services';
 // ils restent courts et sans astérisque (l'astérisque visuel est ajouté en CSS).
 // Le champ caché « subject » donne l'objet de l'email ; /js/form-devis.js le précise
 // avec le besoin et la ville (ex. « Demande de devis : Bris de glace à Compiègne »).
+// Le même script : brouillon conservé dans le navigateur (jamais envoyé avant « Envoyer »),
+// contrôle de l'email avec suggestion de correction, photos allégées avant l'envoi
+// (Netlify : un fichier par champ, 8 Mo maximum par envoi).
 ---
 <form class="form" name="devis" method="POST" action="/merci/" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="adresse-web" data-form-devis>
   <input type="hidden" name="form-name" value="devis" />
@@ -31,11 +34,15 @@ import { services } from '../data/services';
     <span class="aide" id="aide-message">Nature du verre, dimensions approximatives, urgence…</span>
     <textarea id="f-message" name="message" aria-describedby="aide-message" required></textarea>
   </div>
-  <div class="champ">
-    <label for="f-photo">Photo</label>
-    <span class="aide" id="aide-photo">Facultatif : une image, 8 Mo maximum.</span>
-    <input id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="aide-photo" />
-  </div>
+  <fieldset class="champ champ--photos">
+    <legend class="oblig">Photos</legend>
+    <span class="aide" id="aide-photo">Au moins une photo de la vitre, du miroir ou de l’emplacement (jusqu’à 3). Elles sont allégées automatiquement avant l’envoi.</span>
+    <div class="champ__photos">
+      <label for="f-photo">Photo 1 <input id="f-photo" name="photo" type="file" accept="image/*" aria-describedby="aide-photo" required data-photo /></label>
+      <label for="f-photo2">Photo 2 <input id="f-photo2" name="photo2" type="file" accept="image/*" data-photo /></label>
+      <label for="f-photo3">Photo 3 <input id="f-photo3" name="photo3" type="file" accept="image/*" data-photo /></label>
+    </div>
+  </fieldset>
   <div class="form__ligne">
     <div class="champ">
       <label class="oblig" for="f-nom">Nom</label>
@@ -48,13 +55,15 @@ import { services } from '../data/services';
   </div>
   <div class="champ">
     <label for="f-email">Email</label>
-    <input id="f-email" name="email" type="email" autocomplete="email" />
+    <input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="erreur-email" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" title="Adresse e-mail non valide (exemple : nom@domaine.fr)" data-email />
+    <p class="champ__erreur" id="erreur-email" role="alert" hidden></p>
   </div>
   <div class="champ champ--case">
     <input id="f-rgpd" name="consentement" type="checkbox" value="oui" required />
     <label class="oblig" for="f-rgpd">Consentement RGPD : j’accepte que mes données soient utilisées pour être recontacté au sujet de ma demande.</label>
   </div>
   <button class="btn btn--marine" type="submit">Envoyer ma demande de devis</button>
+  <p class="mention-rgpd" data-brouillon-info hidden>Votre saisie est conservée sur cet appareil si vous quittez la page (elle ne nous est pas envoyée tant que vous ne cliquez pas sur « Envoyer »). <button type="button" class="lien-bouton" data-brouillon-effacer>Effacer le brouillon</button></p>
   <p class="mention-rgpd">Vos données servent uniquement à répondre à votre demande. Elles ne sont ni vendues ni transmises à des tiers, hors notre hébergeur technique. Vous pouvez demander leur suppression à tout moment. <a href="/politique-de-confidentialite/">En savoir plus</a>.</p>
 </form>
 <script is:inline src="/js/form-devis.js" defer></script>

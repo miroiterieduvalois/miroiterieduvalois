@@ -469,3 +469,15 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .a-la-une a:hover .a-la-une__fleche { transform: translateX(4px); }
 .hero__boites--3 { grid-template-columns: repeat(3, minmax(0, 200px)); }
 @media (max-width: 560px) { .hero__boites--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hero__boites--3 a { padding: 14px 6px; } .hero__boites--3 strong { font-size: 1rem; } }
+
+/* Formulaire : photos, erreur email, brouillon */
+.champ--photos { border: 0; padding: 0; margin: 0; min-width: 0; }
+.champ--photos legend { display: block; font-weight: 600; margin-bottom: 6px; color: var(--marine); padding: 0; }
+.champ--photos legend.oblig::after { content: ' *'; }
+.champ__photos { display: grid; gap: 10px; margin-top: 8px; }
+.champ__photos label { display: grid; gap: 4px; font-weight: 600; font-size: .92rem; color: var(--texte); }
+.champ__photos input { padding: 8px; }
+.champ__erreur { margin: 6px 0 0; color: #b3261e; font-size: .9rem; font-weight: 600; }
+.champ__erreur button { font: inherit; color: var(--bleu-texte); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.champ input[aria-invalid="true"] { border-color: #b3261e; }
+.lien-bouton { font: inherit; color: var(--bleu-texte); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }

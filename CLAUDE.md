@@ -25,12 +25,13 @@ Non confirmées, à ne PAS publier : « intervention sous 2 h », « devis sous 
 - Pas de page Contact ni Avis séparées : `/devis/` = « Devis gratuit et contact » ; avis = carrousel sur l'accueil (`/#avis`, 10 plus récents). Page `/faq/` complète, 8 questions `accueil: true` sur l'accueil.
 - Mobile : **pas de barre d'appel fixe en bas d'écran** (retirée par Yann le 01/12/2026, doublon avec les boutons du haut de page). Boutons d'appel : afficher le numéro. **Aucune mention du prénom « Yann »** sur le site (dire « appelez-nous »), sauf mentions légales et confidentialité (obligation légale : nom de l'exploitant et du directeur de publication) et **texte des avis clients recopiés tels quels** (accord de Yann le 05/12/2026). Bloqué par le build.
 - Services affichés en **3 catégories** (Vitrerie, Miroiterie, Menuiseries et volets roulants) avec leurs prestations en liens (option A : pages détaillées conservées) (sans texte descriptif ni encarts « à la une » : Dépannage d'urgence et Chatière sont dans Vitrerie). Pas de page Prix (`/tarifs/` → 301 `/devis/`). Pas de code postal à côté de Crépy-en-Valois.
+- Formulaire de devis : **photos obligatoires** (1 à 3, un champ par photo : contrainte Netlify), brouillon conservé uniquement dans le navigateur (jamais envoyé avant « Envoyer », mentionné dans la politique de confidentialité). Pas de collecte des formulaires abandonnés (RGPD).
 - Logo officiel : `src/assets/logo-miroiterie-du-valois-blanc.png` (extrait de la présentation).
 
 - Animations légères au défilement en CSS pur (`animation-timeline: view()`), respectent `prefers-reduced-motion`. Utiliser les propriétés longues (`animation-name`…) : le minifieur casse le raccourci `animation` avec une timeline.
 
 ## Technique
-- Astro (statique), TypeScript. Seul JS : `public/js/carrousel.js` (flèches des avis, externe pour la CSP). Netlify (build `npm run build`, dossier `dist`).
+- Astro (statique), TypeScript. JS externes (CSP) : `public/js/carrousel.js` (flèches des avis) et `public/js/form-devis.js` (objet de l’email, brouillon local, contrôle e-mail avec suggestion, photos allégées). Netlify (build `npm run build`, dossier `dist`).
 - `npm run build` = build Astro + `scripts/verifier.mjs`, qui génère `sitemap.xml` (pages indexables uniquement) et **fait échouer le build** si : « À CONFIRMER » sur une page indexable, aggregateRating, title > 60 ou description > 155 car., titres/descriptions en double, ≠ 1 `<h1>`, canonical manquante, lien interne cassé, couleur orangée.
 - CSP stricte dans `netlify.toml` : pas de `<script>` ni d'attribut `style=""` en ligne (utiliser des classes CSS).
 - Avis Google : mise à jour hebdomadaire automatique selon `docs/MAJ-AVIS.md` (lecture seule sur la fiche).
