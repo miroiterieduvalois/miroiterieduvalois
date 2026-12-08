@@ -31,6 +31,8 @@ export interface Lieu {
   /** Communes citées (départements) ou communes voisines (villes) */
   communes: string[];
   titreCommunes: string;
+  /** Chantiers réels réalisés dans le lieu (source : posts de la fiche Google). Jamais inventés. */
+  chantiers?: { lieu: string; titre: string; texte: string }[];
   faq: QuestionReponse[];
 }
 
@@ -376,6 +378,12 @@ export const villesIdf: Lieu[] = [
     },
     communes: ['Boulogne-Billancourt', 'Vincennes', 'Saint-Denis', 'Issy-les-Moulineaux'],
     titreCommunes: 'Autour de Paris',
+    chantiers: [
+      { lieu: 'Paris 12e', titre: 'Remplacement d’un verre imprimé 77', texte: 'Vitre en verre imprimé 77 remplacée à l’identique : la pièce garde sa lumière et son intimité.' },
+      { lieu: 'Paris 12e', titre: 'Verre clair 4 mm sur une porte en bois', texte: 'Pose d’un verre clair de 4 mm sur une porte en bois, fixé au mastic dans les règles de l’art.' },
+      { lieu: 'Paris 20e', titre: 'Double vitrage avec chatière', texte: 'Double vitrage fabriqué sur mesure avec une chatière intégrée : le chat entre et sort, l’isolation est conservée.' },
+      { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
+    ],
     faq: [
       { q: 'Intervenez-vous dans tous les arrondissements de Paris ?', r: 'Oui, nous intervenons dans tout Paris. Indiquez votre arrondissement lors de votre appel ou dans le formulaire de devis.' },
       { q: 'Pouvez-vous intervenir pour une vitrine de boutique à Paris ?', r: 'Oui : mise en sécurité après un bris ou un acte de vandalisme, puis remplacement du vitrage de la vitrine.' },

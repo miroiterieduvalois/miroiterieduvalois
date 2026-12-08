@@ -8,7 +8,7 @@ import Icone from './Icone.astro';
 import { site, telLien } from '../config/site';
 import { type Lieu, lieux, urlLieu } from '../data/zones';
 import { schemaFaq, ID_ENTREPRISE } from '../lib/schema';
-import { getCollection } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 
 interface Props { lieu: Lieu }
 const { lieu } = Astro.props;
@@ -19,7 +19,9 @@ const ariane = [
 ];
 const lieuxLocaux = [lieu.nom, ...lieu.communes];
 const realisations = (await getCollection('realisations')).filter((r) => r.data.publie && lieuxLocaux.includes(r.data.ville));
-const avis = (await getCollection('avis')).filter((a) => a.data.ville && lieuxLocaux.includes(a.data.ville));
+const avis = await Promise.all((await getCollection('avis')).filter((a) => a.data.ville && lieuxLocaux.includes(a.data.ville)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime()).map(async (a) => ({ a, Contenu: (await render(a)).Content })));
+const chantiers = lieu.chantiers ?? [];
+const fmt = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' });
 const voisins = lieux.filter((l) => l.parent === lieu.parent && l.type === lieu.type && l.slug !== lieu.slug);
 // Liens vers les communes voisines qui ont leur propre page
 const pageDe = (nom: string) => lieux.find((l) => l.nom === nom);
@@ -73,20 +75,45 @@ const schemaService = {
     </div>
   </section>
 
-  {realisations.length > 0 && (
+  {(chantiers.length > 0 || realisations.length > 0) && (
     <section class="section">
       <div class="wrap">
-        <h2>Nos chantiers {lieu.article}</h2>
-        <ul>{realisations.map((r) => <li>{r.data.titre}, {r.data.ville}</li>)}</ul>
+        <p class="surtitre">Chantiers réalisés</p>
+        <h2>Nos derniers chantiers {lieu.article} et autour</h2>
+        <ul class="grille chantiers">
+          {chantiers.map((c) => (
+            <li class="chantier">
+              <p class="chantier__lieu"><Icone nom="carte" /> {c.lieu}</p>
+              <h3>{c.titre}</h3>
+              <p>{c.texte}</p>
+            </li>
+          ))}
+          {realisations.map((r) => (
+            <li class="chantier">
+              <p class="chantier__lieu"><Icone nom="carte" /> {r.data.ville}</p>
+              <h3>{r.data.titre}</h3>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
 
   {avis.length > 0 && (
-    <section class="section">
+    <section class="section section--fond">
       <div class="wrap">
-        <h2>Avis de clients {lieu.article}</h2>
-        <ul>{avis.map((a) => <li>{a.data.auteur} ({a.data.ville})</li>)}</ul>
+        <p class="surtitre">Avis Google</p>
+        <h2>Ils nous ont fait confiance {lieu.article}</h2>
+        <div class="grille">
+          {avis.map(({ a, Contenu }) => (
+            <figure class="avis">
+              <span class="avis__initiale" aria-hidden="true">{a.data.auteur.trim().charAt(0).toUpperCase()}</span>
+              <p class="etoiles" aria-label={`Note : ${a.data.note} sur 5`}>{'★'.repeat(a.data.note)}</p>
+              <blockquote><Contenu /></blockquote>
+              <figcaption><strong>{a.data.auteur}</strong> · avis Google · {fmt.format(a.data.date)}</figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   )}

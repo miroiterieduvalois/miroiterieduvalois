@@ -523,3 +523,11 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 .carrousel__btn--pause::after { left: 50%; margin-left: 2px; }
 .carrousel__btn--pause[aria-pressed="true"]::before { margin-left: -4px; width: 0; height: 0; background: none; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent currentColor; margin-top: -8px; border-radius: 0; }
 .carrousel__btn--pause[aria-pressed="true"]::after { display: none; }
+
+/* Chantiers réels sur les pages locales */
+.chantiers { list-style: none; padding: 0; margin: 24px 0 0; }
+.chantier { background: var(--blanc); border: 1px solid var(--ligne); border-left: 4px solid var(--bleu); border-radius: var(--rayon); padding: 20px 22px; }
+.chantier h3 { font-size: 1.25rem; margin: 0 0 6px; }
+.chantier p { margin: 0; color: var(--texte-doux); }
+.chantier .chantier__lieu { display: flex; align-items: center; gap: 6px; font: 600 .8rem/1.2 var(--corps); letter-spacing: .08em; text-transform: uppercase; color: var(--bleu-texte); margin-bottom: 10px; }
+.chantier__lieu svg { width: 16px; height: 16px; }
