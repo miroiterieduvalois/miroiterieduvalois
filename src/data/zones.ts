@@ -84,6 +84,10 @@ export const departementsIdf: Lieu[] = [
     },
     communes: ['Versailles', 'Saint-Germain-en-Laye', 'Sartrouville', 'Poissy', 'Mantes-la-Jolie'],
     titreCommunes: 'Quelques communes des Yvelines où nous intervenons',
+    chantiers: [
+      { lieu: 'Sartrouville', titre: 'Verre cathédrale en copropriété', texte: 'Pose d’un verre cathédrale dans les parties communes d’une copropriété : un vitrage décoratif qui laisse passer la lumière.' },
+      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.' },
+    ],
     faq: [
       { q: 'Pouvez-vous conserver mes fenêtres anciennes en bois ?', r: 'Oui, si la menuiserie est saine : nous remplaçons seulement le verre, y compris en verre antique ou cathédrale posé sur mastic.' },
       { q: 'Intervenez-vous à Versailles ?', r: 'Oui, nous intervenons à Versailles et dans toutes les communes des Yvelines.' },
@@ -110,6 +114,9 @@ export const departementsIdf: Lieu[] = [
     },
     communes: ['Évry-Courcouronnes', 'Massy', 'Palaiseau', 'Corbeil-Essonnes', 'Savigny-sur-Orge'],
     titreCommunes: 'Quelques communes de l’Essonne où nous intervenons',
+    chantiers: [
+      { lieu: 'Corbeil-Essonnes', titre: 'Doubles vitrages remis en place', texte: 'Remise en jeu de doubles vitrages tombés après de fortes tempêtes et reprise des joints sur l’ensemble des fenêtres.' },
+    ],
     faq: [
       { q: 'Travaillez-vous avec les syndics en Essonne ?', r: 'Oui. Nous intervenons pour les portes vitrées d’immeuble, les marquises et les parties communes, à la demande du syndic ou du gestionnaire.' },
       { q: 'Comment obtenir un devis rapidement ?', r: 'Envoyez une photo et des dimensions approximatives via le formulaire de devis ou appelez-nous : le devis est gratuit.' },
@@ -136,6 +143,10 @@ export const departementsIdf: Lieu[] = [
     },
     communes: ['Boulogne-Billancourt', 'Nanterre', 'Asnières-sur-Seine', 'Issy-les-Moulineaux', 'Châtillon', 'Colombes'],
     titreCommunes: 'Quelques communes des Hauts-de-Seine où nous intervenons',
+    chantiers: [
+      { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
+      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.' },
+    ],
     faq: [
       { q: 'Pouvez-vous remplacer le miroir d’une porte de placard en appartement ?', r: 'Oui. Nous prenons les mesures et remplaçons le miroir cassé ou abîmé, sur porte de placard comme de dressing.' },
       { q: 'Intervenez-vous pour les commerces du 92 ?', r: 'Oui, nous intervenons pour les vitrines de magasin brisées ou vandalisées : mise en sécurité puis remplacement.' },
@@ -162,6 +173,10 @@ export const departementsIdf: Lieu[] = [
     },
     communes: ['Saint-Denis', 'Aulnay-sous-Bois', 'Tremblay-en-France', 'Villepinte', 'Le Bourget', 'Drancy', 'Le Raincy', 'Bobigny'],
     titreCommunes: 'Quelques communes de Seine-Saint-Denis où nous intervenons',
+    chantiers: [
+      { lieu: 'Épinay-sur-Seine', titre: 'Verre 4 mm pour un local vélo', texte: 'Pose d’un verre clair de 4 mm pour un local vélo.' },
+      { lieu: 'Montreuil', titre: 'Verre clair 4 mm', texte: 'Remplacement d’un verre clair de 4 mm.' },
+    ],
     faq: [
       { q: 'Ma vitrine a été vandalisée la nuit, pouvez-vous intervenir ?', r: 'Nous sommes joignables 24 h/24 et le dépannage d’urgence est assuré 7 j/7. Appelez-nous dès le constat : nous vous indiquons quand nous pouvons intervenir pour sécuriser la vitrine.' },
       { q: 'Intervenez-vous à Saint-Denis et à Aulnay-sous-Bois ?', r: 'Oui, ainsi que dans toutes les communes de la Seine-Saint-Denis.' },
@@ -214,6 +229,10 @@ export const departementsIdf: Lieu[] = [
     },
     communes: ['Argenteuil', 'Cergy', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
     titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
+    chantiers: [
+      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.' },
+      { lieu: 'Cormeilles-en-Parisis', titre: 'Verre antique jaune', texte: 'Pose d’un verre antique jaune : un vitrage décoratif qui apporte du cachet et de la lumière.' },
+    ],
     faq: [
       { q: 'Couvrez-vous tout le Val-d’Oise ?', r: 'Oui, nous intervenons dans tout le département, de l’est (Roissy-en-France, Gonesse) à l’ouest (Cergy, L’Isle-Adam).' },
       { q: 'Intervenez-vous à Argenteuil ?', r: 'Oui, nous intervenons à Argenteuil et dans les communes voisines comme Deuil-la-Barre ou Enghien-les-Bains.' },
@@ -488,6 +507,9 @@ export const villesIdf: Lieu[] = [
     },
     communes: ['Villemomble', 'Gagny', 'Livry-Gargan', 'Clichy-sous-Bois'],
     titreCommunes: 'Autour du Raincy',
+    chantiers: [
+      { lieu: 'Le Raincy', titre: 'Verre clair sur fenêtre en bois', texte: 'Remplacement d’un verre clair de 4 mm sur une fenêtre en bois.' },
+    ],
     faq: [
       { q: 'Intervenez-vous sur des maisons anciennes au Raincy ?', r: 'Oui, nous remplaçons les vitrages des menuiseries anciennes, y compris en verre antique sur mastic.' },
       { q: 'Vous déplacez-vous à Villemomble et Gagny ?', r: 'Oui, ainsi que dans toute la Seine-Saint-Denis.' },
