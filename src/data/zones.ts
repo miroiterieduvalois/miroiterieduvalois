@@ -32,7 +32,7 @@ export interface Lieu {
   communes: string[];
   titreCommunes: string;
   /** Chantiers réels réalisés dans le lieu (source : posts de la fiche Google). Jamais inventés. */
-  chantiers?: { lieu: string; titre: string; texte: string }[];
+  chantiers?: { lieu: string; titre: string; texte: string; photo?: string; alt?: string }[];
   faq: QuestionReponse[];
 }
 
@@ -86,7 +86,7 @@ export const departementsIdf: Lieu[] = [
     titreCommunes: 'Quelques communes des Yvelines où nous intervenons',
     chantiers: [
       { lieu: 'Sartrouville', titre: 'Verre cathédrale en copropriété', texte: 'Pose d’un verre cathédrale dans les parties communes d’une copropriété : un vitrage décoratif qui laisse passer la lumière.' },
-      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.' },
+      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.', photo: 'maisons-laffitte-porte', alt: 'Avant et après : vitre cassée d’une porte à petits carreaux remplacée à Maisons-Laffitte' },
     ],
     faq: [
       { q: 'Pouvez-vous conserver mes fenêtres anciennes en bois ?', r: 'Oui, si la menuiserie est saine : nous remplaçons seulement le verre, y compris en verre antique ou cathédrale posé sur mastic.' },
@@ -145,7 +145,7 @@ export const departementsIdf: Lieu[] = [
     titreCommunes: 'Quelques communes des Hauts-de-Seine où nous intervenons',
     chantiers: [
       { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
-      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.' },
+      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.', photo: 'chatillon-chatiere', alt: 'Avant et après : chatière posée dans un double vitrage à Châtillon' },
     ],
     faq: [
       { q: 'Pouvez-vous remplacer le miroir d’une porte de placard en appartement ?', r: 'Oui. Nous prenons les mesures et remplaçons le miroir cassé ou abîmé, sur porte de placard comme de dressing.' },
@@ -175,7 +175,8 @@ export const departementsIdf: Lieu[] = [
     titreCommunes: 'Quelques communes de Seine-Saint-Denis où nous intervenons',
     chantiers: [
       { lieu: 'Épinay-sur-Seine', titre: 'Verre 4 mm pour un local vélo', texte: 'Pose d’un verre clair de 4 mm pour un local vélo.' },
-      { lieu: 'Montreuil', titre: 'Verre clair 4 mm', texte: 'Remplacement d’un verre clair de 4 mm.' },
+      { lieu: 'Montreuil', titre: 'Vitre de porte remplacée', texte: 'Vitre cassée d’une porte remplacée par un verre clair de 4 mm.', photo: 'montreuil-porte', alt: 'Avant et après : vitre cassée d’une porte remplacée par un verre clair à Montreuil' },
+      { lieu: 'Le Raincy', titre: 'Verre clair sur fenêtre en bois', texte: 'Remplacement d’un verre clair de 4 mm sur une fenêtre en bois.', photo: 'le-raincy-vitre', alt: 'Avant et après : vitre cassée remplacée sur une fenêtre en bois au Raincy' },
     ],
     faq: [
       { q: 'Ma vitrine a été vandalisée la nuit, pouvez-vous intervenir ?', r: 'Nous sommes joignables 24 h/24 et le dépannage d’urgence est assuré 7 j/7. Appelez-nous dès le constat : nous vous indiquons quand nous pouvons intervenir pour sécuriser la vitrine.' },
@@ -230,7 +231,7 @@ export const departementsIdf: Lieu[] = [
     communes: ['Argenteuil', 'Cergy', 'Pontoise', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
     titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
     chantiers: [
-      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.' },
+      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.', photo: 'pontoise-fenetre', alt: 'Avant et après : vitrage cassé remplacé sur une fenêtre à Pontoise' },
       { lieu: 'Cormeilles-en-Parisis', titre: 'Verre antique jaune', texte: 'Pose d’un verre antique jaune : un vitrage décoratif qui apporte du cachet et de la lumière.' },
     ],
     faq: [
@@ -479,9 +480,9 @@ export const villesIdf: Lieu[] = [
     communes: ['Boulogne-Billancourt', 'Vincennes', 'Saint-Denis', 'Issy-les-Moulineaux'],
     titreCommunes: 'Autour de Paris',
     chantiers: [
-      { lieu: 'Paris 12e', titre: 'Remplacement d’un verre imprimé 77', texte: 'Vitre en verre imprimé 77 remplacée à l’identique : la pièce garde sa lumière et son intimité.' },
-      { lieu: 'Paris 12e', titre: 'Verre clair 4 mm sur une porte en bois', texte: 'Pose d’un verre clair de 4 mm sur une porte en bois, fixé au mastic dans les règles de l’art.' },
-      { lieu: 'Paris 20e', titre: 'Double vitrage avec chatière', texte: 'Double vitrage fabriqué sur mesure avec une chatière intégrée : le chat entre et sort, l’isolation est conservée.' },
+      { lieu: 'Paris 12e', titre: 'Remplacement d’un verre imprimé 77', texte: 'Vitre en verre imprimé 77 remplacée à l’identique : la pièce garde sa lumière et son intimité.', photo: 'paris-12-imprime', alt: 'Avant et après : verre imprimé fissuré remplacé à Paris 12e' },
+      { lieu: 'Paris 12e', titre: 'Verre clair 4 mm posé au mastic', texte: 'Vitre cassée remplacée par un verre clair de 4 mm, posé au mastic sur une menuiserie en bois.', photo: 'paris-12-fenetre', alt: 'Avant et après : grande vitre cassée remplacée sur une menuiserie en bois à Paris 12e' },
+      { lieu: 'Paris 20e', titre: 'Double vitrage avec chatière', texte: 'Double vitrage fabriqué sur mesure avec une chatière intégrée : le chat entre et sort, l’isolation est conservée.', photo: 'paris-20-chatiere', alt: 'Avant et après : chatière intégrée dans le double vitrage d’une porte-fenêtre à Paris 20e' },
       { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
     ],
     faq: [
@@ -536,6 +537,9 @@ export const villesIdf: Lieu[] = [
     },
     communes: ['Saint-Mandé', 'Montreuil', 'Fontenay-sous-Bois', 'Paris'],
     titreCommunes: 'Autour de Vincennes',
+    chantiers: [
+      { lieu: 'Montreuil', titre: 'Vitre de porte remplacée', texte: 'Vitre cassée d’une porte remplacée par un verre clair de 4 mm.', photo: 'montreuil-porte', alt: 'Avant et après : vitre cassée d’une porte remplacée par un verre clair à Montreuil' },
+    ],
     faq: [
       { q: 'Pouvez-vous conserver mes fenêtres anciennes à Vincennes ?', r: 'Oui, si la menuiserie est saine : nous remplaçons seulement le verre, y compris en verre antique sur mastic.' },
       { q: 'Intervenez-vous à Saint-Mandé et Fontenay-sous-Bois ?', r: 'Oui, ainsi que dans tout le Val-de-Marne et à Paris.' },
@@ -589,7 +593,7 @@ export const villesIdf: Lieu[] = [
     communes: ['Villemomble', 'Gagny', 'Livry-Gargan', 'Clichy-sous-Bois'],
     titreCommunes: 'Autour du Raincy',
     chantiers: [
-      { lieu: 'Le Raincy', titre: 'Verre clair sur fenêtre en bois', texte: 'Remplacement d’un verre clair de 4 mm sur une fenêtre en bois.' },
+      { lieu: 'Le Raincy', titre: 'Verre clair sur fenêtre en bois', texte: 'Remplacement d’un verre clair de 4 mm sur une fenêtre en bois.', photo: 'le-raincy-vitre', alt: 'Avant et après : vitre cassée remplacée sur une fenêtre en bois au Raincy' },
     ],
     faq: [
       { q: 'Intervenez-vous sur des maisons anciennes au Raincy ?', r: 'Oui, nous remplaçons les vitrages des menuiseries anciennes, y compris en verre antique sur mastic.' },
@@ -670,7 +674,7 @@ export const villesIdf: Lieu[] = [
     communes: ['Cergy', 'Saint-Ouen-l’Aumône', 'Osny', 'Éragny'],
     titreCommunes: 'Autour de Pontoise',
     chantiers: [
-      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.' },
+      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.', photo: 'pontoise-fenetre', alt: 'Avant et après : vitrage cassé remplacé sur une fenêtre à Pontoise' },
     ],
     faq: [
       { q: 'Pouvez-vous poser un double vitrage sur une partie seulement de la fenêtre ?', r: 'Oui, comme récemment à Pontoise : nous fabriquons le double vitrage aux mesures de la partie à remplacer.' },
@@ -700,7 +704,7 @@ export const villesIdf: Lieu[] = [
     titreCommunes: 'Autour de Sartrouville',
     chantiers: [
       { lieu: 'Sartrouville', titre: 'Verre cathédrale en copropriété', texte: 'Pose d’un verre cathédrale dans les parties communes d’une copropriété : un vitrage décoratif qui laisse passer la lumière.' },
-      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.' },
+      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.', photo: 'maisons-laffitte-porte', alt: 'Avant et après : vitre cassée d’une porte à petits carreaux remplacée à Maisons-Laffitte' },
     ],
     faq: [
       { q: 'Travaillez-vous pour les syndics de copropriété ?', r: 'Oui, nous intervenons dans les parties communes : portes de hall, impostes, vitrages de cage d’escalier.' },
@@ -730,7 +734,7 @@ export const villesIdf: Lieu[] = [
     titreCommunes: 'Autour d’Issy-les-Moulineaux',
     chantiers: [
       { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
-      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.' },
+      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.', photo: 'chatillon-chatiere', alt: 'Avant et après : chatière posée dans un double vitrage à Châtillon' },
     ],
     faq: [
       { q: 'Pouvez-vous poser un miroir sur une porte ?', r: 'Oui : nous découpons le miroir aux dimensions de la porte et le perçons pour la poignée et la serrure.' },

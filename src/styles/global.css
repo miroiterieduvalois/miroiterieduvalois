@@ -527,6 +527,9 @@ a.carte:hover { box-shadow: var(--ombre); transform: translateY(-3px); border-co
 /* Chantiers réels sur les pages locales */
 .chantiers { list-style: none; padding: 0; margin: 24px 0 0; }
 .chantier { background: var(--blanc); border: 1px solid var(--ligne); border-left: 4px solid var(--bleu); border-radius: var(--rayon); padding: 20px 22px; }
+.chantier--photo { padding: 0; border-left: 1px solid var(--ligne); overflow: hidden; display: flex; flex-direction: column; }
+.chantier__photo { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; display: block; }
+.chantier--photo .chantier__texte { padding: 18px 22px 22px; border-top: 4px solid var(--bleu); }
 .chantier h3 { font-size: 1.25rem; margin: 0 0 6px; }
 .chantier p { margin: 0; color: var(--texte-doux); }
 .chantier .chantier__lieu { display: flex; align-items: center; gap: 6px; font: 600 .8rem/1.2 var(--corps); letter-spacing: .08em; text-transform: uppercase; color: var(--bleu-texte); margin-bottom: 10px; }
