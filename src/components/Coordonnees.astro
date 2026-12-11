@@ -9,5 +9,5 @@ import Icone from './Icone.astro';
 <ul class="infos">
   <li><span class="infos__ico"><Icone nom="devis" /></span><span><strong>Email</strong><a href={mailLien}>{site.contact.email}</a></span></li>
   <li><span class="infos__ico"><Icone nom="horloge" /></span><span><strong>Horaires</strong>{site.horaires.detail}</span></li>
-  <li><span class="infos__ico"><Icone nom="carte" /></span><span><strong>Zone</strong>Basé à {site.adresse.ville}. Interventions dans l’Oise et en Île-de-France. <a href={site.google.ficheUrl} target="_blank" rel="noopener">Voir sur Google Maps<span class="sr-only"> (nouvel onglet)</span></a></span></li>
+  <li><span class="infos__ico"><Icone nom="carte" /></span><span><strong>Zone</strong>Basé à {site.adresse.ville}. Interventions dans l’Oise, en Île-de-France et dans le sud de l’Aisne. <a href={site.google.ficheUrl} target="_blank" rel="noopener">Voir sur Google Maps<span class="sr-only"> (nouvel onglet)</span></a></span></li>
 </ul>

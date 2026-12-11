@@ -73,6 +73,7 @@ export const site = {
     principales: [
       { slug: 'oise', nom: 'Oise', code: '60', article: 'dans l’Oise' },
       { slug: 'ile-de-france', nom: 'Île-de-France', code: '', article: 'en Île-de-France' },
+      { slug: 'aisne', nom: 'Aisne', code: '02', article: 'dans l’Aisne' },
     ],
     /** Villes de la zone d'intervention déclarée sur la fiche Google (source : fiche Google, novembre 2026). */
     // Sources : fiche Google + présentation « Deck Miroiterie du Valois » (novembre 2026)
@@ -80,6 +81,8 @@ export const site = {
       'Crépy-en-Valois', 'Senlis', 'Chantilly', 'Compiègne', 'Le Plessis-Belleville', 'Nanteuil-le-Haudouin',
       'Saint-Maximin', 'Verberie', 'Pont-Sainte-Maxence', 'Mortefontaine',
     ],
+    // Sud de l'Aisne (choix de Yann, 11/12/2026)
+    villesAisne: ['Soissons', 'Villers-Cotterêts'],
     // Zones ciblées (choix de Yann, 29/11/2026) : Oise + Île-de-France
     villesIleDeFrance: [
       // Liste équilibrée : 3 communes par département (choix de Yann, 01/12/2026)

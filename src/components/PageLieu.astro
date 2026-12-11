@@ -125,10 +125,10 @@ const schemaService = {
         <ListeFaq items={lieu.faq} />
       </div>
       <div>
-        <h2>{lieu.type === 'departement' ? 'Autres départements' : lieu.parent === 'oise' ? 'Autres villes de l’Oise' : 'Autres villes d’Île-de-France'}</h2>
+        <h2>{lieu.type === 'departement' ? 'Autres départements' : lieu.parent === 'oise' ? 'Autres villes de l’Oise' : lieu.parent === 'aisne' ? 'Autres villes de l’Aisne' : 'Autres villes d’Île-de-France'}</h2>
         <ul class="boutons-zones">
           {voisins.map((v) => <li><a href={urlLieu(v)}>{v.bouton}</a></li>)}
-          <li><a href={`/zone-intervention/${lieu.parent}/`}>Tout {lieu.parent === 'oise' ? 'l’Oise' : 'l’Île-de-France'}</a></li>
+          <li><a href={`/zone-intervention/${lieu.parent}/`}>Tout {lieu.parent === 'oise' ? 'l’Oise' : lieu.parent === 'aisne' ? 'le sud de l’Aisne' : 'l’Île-de-France'}</a></li>
         </ul>
       </div>
     </div>

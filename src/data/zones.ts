@@ -13,7 +13,7 @@ export interface QuestionReponse { q: string; r: string }
 export interface Lieu {
   slug: string;
   /** Région parente : détermine l'URL /zone-intervention/<parent>/<slug>/ */
-  parent: 'oise' | 'ile-de-france';
+  parent: 'oise' | 'ile-de-france' | 'aisne';
   type: 'departement' | 'ville';
   nom: string;
   /** « dans le Val-d’Oise », « à Compiègne »… */
@@ -227,7 +227,7 @@ export const departementsIdf: Lieu[] = [
       titre: 'De la plaine de France à la vallée de l’Oise',
       texte: 'Pavillons, maisons anciennes des bords de l’Oise, commerces et locaux autour de Roissy : nous adaptons le vitrage à chaque situation, du verre feuilleté pour une vitrine au verre antique sur mastic pour une fenêtre ancienne.',
     },
-    communes: ['Argenteuil', 'Cergy', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
+    communes: ['Argenteuil', 'Cergy', 'Pontoise', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
     titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
     chantiers: [
       { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.' },
@@ -312,7 +312,7 @@ export const villesOise: Lieu[] = [
       titre: 'Belles demeures et intérieurs soignés',
       texte: 'Autour de Chantilly, beaucoup de demandes portent sur la décoration et la rénovation : grands miroirs sur mesure, crédences en verre laqué ou miroir, pare-douches. Nous prenons les cotes sur place pour un résultat précis.',
     },
-    communes: ['Gouvieux', 'Lamorlaye', 'Saint-Maximin', 'Senlis'],
+    communes: ['Gouvieux', 'Lamorlaye', 'Coye-la-Forêt', 'Orry-la-Ville', 'Creil', 'Senlis'],
     titreCommunes: 'Autour de Chantilly',
     faq: [
       { q: 'Réalisez-vous de grands miroirs sur mesure à Chantilly ?', r: 'Oui : prise de mesures, découpe, façonnage et pose de miroirs sur mesure, pour une entrée, une salle de bain ou un dressing.' },
@@ -369,6 +369,87 @@ export const villesOise: Lieu[] = [
     faq: [
       { q: 'Êtes-vous loin du Plessis-Belleville ?', r: 'Non : nous sommes basés à Crépy-en-Valois, tout proche, ce qui facilite nos interventions au Plessis-Belleville et alentour.' },
       { q: 'Intervenez-vous pour les entreprises du secteur ?', r: 'Oui, pour les vitrines, portes vitrées et vitrages des commerces et locaux professionnels.' },
+    ],
+  },
+  {
+    slug: 'coye-la-foret',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Coye-la-Forêt',
+    article: 'à Coye-la-Forêt',
+    code: '60580',
+    bouton: 'Coye-la-Forêt',
+    titre: 'Vitrier à Coye-la-Forêt (60580) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Coye-la-Forêt : vitres anciennes au mastic, vitre de poêle Neoceram, miroirs sur mesure, dépannage 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Coye-la-Forêt (60580)',
+    intro: [
+      'Village entouré par la forêt de Chantilly et les étangs de Commelles, Coye-la-Forêt compte beaucoup de maisons anciennes qui ont gardé leurs fenêtres en bois. La Miroiterie du Valois y intervient depuis Crépy-en-Valois.',
+      'Vitres au mastic, double vitrage, vitre de poêle, miroirs sur mesure : devis gratuit, dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Maisons anciennes et chauffage au bois',
+      texte: 'Nous remplaçons les vitres des fenêtres anciennes au mastic, en verre clair, antique ou cathédrale, pour garder leur charme. Pour les poêles et inserts, nous découpons sur mesure des vitres Neoceram qui résistent à la chaleur.',
+    },
+    communes: ['Orry-la-Ville', 'Lamorlaye', 'Chantilly', 'Gouvieux'],
+    titreCommunes: 'Autour de Coye-la-Forêt',
+    faq: [
+      { q: 'Remplacez-vous la vitre d’un poêle à bois ?', r: 'Oui, nous découpons une vitre Neoceram aux mesures de votre poêle ou de votre insert.' },
+      { q: 'Pouvez-vous garder le verre ancien d’une fenêtre en bois ?', r: 'Nous remplaçons la vitre cassée par un verre d’aspect proche (clair, antique ou cathédrale), posé au mastic.' },
+    ],
+  },
+  {
+    slug: 'orry-la-ville',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Orry-la-Ville',
+    article: 'à Orry-la-Ville',
+    code: '60560',
+    bouton: 'Orry-la-Ville',
+    titre: 'Vitrier à Orry-la-Ville (60560) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Orry-la-Ville : double vitrage, chatière, miroirs de placard, crédences et plateaux en verre sur mesure. Devis gratuit.',
+    h1: 'Vitrier miroitier à Orry-la-Ville (60560)',
+    intro: [
+      'Commune résidentielle entre la forêt de Chantilly et la vallée de la Thève, Orry-la-Ville compte surtout des maisons individuelles. La Miroiterie du Valois y intervient pour tous les travaux de verre de la maison.',
+      'Double vitrage, chatière, miroirs et crédences sur mesure : devis gratuit, dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Des travaux de verre pour toute la maison',
+      texte: 'Double vitrage cassé ou embué remplacé sans changer la fenêtre, chatière posée dans le vitrage, miroirs de portes de placard, crédences de cuisine : nous prenons les mesures chez vous et tout est fabriqué à vos dimensions.',
+    },
+    communes: ['Coye-la-Forêt', 'La Chapelle-en-Serval', 'Chantilly', 'Lamorlaye'],
+    titreCommunes: 'Autour d’Orry-la-Ville',
+    faq: [
+      { q: 'Pouvez-vous poser une chatière dans un double vitrage ?', r: 'Oui, nous fabriquons un double vitrage percé et posons la chatière, sans perte d’isolation.' },
+      { q: 'Faites-vous des miroirs pour des portes de placard ?', r: 'Oui, découpés sur mesure et posés chez vous.' },
+    ],
+  },
+  {
+    slug: 'creil',
+    parent: 'oise',
+    type: 'ville',
+    nom: 'Creil',
+    article: 'à Creil',
+    code: '60100',
+    bouton: 'Creil',
+    titre: 'Vitrier à Creil (60100) : urgence 7j/7 | Miroiterie',
+    description: 'Vitrier miroitier à Creil : bris de glace, vitrines, vitrages d’immeubles, vitre de poêle Neoceram. Dépannage 7j/7, devis gratuit.',
+    h1: 'Vitrier à Creil (60100)',
+    intro: [
+      'Au bord de l’Oise, Creil et ses voisines Nogent-sur-Oise et Montataire forment la plus grande agglomération du sud de l’Oise, avec beaucoup d’immeubles et de commerces. La Miroiterie du Valois y intervient pour les bris de glace et tous les travaux de verre.',
+      'Mise en sécurité après une casse ou une effraction, puis remplacement du vitrage : nous sommes joignables 24 h/24.',
+    ],
+    local: {
+      titre: 'Immeubles, commerces et logements',
+      texte: 'Pour les commerces, nous remplaçons les vitrines en verre feuilleté de sécurité. Pour les logements, nous changeons simple et double vitrage, et nous remplaçons aussi les vitres de poêles à bois en verre Neoceram.',
+    },
+    communes: ['Nogent-sur-Oise', 'Montataire', 'Saint-Maximin', 'Chantilly'],
+    titreCommunes: 'Autour de Creil',
+    chantiers: [
+      { lieu: 'Creil', titre: 'Vitre de poêle en verre Neoceram', texte: 'Remplacement de la vitre d’un poêle par un verre Neoceram, qui résiste à la chaleur, découpé sur mesure.' },
+    ],
+    faq: [
+      { q: 'Intervenez-vous pour une vitrine cassée à Creil ?', r: 'Oui : mise en sécurité, puis remplacement du vitrage de la vitrine.' },
+      { q: 'Remplacez-vous les vitres de poêle ?', r: 'Oui, en verre Neoceram découpé aux mesures de votre appareil.' },
     ],
   },
 ];
@@ -541,7 +622,180 @@ export const villesIdf: Lieu[] = [
       { q: 'Vous déplacez-vous à Deuil-la-Barre et Montmorency ?', r: 'Oui, ainsi que dans tout le Val-d’Oise.' },
     ],
   },
+  {
+    slug: 'deuil-la-barre',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Deuil-la-Barre',
+    article: 'à Deuil-la-Barre',
+    code: '95170',
+    bouton: 'Deuil-la-Barre',
+    titre: 'Vitrier à Deuil-la-Barre (95170) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Deuil-la-Barre : vitre cassée, double vitrage, miroirs et crédences sur mesure, dépannage 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Deuil-la-Barre (95170)',
+    intro: [
+      'Entre la vallée de Montmorency et le lac d’Enghien, Deuil-la-Barre mêle immeubles du centre, quartiers pavillonnaires et commerces. La Miroiterie du Valois y intervient pour les particuliers, les commerçants et les copropriétés.',
+      'Vitre cassée en pleine nuit ou un dimanche : nous sommes joignables 24 h/24, avec mise en sécurité puis remplacement du simple ou du double vitrage à l’identique.',
+    ],
+    local: {
+      titre: 'Pavillons, immeubles et copropriétés',
+      texte: 'Dans les pavillons comme dans les immeubles, nous remplaçons le vitrage seul, sans toucher à la menuiserie. Pour vos projets, nous posons aussi miroirs sur mesure, crédences en verre, pare-douches et chatières sur double vitrage.',
+    },
+    communes: ['Enghien-les-Bains', 'Montmorency', 'Saint-Gratien', 'Soisy-sous-Montmorency', 'Argenteuil'],
+    titreCommunes: 'Autour de Deuil-la-Barre',
+    faq: [
+      { q: 'Vous déplacez-vous à domicile à Deuil-la-Barre ?', r: 'Oui : nous venons prendre les mesures chez vous, puis nous revenons pour la pose. Le devis est gratuit.' },
+      { q: 'Pouvez-vous remplacer seulement la vitre d’une fenêtre ?', r: 'Oui, nous changeons le vitrage seul, en simple ou en double vitrage, sans remplacer votre fenêtre.' },
+    ],
+  },
+  {
+    slug: 'pontoise',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Pontoise',
+    article: 'à Pontoise',
+    code: '95000',
+    bouton: 'Pontoise',
+    titre: 'Vitrier à Pontoise (95000) : double vitrage | Miroiterie',
+    description: 'Vitrier miroitier à Pontoise : double vitrage, vitres anciennes au mastic, miroirs sur mesure, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Pontoise (95000)',
+    intro: [
+      'Ville d’art et d’histoire perchée au-dessus de l’Oise, Pontoise compte un centre ancien aux maisons de pierre et de nombreux quartiers résidentiels. La Miroiterie du Valois y intervient pour tous les travaux de verre.',
+      'Double vitrage, vitre cassée, miroir ou crédence sur mesure : devis gratuit, dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Maisons anciennes du centre et quartiers récents',
+      texte: 'Dans le centre historique, nous remplaçons les vitres des menuiseries en bois à l’identique, au mastic. Dans les logements plus récents, nous changeons le double vitrage cassé ou embué sans changer la fenêtre.',
+    },
+    communes: ['Cergy', 'Saint-Ouen-l’Aumône', 'Osny', 'Éragny'],
+    titreCommunes: 'Autour de Pontoise',
+    chantiers: [
+      { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.' },
+    ],
+    faq: [
+      { q: 'Pouvez-vous poser un double vitrage sur une partie seulement de la fenêtre ?', r: 'Oui, comme récemment à Pontoise : nous fabriquons le double vitrage aux mesures de la partie à remplacer.' },
+      { q: 'Intervenez-vous à Cergy et Saint-Ouen-l’Aumône ?', r: 'Oui, ainsi que dans tout le Val-d’Oise.' },
+    ],
+  },
+  {
+    slug: 'sartrouville',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Sartrouville',
+    article: 'à Sartrouville',
+    code: '78500',
+    bouton: 'Sartrouville',
+    titre: 'Vitrier à Sartrouville (78500) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Sartrouville : vitrages de copropriété, verres décoratifs, double vitrage, miroirs sur mesure. Urgence 7j/7, devis gratuit.',
+    h1: 'Vitrier miroitier à Sartrouville (78500)',
+    intro: [
+      'Dans une boucle de la Seine, Sartrouville est l’une des villes les plus peuplées des Yvelines, avec beaucoup de résidences et de copropriétés. La Miroiterie du Valois y intervient pour les syndics comme pour les particuliers.',
+      'Vitrages des parties communes, verres décoratifs, double vitrage, miroirs sur mesure : un seul artisan, joignable 24 h/24.',
+    ],
+    local: {
+      titre: 'Copropriétés et parties communes',
+      texte: 'Portes de hall, impostes et vitrages des cages d’escalier : nous remplaçons les verres des parties communes, y compris les verres décoratifs comme le verre cathédrale, pour garder l’aspect d’origine de l’immeuble.',
+    },
+    communes: ['Maisons-Laffitte', 'Houilles', 'Montesson', 'Le Mesnil-le-Roi'],
+    titreCommunes: 'Autour de Sartrouville',
+    chantiers: [
+      { lieu: 'Sartrouville', titre: 'Verre cathédrale en copropriété', texte: 'Pose d’un verre cathédrale dans les parties communes d’une copropriété : un vitrage décoratif qui laisse passer la lumière.' },
+      { lieu: 'Maisons-Laffitte', titre: 'Verre 4 mm au mastic', texte: 'Remplacement d’un verre de 4 mm sur une menuiserie en bois, avec une finition traditionnelle au mastic.' },
+    ],
+    faq: [
+      { q: 'Travaillez-vous pour les syndics de copropriété ?', r: 'Oui, nous intervenons dans les parties communes : portes de hall, impostes, vitrages de cage d’escalier.' },
+      { q: 'Pouvez-vous retrouver un verre décoratif ancien ?', r: 'Oui, nous posons des verres cathédrale, imprimés ou antiques pour remplacer un verre d’origine.' },
+    ],
+  },
+  {
+    slug: 'issy-les-moulineaux',
+    parent: 'ile-de-france',
+    type: 'ville',
+    nom: 'Issy-les-Moulineaux',
+    article: 'à Issy-les-Moulineaux',
+    code: '92130',
+    bouton: 'Issy-les-Moulineaux',
+    titre: 'Vitrier à Issy-les-Moulineaux (92130) | Miroiterie',
+    description: 'Vitrier miroitier à Issy-les-Moulineaux : miroirs sur mesure, double vitrage, chatières, crédences, bris de glace 7j/7. Devis gratuit.',
+    h1: 'Vitrier miroitier à Issy-les-Moulineaux (92130)',
+    intro: [
+      'Aux portes de Paris, entre la Seine et les coteaux, Issy-les-Moulineaux réunit appartements, immeubles de bureaux et maisons de ville. La Miroiterie du Valois y intervient régulièrement.',
+      'Miroirs sur mesure, double vitrage, chatière, crédence : nous fabriquons et posons à vos mesures. Dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Miroirs et vitrages sur mesure',
+      texte: 'Dans les appartements, la place compte : un miroir découpé sur mesure agrandit une entrée ou habille une porte, avec les perçages nécessaires pour la poignée et la serrure. Nous adaptons aussi les vitrages : double vitrage, verre feuilleté, chatière.',
+    },
+    communes: ['Paris', 'Boulogne-Billancourt', 'Vanves', 'Meudon', 'Châtillon'],
+    titreCommunes: 'Autour d’Issy-les-Moulineaux',
+    chantiers: [
+      { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
+      { lieu: 'Châtillon', titre: 'Chatière sur double vitrage', texte: 'Perçage sur mesure du double vitrage et pose d’une chatière, pour le confort de l’animal.' },
+    ],
+    faq: [
+      { q: 'Pouvez-vous poser un miroir sur une porte ?', r: 'Oui : nous découpons le miroir aux dimensions de la porte et le perçons pour la poignée et la serrure.' },
+      { q: 'Intervenez-vous aussi à Boulogne-Billancourt et Vanves ?', r: 'Oui, ainsi que dans tout Paris et les Hauts-de-Seine.' },
+    ],
+  },
 ];
 
-export const lieux: Lieu[] = [...departementsIdf, ...villesIdf, ...villesOise];
+export const villesAisne: Lieu[] = [
+  {
+    slug: 'soissons',
+    parent: 'aisne',
+    type: 'ville',
+    nom: 'Soissons',
+    article: 'à Soissons',
+    code: '02200',
+    bouton: 'Soissons',
+    titre: 'Vitrier à Soissons (02200) | Miroiterie du Valois',
+    description: 'Vitrier miroitier à Soissons : vitres au mastic, double vitrage, portes en verre trempé, miroirs sur mesure. Dépannage 7j/7, devis gratuit.',
+    h1: 'Vitrier miroitier à Soissons (02200)',
+    intro: [
+      'Au bord de l’Aisne, Soissons garde un centre ancien autour de sa cathédrale, avec beaucoup d’immeubles et de maisons aux menuiseries en bois. La Miroiterie du Valois y intervient depuis Crépy-en-Valois.',
+      'Vitre cassée, double vitrage, porte en verre trempé, miroir sur mesure : devis gratuit, dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Centre ancien, commerces et professionnels',
+      texte: 'Nous remplaçons à l’identique les vitres des menuiseries anciennes, au mastic, et posons des doubles vitrages sur mesure sans changer la fenêtre. Pour les commerces et les professionnels, nous intervenons aussi sur les portes et parois en verre trempé.',
+    },
+    communes: ['Villers-Cotterêts', 'Belleu', 'Crouy', 'Cuffies'],
+    titreCommunes: 'Autour de Soissons',
+    chantiers: [
+      { lieu: 'Soissons', titre: 'Porte en verre Sécurit', texte: 'Intervention sur une porte en verre trempé Sécurit.' },
+    ],
+    faq: [
+      { q: 'Intervenez-vous à Soissons depuis Crépy-en-Valois ?', r: 'Oui, nous nous déplaçons à Soissons et dans les communes voisines.' },
+      { q: 'Travaillez-vous sur les portes en verre trempé ?', r: 'Oui, sur les portes et parois en verre trempé Sécurit, pour les commerces comme pour les particuliers.' },
+    ],
+  },
+  {
+    slug: 'villers-cotterets',
+    parent: 'aisne',
+    type: 'ville',
+    nom: 'Villers-Cotterêts',
+    article: 'à Villers-Cotterêts',
+    code: '02600',
+    bouton: 'Villers-Cotterêts',
+    titre: 'Vitrier à Villers-Cotterêts (02600) | Miroiterie',
+    description: 'Vitrier à Villers-Cotterêts, voisin de Crépy-en-Valois : bris de glace 7j/7, double vitrage, chatière, vitre de poêle, miroirs. Devis gratuit.',
+    h1: 'Vitrier miroitier à Villers-Cotterêts (02600)',
+    intro: [
+      'Villers-Cotterêts est la ville voisine de Crépy-en-Valois, où est installée la Miroiterie du Valois : c’est l’une des communes où nous arrivons le plus vite, en particulier pour un bris de glace.',
+      'Vitre cassée, double vitrage, chatière, vitre de poêle, miroir sur mesure : devis gratuit, dépannage 7 j/7.',
+    ],
+    local: {
+      titre: 'Entre la forêt de Retz et le château',
+      texte: 'Autour du château et dans les maisons anciennes, nous remplaçons les vitres au mastic. Dans les pavillons plus récents, nous changeons le double vitrage cassé ou embué, posons des chatières dans le vitrage et remplaçons les vitres Neoceram de poêles et d’inserts.',
+    },
+    communes: ['Crépy-en-Valois', 'Soissons', 'La Ferté-Milon', 'Vivières'],
+    titreCommunes: 'Autour de Villers-Cotterêts',
+    faq: [
+      { q: 'Êtes-vous loin de Villers-Cotterêts ?', r: 'Non, nous sommes installés à Crépy-en-Valois, la ville voisine.' },
+      { q: 'Prenez-vous les mesures à domicile ?', r: 'Oui, pour les miroirs, crédences, parois de douche et vitrages, nous venons prendre les mesures chez vous.' },
+    ],
+  },
+];
+
+export const lieux: Lieu[] = [...departementsIdf, ...villesIdf, ...villesOise, ...villesAisne];
 export const urlLieu = (l: Lieu) => `/zone-intervention/${l.parent}/${l.slug}/`;

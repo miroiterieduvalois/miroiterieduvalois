@@ -1,0 +1,17 @@
+---
+import Hub from '../../../components/Hub.astro';
+import { site } from '../../../config/site';
+---
+<Hub
+  dep="aisne"
+  titre="Vitrier dans l’Aisne : Soissons, Villers-Cotterêts"
+  description="Vitrier miroitier dans le sud de l’Aisne, depuis Crépy-en-Valois : Soissons, Villers-Cotterêts. Bris de glace 7j/7, double vitrage, miroirs. Devis gratuit."
+  h1="Vitrier dans l’Aisne"
+  intro={[
+    `Installée à ${site.adresse.ville}, à la limite de l’Aisne, la Miroiterie du Valois intervient aussi dans le sud du département, de Villers-Cotterêts à Soissons.`,
+    'Vitre cassée, double vitrage, porte en verre trempé, miroir ou crédence sur mesure : un seul artisan pour vos travaux de verre, chez les particuliers comme chez les professionnels.',
+  ]}
+  titreVilles="Nos villes d’intervention dans l’Aisne"
+  noteVilles="Choisissez votre ville, ou appelez-nous pour une autre commune du sud de l’Aisne :"
+  villes={site.zones.villesAisne}
+/>
