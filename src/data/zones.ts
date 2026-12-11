@@ -231,9 +231,8 @@ export const departementsIdf: Lieu[] = [
     communes: ['Argenteuil', 'Cergy', 'Pontoise', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
     titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
     chantiers: [
-      { lieu: 'Montigny-lès-Cormeilles', titre: 'Verre ambré sur une porte à petits carreaux', texte: 'Carreau cassé d’une porte en bois remplacé par un verre ambré, assorti aux autres carreaux.', photo: 'montigny-verre-ambre', alt: 'Avant et après : carreau cassé remplacé par un verre ambré sur une porte en bois à Montigny-lès-Cormeilles' },
+      { lieu: 'Montigny-lès-Cormeilles', titre: 'Verre antique jaune sur une porte à petits carreaux', texte: 'Carreau cassé d’une porte en bois remplacé par un verre antique jaune, assorti aux autres carreaux : la porte garde tout son cachet.', photo: 'montigny-verre-ambre', alt: 'Avant et après : carreau cassé remplacé par un verre antique jaune sur une porte en bois à Montigny-lès-Cormeilles' },
       { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.', photo: 'pontoise-fenetre', alt: 'Avant et après : vitrage cassé remplacé sur une fenêtre à Pontoise' },
-      { lieu: 'Cormeilles-en-Parisis', titre: 'Verre antique jaune', texte: 'Pose d’un verre antique jaune : un vitrage décoratif qui apporte du cachet et de la lumière.' },
     ],
     faq: [
       { q: 'Couvrez-vous tout le Val-d’Oise ?', r: 'Oui, nous intervenons dans tout le département, de l’est (Roissy-en-France, Gonesse) à l’ouest (Cergy, L’Isle-Adam).' },
