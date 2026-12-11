@@ -231,7 +231,7 @@ export const departementsIdf: Lieu[] = [
     communes: ['Argenteuil', 'Cergy', 'Pontoise', 'Gonesse', 'Roissy-en-France', 'Deuil-la-Barre', 'L’Isle-Adam', 'Enghien-les-Bains'],
     titreCommunes: 'Quelques communes du Val-d’Oise où nous intervenons',
     chantiers: [
-      { lieu: 'Montigny-lès-Cormeilles', titre: 'Verre antique jaune sur une porte à petits carreaux', texte: 'Carreau cassé d’une porte en bois remplacé par un verre antique jaune, assorti aux autres carreaux : la porte garde tout son cachet.', photo: 'montigny-verre-ambre', alt: 'Avant et après : carreau cassé remplacé par un verre antique jaune sur une porte en bois à Montigny-lès-Cormeilles' },
+      { lieu: 'Cormeilles-en-Parisis', titre: 'Verre antique jaune sur une porte à petits carreaux', texte: 'Carreau cassé d’une porte en bois remplacé par un verre antique jaune, assorti aux autres carreaux : la porte garde tout son cachet.', photo: 'cormeilles-verre-antique-jaune', alt: 'Avant et après : carreau cassé remplacé par un verre antique jaune sur une porte en bois à Cormeilles-en-Parisis' },
       { lieu: 'Pontoise', titre: 'Double vitrage en partie basse', texte: 'Pose d’un double vitrage en partie basse pour une meilleure isolation thermique et phonique.', photo: 'pontoise-fenetre', alt: 'Avant et après : vitrage cassé remplacé sur une fenêtre à Pontoise' },
     ],
     faq: [
