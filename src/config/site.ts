@@ -101,8 +101,8 @@ export const site = {
     laisserAvisUrl: 'https://search.google.com/local/writereview?placeid=ChIJz3YCyJfELSQRBHRyADx7vk0',
     /** À revérifier à chaque mise en ligne. Jamais en JSON-LD (aggregateRating interdit). */
     note: 5,
-    nombreAvis: 33,
-    verifieLe: '2026-12-05',
+    nombreAvis: 35,
+    verifieLe: '2026-12-14',
   },
 
   reseaux: {
