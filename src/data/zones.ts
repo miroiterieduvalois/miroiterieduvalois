@@ -769,7 +769,7 @@ export const villesAisne: Lieu[] = [
     communes: ['Villers-Cotterêts', 'Belleu', 'Crouy', 'Cuffies'],
     titreCommunes: 'Autour de Soissons',
     chantiers: [
-      { lieu: 'Soissons', titre: 'Porte en verre Sécurit', texte: 'Intervention sur une porte en verre trempé Sécurit.' },
+      { lieu: 'Soissons', titre: 'Réglage d’une porte Sécurit', texte: 'Réglage d’une porte en verre trempé Sécurit qui frottait et fermait mal : elle s’ouvre et se ferme de nouveau sans forcer.' },
     ],
     faq: [
       { q: 'Intervenez-vous à Soissons depuis Crépy-en-Valois ?', r: 'Oui, nous nous déplaçons à Soissons et dans les communes voisines.' },
