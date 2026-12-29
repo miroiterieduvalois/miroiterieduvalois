@@ -118,14 +118,14 @@ export const site = {
     tva: 'TVA non applicable, art. 293 B du CGI',
     directeurPublication: 'Yann Nkounkou',
     adresseSiege: '9 rue Claude Debussy, 60800 Crépy-en-Valois', // validée par Yann le 29/11/2026
-    // Source : attestation APRIL / ERGO du 20/02/2026. À RENOUVELER : valable jusqu'au 31/12/2026.
+    // Source : attestation APRIL / ERGO du 14/12/2026. À RENOUVELER : valable du 01/01/2027 au 31/12/2027.
     assurance: {
       type: 'Responsabilité civile professionnelle, dont assurance de responsabilité décennale obligatoire',
-      assureur: 'ERGO Versicherung AG, succursale France (ERGO France), 12 bis rue de la Victoire, 75009 Paris, par l’intermédiaire du courtier April Partenaires',
+      assureur: 'ERGO Versicherung AG, succursale France (ERGO France), 6 rue Ménars, 75002 Paris, par l’intermédiaire du courtier April Partenaires',
       contrat: '26026590789',
       activite: '4.4 Vitrerie, miroiterie',
       couverture: 'Travaux réalisés en France métropolitaine et dans les départements d’outre-mer',
-      validiteJusquau: '2026-12-31',
+      validiteJusquau: '2027-12-31',
     },
     mediateur: {
       nom: A_CONFIRMER,

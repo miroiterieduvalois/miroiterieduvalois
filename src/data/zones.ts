@@ -485,6 +485,7 @@ export const villesIdf: Lieu[] = [
     chantiers: [
       { lieu: 'Paris 12e', titre: 'Remplacement d’un verre imprimé 77', texte: 'Vitre en verre imprimé 77 remplacée à l’identique : la pièce garde sa lumière et son intimité.', photo: 'paris-12-imprime', alt: 'Avant et après : verre imprimé fissuré remplacé à Paris 12e' },
       { lieu: 'Paris 12e', titre: 'Verre clair 4 mm posé au mastic', texte: 'Vitre cassée remplacée par un verre clair de 4 mm, posé au mastic sur une menuiserie en bois.', photo: 'paris-12-fenetre', alt: 'Avant et après : grande vitre cassée remplacée sur une menuiserie en bois à Paris 12e' },
+      { lieu: 'Paris 17e', titre: 'Carreau de porte remplacé', texte: 'Carreau cassé d’une porte en bois remplacé par un verre de 4 mm.' },
       { lieu: 'Paris 20e', titre: 'Double vitrage avec chatière', texte: 'Double vitrage fabriqué sur mesure avec une chatière intégrée : le chat entre et sort, l’isolation est conservée.', photo: 'paris-20-chatiere', alt: 'Avant et après : chatière intégrée dans le double vitrage d’une porte-fenêtre à Paris 20e' },
       { lieu: 'Issy-les-Moulineaux', titre: 'Miroir sur mesure', texte: 'Miroir découpé sur mesure, percé pour laisser passer la poignée et la serrure.' },
     ],
@@ -650,6 +651,9 @@ export const villesIdf: Lieu[] = [
     },
     communes: ['Enghien-les-Bains', 'Montmorency', 'Saint-Gratien', 'Soisy-sous-Montmorency', 'Argenteuil'],
     titreCommunes: 'Autour de Deuil-la-Barre',
+    chantiers: [
+      { lieu: 'Deuil-la-Barre', titre: 'Verre 4 mm sur une porte en bois', texte: 'Pose d’un verre de 4 mm sur une porte en bois.' },
+    ],
     faq: [
       { q: 'Vous déplacez-vous à domicile à Deuil-la-Barre ?', r: 'Oui : nous venons prendre les mesures chez vous, puis nous revenons pour la pose. Le devis est gratuit.' },
       { q: 'Pouvez-vous remplacer seulement la vitre d’une fenêtre ?', r: 'Oui, nous changeons le vitrage seul, en simple ou en double vitrage, sans remplacer votre fenêtre.' },
